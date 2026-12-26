@@ -19,7 +19,7 @@ import {
   ChatInlineAlertCard,
   ChatMessageBot,
 } from "@/features/chat/components/message/message-bot";
-import type { AssistantReaction } from "@/features/chat/components/message/message-meta";
+import type { AssistantReaction, MessageCopyHandler } from "@/features/chat/components/message/message-meta";
 import { ChatMessageUser } from "@/features/chat/components/message/message-user";
 import type { SendShortcut } from "@/features/settings";
 import { ChatLabel } from "@/features/chat/components/sections/chat-label";
@@ -40,7 +40,6 @@ import type { ChatAreaMessage, MessageAttachment, UserMessageEditMode } from "@/
 import { cn } from "@/lib/utils";
 import { AppLogo, DeeixLogo } from "@/shared/components/app-logo";
 import { ConversationShareExportIconDropdown } from "@/entities/conversation";
-import { useCopyAction } from "@/shared/components/copy-action";
 import type { FileContentLoader } from "@/entities/file";
 import { StreamdownRender } from "@/shared/components/markdown/streamdown-render";
 import { messageUIBlocksText, useUIBlockRegistry } from "@/shared/components/markdown/ui-blocks";
@@ -364,14 +363,6 @@ const ChatMessageRow = React.memo(function ChatMessageRow({
     />
   );
 
-  const t = useTranslations("chat.messages");
-  const { copy, isCopied } = useCopyAction({
-    messages: {
-      copied: t("copied"),
-      failed: t("copyFailed"),
-      failedDescription: t("copyFailedDescription"),
-    },
-  });
   const isUser = item.role === "user";
   const isAssistant = item.role === "assistant";
   // Read-only rows (screenshots of a shared view) keep block changes local.
@@ -399,19 +390,18 @@ const ChatMessageRow = React.memo(function ChatMessageRow({
     [item.platformModelName, modelOptions],
   );
 
-  const copyKey = item.publicID || item.key;
   const uiBlockRegistry = useUIBlockRegistry();
   // Interactive blocks are copied as readable text in their current state, not
   // as block source: the copy is for pasting where blocks do not render.
-  const onCopy = React.useCallback(async () => {
+  const onCopy = React.useCallback<MessageCopyHandler>((copy) => {
     const text = isUser
       ? item.content
       : messageUIBlocksText(item.content, uiBlockRegistry, (blockKey) => {
           const saved = uiBlockStateBinding ? uiBlockStateBinding.read(blockKey) : item.uiState?.[blockKey];
           return isUIBlockState(saved) ? saved : undefined;
         });
-    await copy(text, { key: copyKey });
-  }, [copy, copyKey, isUser, item.content, item.uiState, uiBlockRegistry, uiBlockStateBinding]);
+    copy(text);
+  }, [isUser, item.content, item.uiState, uiBlockRegistry, uiBlockStateBinding]);
 
   if (isUser) {
     return (
@@ -425,8 +415,7 @@ const ChatMessageRow = React.memo(function ChatMessageRow({
         onModelChange={onModelChange}
         onModelCatalogRefresh={onModelCatalogRefresh}
         onCycleMessageBranch={onCycleMessageBranch}
-        onCopy={() => void onCopy()}
-        copySucceeded={isCopied(copyKey)}
+        onCopy={onCopy}
         attachmentContentLoader={attachmentContentLoader}
         readOnly={readOnly}
         sendShortcut={sendShortcut}
@@ -448,8 +437,7 @@ const ChatMessageRow = React.memo(function ChatMessageRow({
         onDeleteMessage={onDeleteMessage}
         onCycleMessageBranch={onCycleMessageBranch}
         onReactAssistantMessage={onReactAssistantMessage}
-        onCopy={() => void onCopy()}
-        copySucceeded={isCopied(copyKey)}
+        onCopy={onCopy}
         attachmentContentLoader={attachmentContentLoader}
         onEditImageAttachment={onEditImageAttachment}
         onExtendVideoAttachment={

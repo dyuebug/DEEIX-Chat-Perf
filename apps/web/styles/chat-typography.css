@@ -12,6 +12,28 @@
   }
 }
 
+/* 反向平移裁剪窗口和勾选图标，保留逐笔显现效果，避免每帧修改 SVG 路径触发布局。 */
+@media (prefers-reduced-motion: no-preference) {
+  .chat-copy-check {
+    animation: chat-copy-reveal 600ms ease-in-out;
+  }
+
+  .chat-copy-check > svg {
+    animation: chat-copy-tick 600ms ease-in-out;
+  }
+}
+
+@keyframes chat-copy-reveal {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes chat-copy-tick {
+  from { transform: translateX(100%); }
+  50% { scale: 1.1; }
+  to { transform: translateX(0); }
+}
+
 .chat-font-content {
   font-family: var(--font-chat);
   font-weight: var(--font-chat-weight);

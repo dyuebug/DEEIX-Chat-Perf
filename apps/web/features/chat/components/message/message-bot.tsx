@@ -14,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { MessageAttachmentRow } from "@/features/chat/components/message/message-attachment";
 import { MessageKnowledgeSources } from "@/features/chat/components/message/message-knowledge-sources";
-import type { AssistantReaction } from "@/features/chat/components/message/message-meta";
+import type { AssistantReaction, MessageCopyHandler } from "@/features/chat/components/message/message-meta";
 import { AssistantMessageMeta } from "@/features/chat/components/message/message-meta";
 import { MessageAgentTrace, MessageProcessTrace } from "@/features/chat/components/message/message-process-trace";
 import { UpstreamExchangeDetails } from "@/features/chat/components/message/message-upstream-debug";
@@ -147,7 +147,7 @@ type ChatMessageBotProps = {
   onDeleteMessage?: (message: ChatAreaMessage) => Promise<void> | void;
   onCycleMessageBranch: (parentPublicID: string | null, direction: "previous" | "next") => void;
   onReactAssistantMessage: (publicID: string, reaction: AssistantReaction) => void;
-  onCopy: () => void;
+  onCopy: MessageCopyHandler;
   copySucceeded?: boolean;
   markdownRender?: boolean;
   autoExpandThinking?: boolean;

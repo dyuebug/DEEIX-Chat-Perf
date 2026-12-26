@@ -4,6 +4,7 @@ import {
   ArrowDownToLine,
   ArrowUpFromLine,
   Brain,
+  Check,
   CircleDollarSign,
   ClockArrowUp,
   ClockCheck,
@@ -18,7 +19,6 @@ import { useTranslations } from "next-intl";
 import * as React from "react";
 
 import { Brush } from "@/components/animate-ui/icons/brush";
-import { Check } from "@/components/animate-ui/icons/check";
 import { ChevronLeft } from "@/components/animate-ui/icons/chevron-left";
 import { ChevronRight } from "@/components/animate-ui/icons/chevron-right";
 import { Copy } from "@/components/animate-ui/icons/copy";
@@ -44,6 +44,7 @@ import { type BillingSnapshot, parseBillingSnapshot } from "@/features/chat/mode
 import { resolvePersistedPublicID } from "@/features/chat/model/message-submit";
 import type { ChatBillingCost, ChatMessageBranchNavigator } from "@/features/chat/types/messages";
 import { cn } from "@/lib/utils";
+import { useCopyAction } from "@/shared/components/copy-action";
 import { usePointerInteraction } from "@/shared/hooks/use-pointer-interaction";
 import {
   type BillingDisplayCurrency,
@@ -271,6 +272,41 @@ function MetaIconButton({
   );
 }
 
+// 消息行只负责按点击时的状态取文，写入和反馈都留在按钮内。
+export type MessageCopyHandler = (copy: (text: string) => void) => void;
+
+function MessageCopyButton({
+  label,
+  disabled,
+  onCopy,
+  copySucceeded,
+}: {
+  label: string;
+  disabled: boolean;
+  onCopy: MessageCopyHandler;
+  copySucceeded: boolean;
+}) {
+  const t = useTranslations("chat.messages");
+  const { copy, copied } = useCopyAction({
+    messages: {
+      copied: t("copied"),
+      failed: t("copyFailed"),
+      failedDescription: t("copyFailedDescription"),
+    },
+  });
+  return (
+    <MetaIconButton label={label} disabled={disabled} onClick={() => onCopy(copy)}>
+      {copied || copySucceeded ? (
+        <span className="chat-copy-check size-3.5 overflow-hidden" aria-hidden="true">
+          <Check strokeWidth={1.8} />
+        </span>
+      ) : (
+        <Copy strokeWidth={1.8} animateOnHover="default" />
+      )}
+    </MetaIconButton>
+  );
+}
+
 function ForkMessageButton({
   disabled = false,
   label,
@@ -384,7 +420,7 @@ export function UserMessageMeta({
   onCycleBranch: (parentPublicID: string | null, direction: "previous" | "next") => void;
   onRetry: () => void;
   onEdit: () => void;
-  onCopy: () => void;
+  onCopy: MessageCopyHandler;
   onDelete?: () => Promise<void> | void;
   copySucceeded?: boolean;
   readOnly?: boolean;
@@ -420,17 +456,13 @@ export function UserMessageMeta({
           >
             <Brush strokeWidth={1.8} animateOnHover="default" />
           </MetaIconButton>
-          <MetaIconButton
+          <MessageCopyButton
+            key={item.publicID}
             label={t("copyMessage")}
             disabled={messagePending}
-            onClick={onCopy}
-          >
-            {copySucceeded ? (
-              <Check strokeWidth={1.8} animate="default" />
-            ) : (
-              <Copy strokeWidth={1.8} animateOnHover="default" />
-            )}
-          </MetaIconButton>
+            onCopy={onCopy}
+            copySucceeded={copySucceeded}
+          />
           {/* The backend forbids deleting the root message (empty parentPublicID), so the UI doesn't show the entry at all. */}
           {onDelete && hasPersistedMessage && item.parentPublicID ? (
             <DeleteMessageButton
@@ -1039,7 +1071,7 @@ export function AssistantMessageMeta({
   onRetry: () => void;
   onContinue?: () => void;
   onEdit?: () => void;
-  onCopy: () => void;
+  onCopy: MessageCopyHandler;
   onFork?: () => Promise<void> | void;
   onDelete?: () => Promise<void> | void;
   copySucceeded?: boolean;
@@ -1125,17 +1157,13 @@ export function AssistantMessageMeta({
           <div className="flex min-w-0 max-w-full flex-wrap items-center gap-1">
             {!readOnly ? (
               <>
-                <MetaIconButton
+                <MessageCopyButton
+                  key={item.publicID}
                   label={t("copyReply")}
                   disabled={!item.publicID}
-                  onClick={onCopy}
-                >
-                  {copySucceeded ? (
-                    <Check strokeWidth={1.8} animate="default" />
-                  ) : (
-                    <Copy strokeWidth={1.8} animateOnHover="default" />
-                  )}
-                </MetaIconButton>
+                  onCopy={onCopy}
+                  copySucceeded={copySucceeded}
+                />
                 {canEdit ? (
                   <MetaIconButton
                     label={t("editReply")}

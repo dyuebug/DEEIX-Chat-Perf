@@ -10,7 +10,7 @@ import { ChevronDown } from "@/components/animate-ui/icons/chevron-down";
 import { ChevronUp } from "@/components/animate-ui/icons/chevron-up";
 import { ChatMentionMenuPortal } from "@/features/chat/components/shared/chat-mention-menu";
 import { MessageAttachmentRow } from "@/features/chat/components/message/message-attachment";
-import { UserMessageMeta } from "@/features/chat/components/message/message-meta";
+import { type MessageCopyHandler, UserMessageMeta } from "@/features/chat/components/message/message-meta";
 import type { ChatAreaMessage, UserMessageEditMode } from "@/features/chat/types/messages";
 import type { SendShortcut } from "@/features/settings";
 import {
@@ -42,7 +42,7 @@ type ChatMessageUserProps = {
   onModelChange?: (platformModelName: string) => void;
   onModelCatalogRefresh?: () => void | Promise<void>;
   onCycleMessageBranch: (parentPublicID: string | null, direction: "previous" | "next") => void;
-  onCopy: () => void;
+  onCopy: MessageCopyHandler;
   copySucceeded?: boolean;
   readOnly?: boolean;
   attachmentContentLoader?: FileContentLoader;
