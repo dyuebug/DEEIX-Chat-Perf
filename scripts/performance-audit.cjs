@@ -491,6 +491,100 @@ async function main() {
       css: files,
     });
     await open();
+    if (process.argv.includes("--outline")) {
+      const rail = 'nav[data-slot="hover-card-trigger"]';
+      const menu = '[data-slot="hover-card-content"][role="navigation"]';
+      for (const [n, code] of [[12, false], [300, false], [16, true]]) {
+        await page.evaluate(({ n, code }) => {
+          const messages = make(30);
+          const lines = Array.from({ length: 65 }, (_, j) =>
+            "const value" + j + " = " + j + " + Math.random();");
+          const body = code ? "~~~js\n" + lines.join("\n") + "\n~~~" : "测试正文 ".repeat(35);
+          messages.at(-1).content = Array.from({ length: n }, (_, i) =>
+            (i % 2 ? "### " : "## ") + "标题 " + i + "\n\n" + body).join("\n\n");
+          show(messages);
+        }, { n, code });
+        await page.waitForFunction(
+          ({ rail, n }) => document.querySelectorAll(rail + " button").length === n,
+          { rail, n }, { timeout: 5000 },
+        );
+        await page.waitForTimeout(code ? 1200 : 400);
+        const action = async (op, fn, settle) => {
+          const before = await stats();
+          await page.evaluate(() => {
+            window.outlineSample = {
+              row: 0, normalize: 0, area: 0, maxGap: 0, gaps: 0, bodyWrites: 0,
+              nodes: document.getElementsByTagName("*").length,
+            };
+            window.bodyObserver = new MutationObserver(records => {
+              outlineSample.bodyWrites += records.length;
+            });
+            bodyObserver.observe(document.body, {attributes:true, attributeFilter:["style"]});
+            window.origHit = window.hit;
+            window.hit = key => { if (key in outlineSample) outlineSample[key]++; };
+            let last;
+            const tracked = outlineSample;
+            const track = now => {
+              if (window.outlineSample !== tracked) return;
+              if (last) {
+                outlineSample.maxGap = Math.max(outlineSample.maxGap, now-last);
+                if (now-last > 25) outlineSample.gaps++;
+              }
+              last = now;
+              requestAnimationFrame(track);
+            };
+            requestAnimationFrame(track);
+          });
+          await fn();
+          await page.waitForTimeout(settle);
+          const s = await page.evaluate(() => {
+            bodyObserver.disconnect();
+            window.hit = window.origHit;
+            const result = window.outlineSample;
+            window.outlineSample = null;
+            return result;
+          });
+          const after = await stats();
+          for (const k of ["LayoutDuration", "RecalcStyleDuration", "ScriptDuration"])
+            s[k] = (after[k]-before[k])*1000;
+          emit({ op, n, code, ...s });
+          if (s.row || s.normalize) throw Error("目录操作触发历史消息渲染");
+          if (s.bodyWrites) throw Error("目录操作修改了 body 样式");
+        };
+        const buttons = page.locator(rail + " button");
+        await action("open", async () => {
+          await buttons.last().hover();
+          await page.locator(menu).waitFor({timeout:3000});
+          if (await page.locator(menu + " button").count() !== n) throw Error("标题数量错误");
+        }, 350);
+        await action("hover", async () => {
+          for (let i = 2; i <= 11; i++) await buttons.nth(n-i).hover();
+        }, 160);
+        await action("jump", async () => {
+          await page.locator(menu + " button").nth(n-10).click({timeout:3000, delay:80});
+        }, 1600);
+        const current = await page.evaluate(({n,rail}) => {
+          const heading = document.querySelectorAll('[data-chat-assistant-content] [data-chat-markdown-scope] :is(h2,h3)')[n-10];
+          const viewport = document.querySelector('[data-slot="message-scroller-viewport"]');
+          const pos = heading.getBoundingClientRect().top - viewport.getBoundingClientRect().top;
+          const active = document.querySelectorAll(rail+' button')[n-10].getAttribute("aria-current");
+          return {pos,active};
+        }, {n,rail});
+        if (Math.abs(current.pos - 48) > 2 || current.active !== "location") throw Error(JSON.stringify(current));
+        const target = page.locator(menu + " button").nth(n-10);
+        if (!(await target.evaluate(el => el === document.activeElement))) throw Error("点击后焦点丢失");
+        if (n === 12) {
+          await page.locator(menu + " button").nth(3).press("Enter");
+          await page.waitForFunction(rail => document.querySelectorAll(rail+" button")[3].ariaCurrent === "location", rail, {timeout:2000});
+          await page.keyboard.press("Escape");
+        } else {
+          await page.mouse.click(10, 10);
+        }
+        await page.locator(menu).waitFor({state:"detached",timeout:3000});
+        await open();
+      }
+      return;
+    }
     if (process.argv.includes("--artifacts")) {
       for (const row of await page.evaluate(() => {
         const {createArtifactExtractor, extractArtifactsFromMessages: full} = window.micro;

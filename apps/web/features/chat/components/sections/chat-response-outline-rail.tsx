@@ -695,6 +695,14 @@ function ChatResponseOutlineRailComponent({
                 aria-label={t("jumpToResponseSection", { title: item.label })}
                 onMouseEnter={() => setHoveredHeadingIndex(index)}
                 onFocus={() => setHoveredHeadingIndex(index)}
+                onPointerDown={(event) => {
+                  if (event.button !== 0) {
+                    return;
+                  }
+                  // 目录按钮无需框选文字。跳过 HoverCard 对 body.userSelect 的切换，避免整页重算样式。
+                  event.preventDefault();
+                  event.currentTarget.focus({ preventScroll: true });
+                }}
                 onClick={() => scrollToHeading(index)}
               >
                 {item.label}
