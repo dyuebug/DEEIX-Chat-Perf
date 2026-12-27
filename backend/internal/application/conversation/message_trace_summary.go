@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"strings"
+	"unicode/utf8"
 
 	model "github.com/DEEIX-AI/DEEIX-Chat/backend/internal/domain/conversation"
 	"github.com/DEEIX-AI/DEEIX-Chat/backend/internal/repository"
@@ -45,7 +46,12 @@ func summarizeMessageProcessTrace(trace *model.MessageProcessTrace) *model.Messa
 			event.ContentMarkdown = truncateTraceRunes(event.ContentMarkdown, traceSummaryThinkRunes)
 			event.PayloadJSON = ""
 		case isToolTraceEvent(event):
-			event.PayloadJSON = slimToolTracePayload(event.PayloadJSON)
+			// 单轮工具事件可能与聚合块完全相同，直接复用本次裁剪的结果。
+			if trace.Tools != nil && event.PayloadJSON == trace.Tools.PayloadJSON {
+				event.PayloadJSON = summary.Tools.PayloadJSON
+			} else {
+				event.PayloadJSON = slimToolTracePayload(event.PayloadJSON)
+			}
 		default:
 			// 客户端只按思考与工具事件绘制过程；处理阶段事件与 Process 块内容相同。
 			continue
@@ -117,11 +123,18 @@ func slimToolTracePayload(payloadJSON string) string {
 }
 
 func truncateTraceRunes(value string, limit int) string {
-	runes := []rune(value)
-	if len(runes) <= limit {
-		return value
+	for end := range value {
+		if limit == 0 {
+			prefix := value[:end]
+			// 保留旧版截断时对非法 UTF-8 的替换行为，短文本仍原样返回。
+			if !utf8.ValidString(prefix) {
+				return string([]rune(prefix))
+			}
+			return strings.Clone(prefix)
+		}
+		limit--
 	}
-	return string(runes[:limit])
+	return value
 }
 
 // GetMessageProcessTrace 返回当前用户一条助手消息的完整处理轨迹；没有轨迹或被审核拦截时返回 nil。

@@ -31,6 +31,7 @@ import {
   MarkdownTableStreamingContext,
 } from "./adaptive-markdown-table";
 import { StreamdownAdapterStyles } from "./streamdown-adapter-styles";
+import { createLongLineHighlighter } from "./long-line-highlight";
 import {
   type MarkdownArtifactActions,
   MarkdownArtifactActionsContext,
@@ -603,7 +604,16 @@ function useStreamdownPlugins(content: string): { plugins: PluginConfig; mermaid
 
   // A failed import falls back to rendering the fence as source instead of loading forever.
   const mermaidPending = features.mermaid && !plugins.mermaid && failedPluginKey !== pluginKey;
-  return { plugins, mermaidPending };
+  const highlighter = React.useMemo(
+    () => plugins.code ? createLongLineHighlighter(plugins.code) : undefined,
+    [plugins.code],
+  );
+  React.useEffect(() => highlighter?.dispose, [highlighter]);
+  const scopedPlugins = React.useMemo(
+    () => highlighter ? { ...plugins, code: highlighter.code } : plugins,
+    [plugins, highlighter],
+  );
+  return { plugins: scopedPlugins, mermaidPending };
 }
 
 function ThinkingSegmentBlock({

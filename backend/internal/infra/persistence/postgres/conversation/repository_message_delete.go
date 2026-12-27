@@ -96,11 +96,18 @@ WITH RECURSIVE subtree AS (
     SELECT m.id
     FROM chat_messages m
     INNER JOIN subtree s ON m.parent_message_id = s.id
-    WHERE m.conversation_id = ? AND m.deleted_at IS NULL
+    WHERE (m.conversation_id = ? AND m.deleted_at IS NULL)`
+	// SQLite 可能在每层递归都按 conversation_id 扫描整个会话。
+	// 将可见性条件作为整体过滤，让递归按 parent_message_id 查找直接子节点。
+	query := subtreeSQL
+	if tx.Dialector.Name() == "sqlite" {
+		query += " IS TRUE"
+	}
+	query += `
 )
 SELECT id FROM subtree`
 	subtreeIDs := make([]uint, 0, 8)
-	if err := tx.Raw(subtreeSQL, messageID, conversationID, conversationID).Scan(&subtreeIDs).Error; err != nil {
+	if err := tx.Raw(query, messageID, conversationID, conversationID).Scan(&subtreeIDs).Error; err != nil {
 		return nil, err
 	}
 	return subtreeIDs, nil

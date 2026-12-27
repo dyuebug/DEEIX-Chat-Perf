@@ -158,7 +158,9 @@ export function areChatAreaMessagesRenderEqual(
     previous.publicID === next.publicID &&
     previous.parentPublicID === next.parentPublicID &&
     previous.sourcePublicID === next.sourcePublicID &&
+    previous.runID === next.runID &&
     previous.role === next.role &&
+    previous.status === next.status &&
     previous.contentType === next.contentType &&
     previous.content === next.content &&
     previous.branchReason === next.branchReason &&

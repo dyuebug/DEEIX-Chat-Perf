@@ -563,6 +563,7 @@ func consumeGeminiInteractionStream(
 ) error {
 	scanner := bufio.NewScanner(reader)
 	scanner.Buffer(make([]byte, 0, 64*1024), maxUpstreamBodyBytes)
+	var buffers streamTextBuffers
 	streamState := newGeminiInteractionStreamState()
 
 	var dataLines []string
@@ -579,7 +580,7 @@ func consumeGeminiInteractionStream(
 		if err := parseStreamUpstreamError(parsed, data); err != nil {
 			return err
 		}
-		return applyGeminiInteractionStreamEvent(parsed, result, streamState, onEvent)
+		return buffers.applyGeminiInteractionStreamEvent(parsed, result, streamState, onEvent)
 	}
 
 	for scanner.Scan() {
@@ -615,7 +616,7 @@ func newGeminiInteractionStreamState() *geminiInteractionStreamState {
 }
 
 // applyGeminiInteractionStreamEvent 将单个官方 event_type 事件归并到统一生成结果并向会话层发送增量。
-func applyGeminiInteractionStreamEvent(
+func (buffers *streamTextBuffers) applyGeminiInteractionStreamEvent(
 	parsed map[string]any,
 	result *portllm.GenerateOutput,
 	streamState *geminiInteractionStreamState,
@@ -635,7 +636,7 @@ func applyGeminiInteractionStreamEvent(
 		return mergeGeminiInteractionStreamFinal(result, finalPayload, onEvent)
 	}
 	if reasoning := geminiInteractionStreamReasoningDelta(parsed, eventType); reasoning != nil {
-		mergeReasoningDeltaOutput(&result.Reasoning, reasoning)
+		buffers.mergeReasoningDeltaOutput(&result.Reasoning, reasoning)
 		if onEvent != nil {
 			if err := onEvent(portllm.GenerateStreamEvent{
 				Reasoning:  reasoning,
@@ -646,7 +647,7 @@ func applyGeminiInteractionStreamEvent(
 		}
 	}
 	if delta := geminiInteractionStreamText(parsed, eventType); delta != "" {
-		result.Text += delta
+		appendStreamText(&result.Text, &buffers.text, delta)
 		if onEvent != nil {
 			if err := onEvent(portllm.GenerateStreamEvent{
 				Delta:      delta,

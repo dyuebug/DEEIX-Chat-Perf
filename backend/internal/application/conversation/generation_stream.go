@@ -581,8 +581,7 @@ func (r *generationStreamRegistry) publishWithLease(
 	payload map[string]any,
 ) (map[string]any, bool) {
 	actual := cloneStreamPayload(payload)
-	persisted, sanitized := generationStreamPayloadForStore(actual)
-	payloadJSON, err := marshalStreamPayload(persisted)
+	persisted, payloadJSON, err := generationStreamPayloadForStore(actual)
 	if err != nil {
 		return actual, true
 	}
@@ -600,15 +599,9 @@ func (r *generationStreamRegistry) publishWithLease(
 		return actual, false
 	}
 	if record.Seq > 0 {
-		actual["seq"] = record.Seq
-		if sanitized {
-			persisted["seq"] = record.Seq
-		}
+		persisted["seq"] = record.Seq
 	}
-	if shouldReturnSanitizedGenerationStreamPayload(actual, sanitized) {
-		return persisted, true
-	}
-	return actual, true
+	return persisted, true
 }
 
 func (r *generationStreamRegistry) resetCurrentEvents(ctx context.Context, runID string) {
@@ -1278,24 +1271,20 @@ func marshalStreamPayload(payload map[string]any) (string, error) {
 	return string(data), nil
 }
 
-func generationStreamPayloadForStore(payload map[string]any) (map[string]any, bool) {
-	if !isTraceUpdateStreamPayload(payload) {
-		return payload, false
+// 返回同一事件的实时载荷和存储 JSON。复用大小检查的编码结果，存储成功后再补实时序号。
+func generationStreamPayloadForStore(payload map[string]any) (map[string]any, string, error) {
+	raw, err := json.Marshal(payload)
+	if err != nil || len(raw) <= generationStreamMaxPayloadBytes || !isTraceUpdateStreamPayload(payload) {
+		return payload, string(raw), err
 	}
-	payloadJSON, err := marshalStreamPayload(payload)
+	sanitized := sanitizeGenerationStreamPayload(payload, raw)
+	payloadJSON, err := marshalStreamPayload(sanitized)
 	if err != nil || len(payloadJSON) <= generationStreamMaxPayloadBytes {
-		return payload, false
+		return sanitized, payloadJSON, err
 	}
-	sanitized := sanitizeGenerationStreamPayload(payload)
-	payloadJSON, err = marshalStreamPayload(sanitized)
-	if err != nil || len(payloadJSON) <= generationStreamMaxPayloadBytes {
-		return sanitized, true
-	}
-	return compactOversizedGenerationStreamPayload(sanitized), true
-}
-
-func shouldReturnSanitizedGenerationStreamPayload(actual map[string]any, sanitized bool) bool {
-	return sanitized && isTraceUpdateStreamPayload(actual)
+	compact := compactOversizedGenerationStreamPayload(sanitized)
+	payloadJSON, err = marshalStreamPayload(compact)
+	return compact, payloadJSON, err
 }
 
 func isTraceUpdateStreamPayload(payload map[string]any) bool {
@@ -1307,13 +1296,7 @@ func isTraceUpdateStreamPayload(payload map[string]any) bool {
 	}
 }
 
-func sanitizeGenerationStreamPayload(payload map[string]any) map[string]any {
-	raw, err := json.Marshal(payload)
-	if err != nil {
-		next := cloneStreamPayload(payload)
-		next["payloadTruncated"] = true
-		return next
-	}
+func sanitizeGenerationStreamPayload(payload map[string]any, raw []byte) map[string]any {
 	var normalized any
 	if err := json.Unmarshal(raw, &normalized); err != nil {
 		next := cloneStreamPayload(payload)

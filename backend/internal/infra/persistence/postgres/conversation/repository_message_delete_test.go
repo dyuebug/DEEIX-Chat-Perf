@@ -2,6 +2,8 @@ package conversation
 
 import (
 	"context"
+	"slices"
+	"strings"
 	"testing"
 
 	"github.com/DEEIX-AI/DEEIX-Chat/backend/internal/infra/persistence/models"
@@ -50,6 +52,54 @@ func linkParent(t *testing.T, db *gorm.DB, child *models.Message, parent *models
 		t.Fatalf("link parent: %v", err)
 	}
 	child.ParentMessageID = &parent.ID
+}
+
+func TestCollectMessageSubtreeIDsFiltersBranches(t *testing.T) {
+	db, _, messages := createMessageDeleteFixture(t)
+	root := messages[1]
+	// 分叉，隐藏其一的中间节点，隐藏节点之后的消息也不能进入子树。
+	linkParent(t, db, &messages[5], &root)
+	if err := db.Delete(&messages[3]).Error; err != nil {
+		t.Fatal(err)
+	}
+	other := models.Conversation{UserID: 2, PublicID: "other", SessionKey: "other"}
+	if err := db.Create(&other).Error; err != nil {
+		t.Fatal(err)
+	}
+	foreign := models.Message{UserID: 2, ConversationID: other.ID, PublicID: "foreign", Role: "user", ParentMessageID: &root.ID}
+	if err := db.Create(&foreign).Error; err != nil {
+		t.Fatal(err)
+	}
+	got, err := collectMessageSubtreeIDs(db, root.ConversationID, root.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	slices.Sort(got)
+	if want := []uint{root.ID, messages[2].ID, messages[5].ID}; !slices.Equal(got, want) {
+		t.Fatalf("subtree = %v, want %v", got, want)
+	}
+	for _, id := range []uint{foreign.ID, messages[3].ID} {
+		if ids, err := collectMessageSubtreeIDs(db, root.ConversationID, id); err != nil || len(ids) != 0 {
+			t.Fatalf("invisible root %d: ids=%v err=%v", id, ids, err)
+		}
+	}
+}
+
+func TestDeleteMessageRollsBackReparentOnFailure(t *testing.T) {
+	db, repo, messages := createMessageDeleteFixture(t)
+	// 在子消息已经重挂后拒绝软删除，验证同一事务内的重挂也撤销。
+	if err := db.Exec(`CREATE TRIGGER reject_delete BEFORE UPDATE OF deleted_at ON chat_messages
+		BEGIN SELECT RAISE(ABORT, 'test rollback'); END`).Error; err != nil {
+		t.Fatal(err)
+	}
+	target := messages[1]
+	if _, err := repo.DeleteMessageAndReparentChildren(t.Context(), 1, target.ConversationID, target.ID); err == nil || !strings.Contains(err.Error(), "test rollback") {
+		t.Fatalf("expected delete trigger failure, got %v", err)
+	}
+	child, err := repo.GetMessageByID(t.Context(), target.ConversationID, messages[2].ID)
+	if err != nil || child.ParentMessageID == nil || *child.ParentMessageID != target.ID {
+		t.Fatalf("reparent survived rollback: child=%v err=%v", child, err)
+	}
 }
 
 func TestDeleteMessageAndReparentChildrenSplicesMiddleMessage(t *testing.T) {

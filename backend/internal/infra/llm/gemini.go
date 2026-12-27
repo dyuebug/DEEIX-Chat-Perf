@@ -1311,6 +1311,7 @@ func consumeGeminiStream(
 	result *portllm.GenerateOutput,
 	onEvent func(portllm.GenerateStreamEvent) error,
 ) error {
+	var buffers streamTextBuffers
 	scanner := bufio.NewScanner(reader)
 	scanner.Buffer(make([]byte, 0, 64*1024), maxUpstreamBodyBytes)
 
@@ -1330,7 +1331,7 @@ func consumeGeminiStream(
 		if err := parseStreamUpstreamError(parsed, data); err != nil {
 			return err
 		}
-		return applyGeminiStreamChunk(parsed, result, onEvent)
+		return buffers.applyGeminiStreamChunk(parsed, result, onEvent)
 	}
 
 	for scanner.Scan() {
@@ -1355,7 +1356,7 @@ func consumeGeminiStream(
 }
 
 // applyGeminiStreamChunk 将单个 GenerateContentResponse 片段合并到 result。
-func applyGeminiStreamChunk(
+func (buffers *streamTextBuffers) applyGeminiStreamChunk(
 	parsed map[string]any,
 	result *portllm.GenerateOutput,
 	onEvent func(portllm.GenerateStreamEvent) error,
@@ -1394,7 +1395,7 @@ func applyGeminiStreamChunk(
 				Text:      think,
 				Signature: strings.TrimSpace(getString(part["thoughtSignature"])),
 			}
-			mergeReasoningDeltaOutput(&result.Reasoning, reasoning)
+			buffers.mergeReasoningDeltaOutput(&result.Reasoning, reasoning)
 			if onEvent != nil {
 				if err := onEvent(portllm.GenerateStreamEvent{
 					Reasoning:  reasoning,
@@ -1409,7 +1410,7 @@ func applyGeminiStreamChunk(
 		if text == "" {
 			continue
 		}
-		result.Text += text
+		appendStreamText(&result.Text, &buffers.text, text)
 		if onEvent != nil {
 			if err := onEvent(portllm.GenerateStreamEvent{
 				Delta:      text,

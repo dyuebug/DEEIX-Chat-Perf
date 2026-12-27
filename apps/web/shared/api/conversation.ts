@@ -413,6 +413,7 @@ function handleStreamEvent(event: ParsedStreamEvent, options: ConversationStream
 }
 
 type ListConversationsOptions = {
+  signal?: AbortSignal;
   page?: number;
   pageSize?: number;
   status?: ConversationStatusFilter;
@@ -474,6 +475,7 @@ export async function listConversations(
     `/api/v1/conversations?${params.toString()}`,
     {
       accessToken,
+      signal: options.signal,
     },
     true,
   );
@@ -1055,6 +1057,7 @@ export async function getConversationToolCallDetail(
 
 // Messages
 type ListMessagesOptions = {
+  signal?: AbortSignal;
   page?: number;
   pageSize?: number;
   tail?: boolean;
@@ -1087,6 +1090,7 @@ export async function listMessagesPage(
     `/api/v1/conversations/${pathParam(conversationPublicID)}/messages?${params.toString()}`,
     {
       accessToken,
+      signal: options.signal,
     },
     true,
   );

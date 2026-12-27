@@ -195,13 +195,15 @@ async function fetchStarredWindow(accessToken: string) {
   });
 }
 
-async function fetchAllStarred(accessToken: string): Promise<ConversationDTO[]> {
+async function fetchAllStarred(accessToken: string, signal?: AbortSignal): Promise<ConversationDTO[]> {
   let page = 1;
   let hasMore = true;
-  let items: ConversationDTO[] = [];
+  const items = new Map<string, ConversationDTO>();
 
   while (hasMore) {
+    if (signal?.aborted) return [];
     const data = await listConversations(accessToken, {
+      signal,
       page,
       pageSize: STARRED_DIALOG_PAGE_SIZE,
       status: "active",
@@ -209,7 +211,8 @@ async function fetchAllStarred(accessToken: string): Promise<ConversationDTO[]> 
     });
 
     const pageItems = data.results ?? [];
-    items = mergeUniqueByPublicID(items, pageItems, sortByStarredAtDesc);
+    if (signal?.aborted) return [];
+    for (const item of pageItems) items.set(item.publicID, item);
 
     const loaded = pageItems.length;
     const total = data.total ?? 0;
@@ -218,7 +221,7 @@ async function fetchAllStarred(accessToken: string): Promise<ConversationDTO[]> 
     page += 1;
   }
 
-  return sortByStarredAtDesc(items);
+  return sortByStarredAtDesc(Array.from(items.values()));
 }
 
 async function fetchActiveProjects(accessToken: string): Promise<ConversationProjectDTO[]> {
@@ -867,12 +870,12 @@ export function useConversationSidebarList({
     return true;
   }, [publishChange, refreshStarredWindow]);
 
-  const loadAllStarred = React.useCallback(async (): Promise<ConversationDTO[]> => {
+  const loadAllStarred = React.useCallback(async (signal?: AbortSignal): Promise<ConversationDTO[]> => {
     const token = await resolveAccessToken();
     if (!token) {
       return [];
     }
-    return fetchAllStarred(token);
+    return fetchAllStarred(token, signal);
   }, []);
 
   return React.useMemo(

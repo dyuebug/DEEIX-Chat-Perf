@@ -503,6 +503,7 @@ func consumeOpenAIGenerateStream(
 	onEvent func(portllm.GenerateStreamEvent) error,
 	allowTextEncodedToolCalls bool,
 ) error {
+	var buffers streamTextBuffers
 	scanner := bufio.NewScanner(reader)
 	scanner.Buffer(make([]byte, 0, 64*1024), maxUpstreamBodyBytes)
 
@@ -524,7 +525,7 @@ func consumeOpenAIGenerateStream(
 		}
 		if strings.TrimSpace(payloadText) == "[DONE]" {
 			if normalizeEndpoint(endpoint) == portllm.EndpointChatCompletions && allowTextEncodedToolCalls {
-				if err := flushChatVisibleBuffer(result, &chatVisibleBuffer, onEvent, true); err != nil {
+				if err := buffers.flushChatVisibleBuffer(result, &chatVisibleBuffer, onEvent, true); err != nil {
 					return err
 				}
 			}
@@ -541,9 +542,9 @@ func consumeOpenAIGenerateStream(
 
 		switch normalizeEndpoint(endpoint) {
 		case portllm.EndpointChatCompletions:
-			return applyChatStreamEvent(adapter, parsed, result, &chatVisibleBuffer, onEvent, allowTextEncodedToolCalls)
+			return buffers.applyChatStreamEvent(adapter, parsed, result, &chatVisibleBuffer, onEvent, allowTextEncodedToolCalls)
 		default:
-			return applyResponsesStreamEvent(adapter, currentEvent, parsed, payloadText, result, onEvent)
+			return buffers.applyResponsesStreamEvent(adapter, currentEvent, parsed, payloadText, result, onEvent)
 		}
 	}
 
@@ -576,7 +577,7 @@ func consumeOpenAIGenerateStream(
 		return err
 	}
 	if normalizeEndpoint(endpoint) == portllm.EndpointChatCompletions && allowTextEncodedToolCalls {
-		if err := flushChatVisibleBuffer(result, &chatVisibleBuffer, onEvent, true); err != nil {
+		if err := buffers.flushChatVisibleBuffer(result, &chatVisibleBuffer, onEvent, true); err != nil {
 			return err
 		}
 	}

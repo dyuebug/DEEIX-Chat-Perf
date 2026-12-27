@@ -568,6 +568,7 @@ func TestParseGeminiInteractionOutputExtractsNativeToolTracesAndUsage(t *testing
 }
 
 func TestApplyGeminiInteractionStreamEventMergesNativeToolDeltas(t *testing.T) {
+	var buffers streamTextBuffers
 	result := &portllm.GenerateOutput{}
 	streamState := newGeminiInteractionStreamState()
 	events := make([]portllm.ToolCall, 0)
@@ -585,7 +586,7 @@ func TestApplyGeminiInteractionStreamEventMergesNativeToolDeltas(t *testing.T) {
 		`{"event_type":"interaction.completed","interaction":{"id":"interaction-tools-stream","steps":[{"type":"google_search_call","arguments":{"query":"latest Gemini news"},"id":"search_call_1"},{"type":"google_search_result","call_id":"search_call_1","result":[{"title":"Gemini","url":"https://example.com/gemini"}]}]}}`,
 	}
 	for _, chunk := range chunks {
-		if err := applyGeminiInteractionStreamEvent(mustDecodeObject(t, chunk), result, streamState, onEvent); err != nil {
+		if err := buffers.applyGeminiInteractionStreamEvent(mustDecodeObject(t, chunk), result, streamState, onEvent); err != nil {
 			t.Fatalf("apply Gemini interaction stream event: %v", err)
 		}
 	}
@@ -610,6 +611,7 @@ func TestApplyGeminiInteractionStreamEventMergesNativeToolDeltas(t *testing.T) {
 }
 
 func TestApplyGeminiInteractionStreamEventPreservesInt64StepIndex(t *testing.T) {
+	var buffers streamTextBuffers
 	result := &portllm.GenerateOutput{}
 	streamState := newGeminiInteractionStreamState()
 	chunks := []string{
@@ -617,7 +619,7 @@ func TestApplyGeminiInteractionStreamEventPreservesInt64StepIndex(t *testing.T) 
 		`{"event_type":"step.delta","index":"9223372036854775807","delta":{"type":"google_search_call","arguments":{"queries":["Gemini"]}}}`,
 	}
 	for _, chunk := range chunks {
-		if err := applyGeminiInteractionStreamEvent(mustDecodeObject(t, chunk), result, streamState, nil); err != nil {
+		if err := buffers.applyGeminiInteractionStreamEvent(mustDecodeObject(t, chunk), result, streamState, nil); err != nil {
 			t.Fatalf("apply Gemini interaction stream event: %v", err)
 		}
 	}
@@ -630,6 +632,7 @@ func TestApplyGeminiInteractionStreamEventPreservesInt64StepIndex(t *testing.T) 
 }
 
 func TestApplyGeminiInteractionStreamEventCapturesThoughtSummaryAndMetadataUsage(t *testing.T) {
+	var buffers streamTextBuffers
 	result := &portllm.GenerateOutput{}
 	streamState := newGeminiInteractionStreamState()
 	reasoningEvents := make([]portllm.ReasoningDelta, 0)
@@ -651,7 +654,7 @@ func TestApplyGeminiInteractionStreamEventCapturesThoughtSummaryAndMetadataUsage
 		`{"event_type":"interaction.completed","interaction":{"id":"interaction-thought-stream","model":"gemini-3.6-flash","status":"completed"}}`,
 	}
 	for _, chunk := range chunks {
-		if err := applyGeminiInteractionStreamEvent(mustDecodeObject(t, chunk), result, streamState, onEvent); err != nil {
+		if err := buffers.applyGeminiInteractionStreamEvent(mustDecodeObject(t, chunk), result, streamState, onEvent); err != nil {
 			t.Fatalf("apply Gemini interaction stream event: %v", err)
 		}
 	}

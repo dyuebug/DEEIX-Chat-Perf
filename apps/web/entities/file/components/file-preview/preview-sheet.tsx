@@ -30,6 +30,11 @@ const SHEET_ZOOM = {
   initial: 0.8,
 };
 
+// HTML 的 colSpan 和 col.span 上限均为 1000，超宽行分段表示。
+function columnSpans(count: number) {
+  return Array.from({ length: Math.ceil(count / 1000) }, (_, i) => Math.min(count - i * 1000, 1000));
+}
+
 function detectDelimiter(text: string): "," | "\t" {
   const firstLine = text.split(/\r?\n/, 1)[0] ?? "";
   const tabCount = (firstLine.match(/\t/g) ?? []).length;
@@ -303,11 +308,15 @@ export function PreviewSheet({ source, toolbarContainer, showLoading = true, onL
                     >
                       <div ref={contentRef} className="w-max min-w-full">
                         <table className="border-collapse text-[12.5px] leading-6">
+                          <colgroup>
+                            {columnSpans(columnCount).map((span, index) => (
+                              <col key={index} span={span} className="border-r border-border/30" />
+                            ))}
+                          </colgroup>
                           <tbody>
                             {activeRows.map((row, rowIndex) => (
                               <tr key={rowIndex} className="border-b border-border/30 align-top">
-                                {Array.from({ length: Math.max(columnCount, 1) }, (_, columnIndex) => {
-                                  const value = row[columnIndex] || "";
+                                {row.map((value, columnIndex) => {
                                   const isHeaderRow = rowIndex === 0;
                                   return (
                                     <td
@@ -321,6 +330,13 @@ export function PreviewSheet({ source, toolbarContainer, showLoading = true, onL
                                     </td>
                                   );
                                 })}
+                                {row.length < columnCount && columnSpans(columnCount - row.length).map((span, index) => (
+                                  <td
+                                    key={index}
+                                    colSpan={span}
+                                    className={cn("border-r border-border/30", rowIndex === 0 && "bg-muted/50")}
+                                  />
+                                ))}
                               </tr>
                             ))}
                           </tbody>

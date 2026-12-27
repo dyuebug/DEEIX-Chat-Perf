@@ -1521,6 +1521,36 @@ func TestListLatestBranchPreviewMessagesReturnsLatestVisibleWindow(t *testing.T)
 	}
 }
 
+func TestListRecentMessagesVisibleTail(t *testing.T) {
+	db, repo, messages := createMessageDeleteFixture(t)
+	if err := db.Delete(&messages[4]).Error; err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		limit int
+		want  []int
+	}{
+		{1, []int{5}},
+		{3, []int{2, 3, 5}},
+		{5, []int{0, 1, 2, 3, 5}},
+		{0, []int{0, 1, 2, 3, 5}},
+		{maxMessageQueryLimit + 1, []int{0, 1, 2, 3, 5}},
+	} {
+		got, total, err := repo.ListRecentMessages(t.Context(), messages[0].ConversationID, tc.limit)
+		if err != nil || total != 5 || len(got) != len(tc.want) {
+			t.Fatalf("limit %d: rows=%d total=%d err=%v", tc.limit, len(got), total, err)
+		}
+		for i, idx := range tc.want {
+			if got[i].ID != messages[idx].ID {
+				t.Fatalf("limit %d: row %d = %d, want %d", tc.limit, i, got[i].ID, messages[idx].ID)
+			}
+		}
+	}
+	if got, total, err := repo.ListRecentMessages(t.Context(), messages[0].ConversationID+1, 30); err != nil || len(got) != 0 || total != 0 {
+		t.Fatalf("empty: rows=%d total=%d err=%v", len(got), total, err)
+	}
+}
+
 func openConversationRepositoryTestDB(t *testing.T) *gorm.DB {
 	t.Helper()
 	name := strings.NewReplacer("/", "_", " ", "_").Replace(t.Name())

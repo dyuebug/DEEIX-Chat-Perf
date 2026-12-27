@@ -1041,9 +1041,15 @@ function QuickMemoryPin({ disabled }: { disabled?: boolean }) {
   );
 }
 
+// 只有操作和编辑器需要响应生成开关，历史正文保持稳定。
+export const AssistantBusyContext = React.createContext(false);
+
+function IdleAction({ children }: { children: React.ReactNode }) {
+  return React.useContext(AssistantBusyContext) ? null : children;
+}
+
 export function AssistantMessageMeta({
   item,
-  busy,
   reaction,
   onCycleBranch,
   onRetry,
@@ -1065,7 +1071,6 @@ export function AssistantMessageMeta({
   showBranchNavigator = true,
 }: {
   item: ChatMetaMessage;
-  busy: boolean;
   reaction: AssistantReaction;
   onCycleBranch: (parentPublicID: string | null, direction: "previous" | "next") => void;
   onRetry: () => void;
@@ -1096,11 +1101,11 @@ export function AssistantMessageMeta({
   const messagePending = Boolean(isLive || item.status?.trim().toLowerCase() === "pending");
   const hasPersistedMessage = Boolean(resolvePersistedPublicID(item.publicID));
   const canRetry = !readOnly && !messagePending && hasPersistedMessage;
-  const canEdit = Boolean(canRetry && !busy && onEdit);
-  const canContinue = Boolean(canRetry && !busy && item.status === "interrupted");
+  const canEdit = Boolean(canRetry && onEdit);
+  const canContinue = Boolean(canRetry && item.status === "interrupted");
   const canFork = Boolean(canRetry && onFork);
   // The backend forbids deleting the root message (empty parentPublicID), so the UI doesn't show the entry at all.
-  const canDelete = Boolean(canRetry && !busy && onDelete && item.parentPublicID);
+  const canDelete = Boolean(canRetry && onDelete && item.parentPublicID);
   const canShowBranchNavigator = Boolean(showBranchNavigator && item.branchNavigator);
   const hasTokenUsage = Boolean(
     (item.inputTokens ?? 0) > 0 ||
@@ -1165,12 +1170,14 @@ export function AssistantMessageMeta({
                   copySucceeded={copySucceeded}
                 />
                 {canEdit ? (
-                  <MetaIconButton
-                    label={t("editReply")}
-                    onClick={onEdit}
-                  >
-                    <Brush strokeWidth={1.8} animateOnHover="default" />
-                  </MetaIconButton>
+                  <IdleAction>
+                    <MetaIconButton
+                      label={t("editReply")}
+                      onClick={onEdit}
+                    >
+                      <Brush strokeWidth={1.8} animateOnHover="default" />
+                    </MetaIconButton>
+                  </IdleAction>
                 ) : null}
                 <MetaIconButton
                   label={t("likeReply")}
@@ -1197,22 +1204,26 @@ export function AssistantMessageMeta({
                   </MetaIconButton>
                 ) : null}
                 {canDelete && onDelete ? (
-                  <DeleteMessageButton
-                    label={t("deleteMessage")}
-                    confirmTitle={t("deleteConfirmTitle")}
-                    confirmDescription={t("deleteConfirmDescription")}
-                    confirmAction={t("deleteConfirmAction")}
-                    cancelAction={t("deleteCancelAction")}
-                    onDelete={onDelete}
-                  />
+                  <IdleAction>
+                    <DeleteMessageButton
+                      label={t("deleteMessage")}
+                      confirmTitle={t("deleteConfirmTitle")}
+                      confirmDescription={t("deleteConfirmDescription")}
+                      confirmAction={t("deleteConfirmAction")}
+                      cancelAction={t("deleteCancelAction")}
+                      onDelete={onDelete}
+                    />
+                  </IdleAction>
                 ) : null}
                 {canContinue && onContinue ? (
-                  <MetaIconButton
-                    label={t("continueReply")}
-                    onClick={onContinue}
-                  >
-                    <Forward strokeWidth={1.8} />
-                  </MetaIconButton>
+                  <IdleAction>
+                    <MetaIconButton
+                      label={t("continueReply")}
+                      onClick={onContinue}
+                    >
+                      <Forward strokeWidth={1.8} />
+                    </MetaIconButton>
+                  </IdleAction>
                 ) : null}
                 {canFork && onFork ? (
                   <ForkMessageButton

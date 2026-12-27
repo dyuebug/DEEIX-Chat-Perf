@@ -153,27 +153,27 @@ export function NavStarred() {
       return;
     }
 
-    let cancelled = false;
+    const controller = new AbortController();
     setDialogLoading(true);
-    void loadAllStarred()
+    void loadAllStarred(controller.signal)
       .then((items) => {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setDialogStarredItems(items);
         }
       })
       .catch(() => {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setDialogStarredItems(starredItems);
         }
       })
       .finally(() => {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setDialogLoading(false);
         }
       });
 
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, [loadAllStarred, showAllStarredDialog, starredItems, starredTotal]);
 

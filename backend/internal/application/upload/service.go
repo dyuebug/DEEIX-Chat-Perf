@@ -120,16 +120,6 @@ type ListFilesInput struct {
 	SortBy      string
 }
 
-type saveUploadedFileInput struct {
-	Store          objectstorage.Store
-	Reader         io.Reader
-	UserPublicID   string
-	FileID         string
-	FileName       string
-	MaxUploadBytes int64
-	DeclaredMIME   string
-}
-
 // FileContentResult 定义文件内容读取结果。
 type FileContentResult struct {
 	File        domainconversation.FileObject
@@ -245,56 +235,63 @@ func (s *Service) UploadFile(ctx context.Context, input UploadFileInput) (*Uploa
 	if err != nil {
 		return nil, err
 	}
-	relativePath, detectedMIME, shaValue, sizeBytes, err := saveUploadedFile(ctx, saveUploadedFileInput{
-		Store:          store,
-		Reader:         input.Reader,
-		UserPublicID:   storageOwner,
-		FileID:         fileID,
-		FileName:       normalizedName,
-		MaxUploadBytes: maxUploadBytes,
-		DeclaredMIME:   normalizedMIME,
-	})
+	staged, err := stageUploadedFile(input.Reader, fileID, normalizedName, maxUploadBytes, normalizedMIME)
 	if err != nil {
 		if errors.Is(err, errLocalFileTooLarge) {
 			return nil, s.errFileTooLarge()
 		}
 		return nil, err
 	}
+	defer os.Remove(staged.absolutePath) //nolint:errcheck
+	detectedMIME, shaValue, sizeBytes := staged.detectedMIME, staged.sha256, staged.sizeBytes
 	category := inferFileCategory(detectedMIME, normalizedName)
-	removeUploadedObject := func(path string) {
-		cleanupCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 10*time.Second)
-		defer cancel()
-		err := store.Delete(cleanupCtx, path)
-		if err != nil && s.logger != nil {
-			s.logger.Warn("remove_uploaded_file_failed", zap.String("path", path), zap.Error(err))
-		}
-	}
-
 	if isDangerousMIME(detectedMIME) {
-		removeUploadedObject(relativePath)
 		return nil, s.errDangerousMIMEType()
 	}
 	if !isAllowedMIME(detectedMIME, cfg) {
-		removeUploadedObject(relativePath)
 		return nil, s.errMIMEBlocked()
 	}
 	if typeLimit := maxBytesForCategory(category, cfg); input.MaxBytes <= 0 && typeLimit > 0 && sizeBytes > typeLimit {
-		removeUploadedObject(relativePath)
 		return nil, s.errFileTooLarge()
 	}
 	releaseUploadGate, err := s.acquireUploadGate(ctx, ownerUserID, shaValue, sizeBytes)
 	if err != nil {
-		removeUploadedObject(relativePath)
 		return nil, err
 	}
 	defer releaseUploadGate()
 
-	if result, reused, reuseErr := s.tryReuseExistingFile(ctx, store, ownerUserID, shaValue, sizeBytes, quotaBytes); reuseErr != nil {
-		removeUploadedObject(relativePath)
-		return nil, reuseErr
-	} else if reused {
-		removeUploadedObject(relativePath)
-		return result, nil
+	// 复用命中只读旧对象。需要替换损坏对象时，必须先确认新对象已成功写入。
+	var relativePath string
+	ensureStored := func() error {
+		if relativePath != "" {
+			return nil
+		}
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		path, err := putStagedUpload(ctx, store, staged, storageOwner, fileID, normalizedName)
+		if err == nil {
+			relativePath = path
+		}
+		return err
+	}
+	committed := false
+	defer func() {
+		if committed || relativePath == "" {
+			return
+		}
+		cleanupCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 10*time.Second)
+		defer cancel()
+		if err := store.Delete(cleanupCtx, relativePath); err != nil && s.logger != nil {
+			s.logger.Warn("remove_uploaded_file_failed", zap.String("path", relativePath), zap.Error(err))
+		}
+	}()
+
+	if result, reused, err := s.tryReuseExistingFile(ctx, store, ownerUserID, shaValue, sizeBytes, quotaBytes, ensureStored); err != nil || reused {
+		return result, err
+	}
+	if err := ensureStored(); err != nil {
+		return nil, err
 	}
 
 	fileItem := &domainconversation.FileObject{
@@ -318,27 +315,19 @@ func (s *Service) UploadFile(ctx context.Context, input UploadFileInput) (*Uploa
 	}
 
 	quota, err := s.repo.CreateFileObjectAndConsumeQuota(ctx, fileItem, quotaBytes)
-	if err != nil && errors.Is(err, repository.ErrDuplicate) {
-		if result, reused, reuseErr := s.tryReuseExistingFile(ctx, store, ownerUserID, shaValue, sizeBytes, quotaBytes); reuseErr != nil {
-			removeUploadedObject(relativePath)
-			return nil, reuseErr
-		} else if reused {
-			removeUploadedObject(relativePath)
-			return result, nil
+	if errors.Is(err, repository.ErrDuplicate) {
+		if result, reused, reuseErr := s.tryReuseExistingFile(ctx, store, ownerUserID, shaValue, sizeBytes, quotaBytes, ensureStored); reuseErr != nil || reused {
+			return result, reuseErr
 		}
 		quota, err = s.repo.CreateFileObjectAndConsumeQuota(ctx, fileItem, quotaBytes)
 	}
 	if err != nil {
-		if errors.Is(err, repository.ErrDuplicate) {
-			removeUploadedObject(relativePath)
-			return nil, err
-		}
-		removeUploadedObject(relativePath)
 		if errors.Is(err, repository.ErrStorageQuotaExceeded) || errors.Is(err, s.errors.StorageQuotaExceeded) {
 			return nil, s.errStorageQuotaExceeded()
 		}
 		return nil, err
 	}
+	committed = true
 	initializeCtx, cancelInitialize := context.WithTimeout(context.WithoutCancel(ctx), 15*time.Second)
 	initErr := s.initializeUploadedFile(initializeCtx, fileItem)
 	cancelInitialize()
@@ -407,6 +396,7 @@ func (s *Service) tryReuseExistingFile(
 	shaValue string,
 	sizeBytes int64,
 	quotaBytes int64,
+	ensureStored func() error,
 ) (*UploadFileResult, bool, error) {
 	for {
 		existingFile, err := s.repo.GetLatestActiveFileObjectBySHA(ctx, userID, shaValue, sizeBytes)
@@ -422,6 +412,9 @@ func (s *Service) tryReuseExistingFile(
 			return nil, false, matchErr
 		}
 		if !matches {
+			if err := ensureStored(); err != nil {
+				return nil, false, err
+			}
 			if s.logger != nil {
 				s.logger.Warn("stale_file_object_content_mismatch",
 					zap.String("file_id", existingFile.FileID),
@@ -962,40 +955,26 @@ func isDangerousMIME(mimeType string) bool {
 	return blocked
 }
 
-func saveUploadedFile(ctx context.Context, input saveUploadedFileInput) (string, string, string, int64, error) {
-	normalizedUserID := strings.TrimSpace(input.UserPublicID)
-	if normalizedUserID == "" {
-		normalizedUserID = "unknown_user"
-	}
-	if input.MaxUploadBytes <= 0 {
-		input.MaxUploadBytes = 20 * 1024 * 1024
-	}
-
-	staged, err := stageUploadedFile(input.Reader, input.FileID, input.FileName, input.MaxUploadBytes, input.DeclaredMIME)
-	if err != nil {
-		return "", "", "", 0, err
-	}
-	defer os.Remove(staged.absolutePath) //nolint:errcheck
-
+func putStagedUpload(ctx context.Context, store objectstorage.Store, staged stagedUpload, storageOwner, fileID, fileName string) (string, error) {
 	now := time.Now()
 	relativePath := filepath.Join(
-		normalizedUserID,
+		storageOwner,
 		now.Format("2006"),
 		now.Format("01"),
-		input.FileID+"_"+sanitizeFileName(input.FileName),
+		fileID+"_"+fileName,
 	)
 	relativePath = filepath.ToSlash(relativePath)
 	tmpFile, err := os.Open(staged.absolutePath)
 	if err != nil {
-		return "", "", "", 0, err
+		return "", err
 	}
 	defer tmpFile.Close() //nolint:errcheck
-	if _, err = input.Store.Put(ctx, relativePath, tmpFile, objectstorage.PutOptions{
+	if _, err = store.Put(ctx, relativePath, tmpFile, objectstorage.PutOptions{
 		SizeBytes:   staged.sizeBytes,
 		ContentType: staged.detectedMIME,
 	}); err != nil {
-		return "", "", "", 0, err
+		return "", err
 	}
 
-	return relativePath, staged.detectedMIME, staged.sha256, staged.sizeBytes, nil
+	return relativePath, nil
 }

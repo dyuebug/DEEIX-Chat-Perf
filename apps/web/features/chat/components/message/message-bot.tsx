@@ -15,7 +15,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { MessageAttachmentRow } from "@/features/chat/components/message/message-attachment";
 import { MessageKnowledgeSources } from "@/features/chat/components/message/message-knowledge-sources";
 import type { AssistantReaction, MessageCopyHandler } from "@/features/chat/components/message/message-meta";
-import { AssistantMessageMeta } from "@/features/chat/components/message/message-meta";
+import { AssistantBusyContext, AssistantMessageMeta } from "@/features/chat/components/message/message-meta";
 import { MessageAgentTrace, MessageProcessTrace } from "@/features/chat/components/message/message-process-trace";
 import { UpstreamExchangeDetails } from "@/features/chat/components/message/message-upstream-debug";
 import { useChatInlineVideoSource } from "@/features/chat/hooks/use-chat-inline-video-source";
@@ -138,7 +138,6 @@ function resolveEditableImageAttachment(
 
 type ChatMessageBotProps = {
   item: ChatAreaMessage;
-  busy?: boolean;
   reaction: AssistantReaction;
   onRetryAssistantMessage: (message: ChatAreaMessage) => Promise<void> | void;
   onContinueAssistantMessage?: (message: ChatAreaMessage) => Promise<void> | void;
@@ -176,7 +175,6 @@ type ChatMessageBotProps = {
 
 export function ChatMessageBot({
   item,
-  busy = false,
   reaction,
   onRetryAssistantMessage,
   onContinueAssistantMessage,
@@ -354,51 +352,55 @@ export function ChatMessageBot({
     const unchanged = nextContent === item.content.trim();
 
     return (
-      <div className="flex justify-start">
-        <div className={cn("w-full rounded-lg bg-muted/40 p-3 text-foreground", contentWidthClassName)}>
-          <Textarea
-            autoFocus
-            value={editingValue}
-            className="chat-font-content min-h-[160px] resize-none rounded-lg border-border border-[0.5px] bg-background px-3 py-2 text-sm leading-7 shadow-none focus-visible:border-primary focus-visible:ring-0"
-            style={{ fontFamily: "var(--font-chat)", fontWeight: "var(--font-chat-weight)" }}
-            onChange={(event) => setEditingValue(event.target.value)}
-            onCompositionStart={() => {
-              editingComposingRef.current = true;
-            }}
-            onCompositionEnd={() => {
-              editingComposingRef.current = false;
-            }}
-            onKeyDown={(event) => {
-              if (isImeComposingKeyEvent(event, editingComposingRef.current) || !isSendShortcutEvent(sendShortcut, event)) {
-                return;
-              }
-              // The send key is never a newline here; only what the save button could run happens.
-              event.preventDefault();
-              if (busy || nextContent.length === 0 || unchanged) {
-                return;
-              }
-              void onEditSave();
-            }}
-          />
-          <div className="mt-3 flex items-center justify-end gap-2">
-            <Button
-              variant="ghost"
-              className="rounded-lg text-xs font-medium"
-              onClick={() => setIsEditing(false)}
-            >
-              {tCommon("cancel")}
-            </Button>
-            <Button
-              variant="default"
-              className="rounded-lg text-xs font-medium shadow-none hover:bg-primary/60"
-              disabled={busy || nextContent.length === 0 || unchanged}
-              onClick={() => void onEditSave()}
-            >
-              {tCommon("save")}
-            </Button>
+      <AssistantBusyContext.Consumer>
+        {(busy) => (
+          <div className="flex justify-start">
+            <div className={cn("w-full rounded-lg bg-muted/40 p-3 text-foreground", contentWidthClassName)}>
+              <Textarea
+                autoFocus
+                value={editingValue}
+                className="chat-font-content min-h-[160px] resize-none rounded-lg border-border border-[0.5px] bg-background px-3 py-2 text-sm leading-7 shadow-none focus-visible:border-primary focus-visible:ring-0"
+                style={{ fontFamily: "var(--font-chat)", fontWeight: "var(--font-chat-weight)" }}
+                onChange={(event) => setEditingValue(event.target.value)}
+                onCompositionStart={() => {
+                  editingComposingRef.current = true;
+                }}
+                onCompositionEnd={() => {
+                  editingComposingRef.current = false;
+                }}
+                onKeyDown={(event) => {
+                  if (isImeComposingKeyEvent(event, editingComposingRef.current) || !isSendShortcutEvent(sendShortcut, event)) {
+                    return;
+                  }
+                  // The send key is never a newline here; only what the save button could run happens.
+                  event.preventDefault();
+                  if (busy || nextContent.length === 0 || unchanged) {
+                    return;
+                  }
+                  void onEditSave();
+                }}
+              />
+              <div className="mt-3 flex items-center justify-end gap-2">
+                <Button
+                  variant="ghost"
+                  className="rounded-lg text-xs font-medium"
+                  onClick={() => setIsEditing(false)}
+                >
+                  {tCommon("cancel")}
+                </Button>
+                <Button
+                  variant="default"
+                  className="rounded-lg text-xs font-medium shadow-none hover:bg-primary/60"
+                  disabled={busy || nextContent.length === 0 || unchanged}
+                  onClick={() => void onEditSave()}
+                >
+                  {tCommon("save")}
+                </Button>
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
+        )}
+      </AssistantBusyContext.Consumer>
     );
   }
 
@@ -506,7 +508,6 @@ export function ChatMessageBot({
 
       <AssistantMessageMeta
         item={item}
-        busy={busy}
         reaction={reaction}
         onCycleBranch={onCycleMessageBranch}
         onRetry={onRetry}

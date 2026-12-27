@@ -4,8 +4,8 @@ import * as React from "react";
 
 import {
   type ChatArtifact,
+  createArtifactExtractor,
   extractArtifactsFromContent,
-  extractArtifactsFromMessages,
   type OpenCodeArtifactInput,
 } from "@/features/chat/model/chat-artifacts";
 import type { ChatAreaMessage } from "@/features/chat/types/messages";
@@ -118,7 +118,8 @@ function findReplacementArtifact(artifacts: ChatArtifact[], previous: ChatArtifa
 
 export function useChatArtifacts({ scopeKey, transient = false, messages }: UseChatArtifactsParams) {
   const { isInline, inlineLayout } = useArtifactViewport();
-  const artifacts = React.useMemo(() => extractArtifactsFromMessages(messages), [messages]);
+  const extract = React.useMemo(createArtifactExtractor, []);
+  const artifacts = React.useMemo(() => extract(messages), [extract, messages]);
   const latestArtifact = artifacts.at(-1) ?? null;
   const [activeArtifactID, setActiveArtifactID] = React.useState<string | null>(null);
   const [dismissedArtifactID, setDismissedArtifactID] = React.useState<string | null>(null);

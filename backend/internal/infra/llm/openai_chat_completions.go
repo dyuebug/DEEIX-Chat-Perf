@@ -312,7 +312,7 @@ func chatCompletionsPlainText(parts []map[string]any) (string, bool) {
 	return strings.Join(texts, "\n\n"), true
 }
 
-func applyChatStreamEvent(
+func (buffers *streamTextBuffers) applyChatStreamEvent(
 	adapter string,
 	parsed map[string]any,
 	result *portllm.GenerateOutput,
@@ -327,15 +327,15 @@ func applyChatStreamEvent(
 	delta := extractChatStreamDelta(parsed)
 	if delta != "" {
 		if allowTextEncodedToolCalls {
-			if err := bufferChatVisibleDelta(result, visibleTextBuffer, delta, onEvent); err != nil {
+			if err := buffers.bufferChatVisibleDelta(result, visibleTextBuffer, delta, onEvent); err != nil {
 				return err
 			}
-		} else if err := emitChatVisibleDelta(result, delta, onEvent); err != nil {
+		} else if err := buffers.emitChatVisibleDelta(result, delta, onEvent); err != nil {
 			return err
 		}
 	}
 	if reasoning := extractChatStreamReasoningDelta(parsed); reasoning != nil && reasoning.Text != "" {
-		mergeReasoningDeltaOutput(&result.Reasoning, reasoning)
+		buffers.mergeReasoningDeltaOutput(&result.Reasoning, reasoning)
 		if onEvent != nil {
 			if err := onEvent(portllm.GenerateStreamEvent{
 				Reasoning:  reasoning,
@@ -515,16 +515,16 @@ func extractChatVisibleContentText(raw any) string {
 	}
 }
 
-func bufferChatVisibleDelta(result *portllm.GenerateOutput, buffer *string, delta string, onEvent func(portllm.GenerateStreamEvent) error) error {
+func (buffers *streamTextBuffers) bufferChatVisibleDelta(result *portllm.GenerateOutput, buffer *string, delta string, onEvent func(portllm.GenerateStreamEvent) error) error {
 	if result == nil || buffer == nil || delta == "" {
 		return nil
 	}
 	*buffer += delta
-	return flushChatVisibleBuffer(result, buffer, onEvent, false)
+	return buffers.flushChatVisibleBuffer(result, buffer, onEvent, false)
 }
 
 // flushChatVisibleBuffer 在 DeepSeek DSML 模式下延迟释放可见文本，确保完整工具调用不会作为普通文本输出。
-func flushChatVisibleBuffer(result *portllm.GenerateOutput, buffer *string, onEvent func(portllm.GenerateStreamEvent) error, final bool) error {
+func (buffers *streamTextBuffers) flushChatVisibleBuffer(result *portllm.GenerateOutput, buffer *string, onEvent func(portllm.GenerateStreamEvent) error, final bool) error {
 	if result == nil || buffer == nil || *buffer == "" {
 		return nil
 	}
@@ -534,7 +534,7 @@ func flushChatVisibleBuffer(result *portllm.GenerateOutput, buffer *string, onEv
 		if cleanText == "" {
 			return nil
 		}
-		return emitChatVisibleDelta(result, cleanText, onEvent)
+		return buffers.emitChatVisibleDelta(result, cleanText, onEvent)
 	}
 	if !final && maybeDSMLToolCallsPrefix(*buffer) {
 		return nil
@@ -544,15 +544,15 @@ func flushChatVisibleBuffer(result *portllm.GenerateOutput, buffer *string, onEv
 	}
 	text := *buffer
 	*buffer = ""
-	return emitChatVisibleDelta(result, text, onEvent)
+	return buffers.emitChatVisibleDelta(result, text, onEvent)
 }
 
 // emitChatVisibleDelta 统一写入可见文本并发送流式增量事件。
-func emitChatVisibleDelta(result *portllm.GenerateOutput, delta string, onEvent func(portllm.GenerateStreamEvent) error) error {
+func (buffers *streamTextBuffers) emitChatVisibleDelta(result *portllm.GenerateOutput, delta string, onEvent func(portllm.GenerateStreamEvent) error) error {
 	if delta == "" {
 		return nil
 	}
-	result.Text += delta
+	appendStreamText(&result.Text, &buffers.text, delta)
 	if onEvent == nil {
 		return nil
 	}

@@ -152,9 +152,9 @@ export function resolveArtifactDownloadName(kind: ArtifactPreviewKind): string {
   return "artifact-preview.html";
 }
 
-export function extractArtifactsFromContent(
-  message: Pick<ChatAreaMessage, "content" | "isStreaming" | "key" | "publicID" | "runID" | "updatedAt">,
-): ChatArtifact[] {
+type ArtifactSource = Pick<ChatAreaMessage, "content" | "isStreaming" | "key" | "publicID" | "runID" | "updatedAt">;
+
+export function extractArtifactsFromContent(message: ArtifactSource): ChatArtifact[] {
   const content = message.content;
   const artifacts: ChatArtifact[] = [];
   const lines = content.split(/\r?\n/);
@@ -235,6 +235,27 @@ export function extractArtifactsFromContent(
   return artifacts;
 }
 
-export function extractArtifactsFromMessages(messages: ChatAreaMessage[]): ChatArtifact[] {
-  return messages.flatMap((message) => (message.role === "assistant" ? extractArtifactsFromContent(message) : []));
+// 消息投影会重建对象。仅保留上一轮的提取输入和结果，不保留附件、轨迹或已离开的分支。
+export function createArtifactExtractor() {
+  type Entry = ArtifactSource & { artifacts: ChatArtifact[] };
+  let previous = new Map<string, Entry>();
+  return (messages: ChatAreaMessage[]) => {
+    const next = new Map<string, Entry>();
+    const result: ChatArtifact[] = [];
+    for (const message of messages) {
+      if (message.role !== "assistant") continue;
+      const { key, publicID, runID, updatedAt, isStreaming, content } = message;
+      let entry = previous.get(key);
+      if (
+        !entry || entry.content !== content || entry.isStreaming !== isStreaming ||
+        entry.publicID !== publicID || entry.runID !== runID || entry.updatedAt !== updatedAt
+      ) {
+        entry = { key, publicID, runID, updatedAt, isStreaming, content, artifacts: extractArtifactsFromContent(message) };
+      }
+      next.set(key, entry);
+      for (const artifact of entry.artifacts) result.push(artifact);
+    }
+    previous = next;
+    return result;
+  };
 }

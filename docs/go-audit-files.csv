@@ -1,0 +1,944 @@
+文件,包名,审查范围,旧审计报告,类别,AST 命中数（静态位点）
+backend/cmd/catalog-snapshot/main.go,main,与核心性能路径无关,未见引用,源码,context.Background=1 context.WithTimeout=1 filepath.Dir=1 filepath.Join=1 fmt.Errorf=3 fmt.Fprintf=1 fmt.Fprintln=1 fmt.Printf=1 fmt.Sprintf=2 func=7 os.Exit=1 os.MkdirAll=1 os.ReadFile=2 os.Remove=1 os.Rename=1 os.WriteFile=1 range=2 string=1 strings.Split=1 strings.TrimSpace=1 time.Now=1
+backend/cmd/server/main.go,main,已深入分析,未见引用,源码,func=1
+backend/docs/docs.go,docs,自动生成代码,未见引用,源码,func=1
+backend/internal/app/app.go,app,已深入分析,明确引用,源码,.Close=5 .Stop=1 .Sync=1 .Wait=1 append=1 chan=4 context.Background=12 context.WithCancel=1 context.WithTimeout=4 fmt.Errorf=3 fmt.Sprintf=1 func=13 go=1 make=3 range=1 select=1 send=1 strings.TrimSpace=1 sync.Once=1 time.Duration=1 time.Now=1
+backend/internal/app/doc.go,app,已初步检查,未见引用,源码,
+backend/internal/app/infrastructure.go,app,已初步检查,未见引用,源码,append=7 context.WithTimeout=2 func=2 make=1
+backend/internal/application/admin/dto.go,admin,已初步检查,未见引用,源码,
+backend/internal/application/admin/errs.go,admin,已初步检查,未见引用,源码,
+backend/internal/application/admin/openwebui_import.go,admin,已初步检查,未见引用,源码,append=3 base64.RawURLEncoding=2 base64.RawURLEncoding.EncodeToString=2 for=2 func=11 make=5 range=5 string=1 strings.ToLower=4 strings.Trim=4 strings.TrimSpace=8 time.Now=2
+backend/internal/application/admin/service.go,admin,已初步检查,未见引用,源码,append=7 func=36 json.Marshal=1 make=10 range=11 string=1 strings.ReplaceAll=1 strings.Split=1 strings.ToLower=2 strings.ToUpper=1 strings.TrimSpace=16 time.LoadLocation=1 time.Now=3
+backend/internal/application/admin/service_logs.go,admin,已初步检查,未见引用,源码,func=9
+backend/internal/application/admin/service_permission_group.go,admin,已初步检查,未见引用,源码,append=2 func=19 make=6 range=4 strings.TrimSpace=6
+backend/internal/application/admin/service_test.go,admin,待进一步检查,未见引用,测试,append=1 context.Background=19 func=63 make=2 range=3 time.Date=1
+backend/internal/application/announcement/errs.go,announcement,已初步检查,未见引用,源码,
+backend/internal/application/announcement/service.go,announcement,已初步检查,未见引用,源码,func=12 strings.TrimSpace=7
+backend/internal/application/announcement/service_test.go,announcement,待进一步检查,未见引用,测试,.Add=3 .Close=3 context.Background=11 func=13 time.Date=2 time.Now=2
+backend/internal/application/audit/errs.go,audit,已初步检查,未见引用,源码,
+backend/internal/application/audit/service.go,audit,已初步检查,未见引用,源码,func=4 json.Marshal=1 string=1 strings.TrimSpace=6
+backend/internal/application/audit/service_test.go,audit,待进一步检查,未见引用,测试,context.Background=1 func=3
+backend/internal/application/auth/dto.go,auth,已初步检查,未见引用,源码,
+backend/internal/application/auth/errs.go,auth,已初步检查,未见引用,源码,func=7
+backend/internal/application/auth/errs_test.go,auth,待进一步检查,未见引用,测试,func=1 range=1
+backend/internal/application/auth/keyring_test.go,auth,待进一步检查,未见引用,测试,func=1
+backend/internal/application/auth/local.go,auth,已初步检查,未见引用,源码,.Add=1 .Lock=2 .Unlock=2 base64.RawURLEncoding=1 base64.RawURLEncoding.EncodeToString=1 func=3 make=1 strings.TrimSpace=2 sync.Mutex=1 time.Now=4
+backend/internal/application/auth/local_test.go,auth,待进一步检查,未见引用,测试,.Add=1 .Lock=1 .Unlock=1 append=1 context.Background=8 func=13 range=1 time.Now=1
+backend/internal/application/auth/provider.go,auth,已初步检查,未见引用,源码,.Query=2 append=7 base64.RawURLEncoding=2 base64.RawURLEncoding.EncodeToString=2 fmt.Errorf=10 for=1 func=55 json.Marshal=1 json.Unmarshal=4 make=8 range=12 regexp.MustCompile=2 string=2 strings.Contains=1 strings.HasPrefix=4 strings.HasSuffix=4 strings.ReplaceAll=1 strings.Split=2 strings.ToLower=7 strings.Trim=3 strings.TrimRight=3 strings.TrimSpace=54 time.Now=3
+backend/internal/application/auth/provider_bridge.go,auth,已初步检查,未见引用,源码,.Add=2 .Query=1 base64.RawURLEncoding=3 base64.RawURLEncoding.DecodeString=1 base64.RawURLEncoding.EncodeToString=2 fmt.Errorf=1 func=21 json.Marshal=2 json.Unmarshal=2 make=1 string=1 strings.Split=1 strings.TrimRight=1 strings.TrimSpace=18 time.Now=5
+backend/internal/application/auth/provider_bridge_test.go,auth,待进一步检查,未见引用,测试,.Add=1 .Close=1 .Query=12 context.Background=21 func=7 range=2 strings.Contains=3 strings.Repeat=13 time.Now=1
+backend/internal/application/auth/provider_test.go,auth,待进一步检查,未见引用,测试,.Close=6 append=4 context.Background=21 func=44 make=1 range=5 strings.Contains=4 strings.HasSuffix=1 strings.Repeat=3 time.Now=1
+backend/internal/application/auth/refresh_reuse_test.go,auth,待进一步检查,未见引用,测试,.Add=1 append=1 context.Background=2 func=9 time.Now=1
+backend/internal/application/auth/registration.go,auth,已初步检查,未见引用,源码,.Add=5 .Close=5 append=3 fmt.Sprintf=7 for=1 func=48 make=2 range=5 string=3 strings.Contains=1 strings.ContainsFunc=1 strings.Cut=1 strings.FieldsFunc=1 strings.Index=2 strings.Join=1 strings.ToLower=5 strings.Trim=4 strings.TrimLeft=1 strings.TrimPrefix=1 strings.TrimRight=1 strings.TrimSpace=38 time.Now=11
+backend/internal/application/auth/registration_test.go,auth,待进一步检查,未见引用,测试,.Add=2 .Close=1 context.Background=11 for=1 func=32 range=6 reflect.DeepEqual=1 strings.Contains=14 strings.HasSuffix=1 strings.Repeat=1 time.Now=4
+backend/internal/application/auth/security_verification.go,auth,已初步检查,未见引用,源码,append=3 func=6 make=1 range=1 strings.TrimSpace=4
+backend/internal/application/auth/service.go,auth,已初步检查,未见引用,源码,.Add=4 append=5 base64.RawURLEncoding=1 base64.RawURLEncoding.EncodeToString=1 fmt.Errorf=1 fmt.Sprintf=1 func=49 json.Marshal=2 json.Unmarshal=1 make=5 range=4 sort.SliceStable=1 sort.Strings=1 string=4 strings.Contains=1 strings.EqualFold=2 strings.ReplaceAll=1 strings.ToLower=1 strings.TrimSpace=27 time.Duration=3 time.LoadLocation=2 time.Now=12
+backend/internal/application/auth/service_login_lock_test.go,auth,待进一步检查,未见引用,测试,.Add=3 append=1 context.Background=4 func=13 range=1 string=2 time.Now=3
+backend/internal/application/auth/service_test.go,auth,待进一步检查,未见引用,测试,.Add=12 append=2 context.Background=6 func=17 range=1 time.Now=7
+backend/internal/application/auth/service_test_helper_test.go,auth,待进一步检查,未见引用,测试,func=1
+backend/internal/application/auth/session_metadata.go,auth,已初步检查,未见引用,源码,func=13 strings.Contains=27 strings.TrimSpace=35
+backend/internal/application/auth/turnstile.go,auth,已初步检查,未见引用,源码,fmt.Sprintf=2 func=1 json.Unmarshal=1 strings.Join=1 strings.TrimSpace=5
+backend/internal/application/auth/two_factor.go,auth,已初步检查,未见引用,源码,.Add=2 append=1 base64.RawStdEncoding=1 base64.RawStdEncoding.EncodeToString=1 fmt.Sprintf=2 for=1 func=25 json.Marshal=2 json.Unmarshal=1 make=7 range=3 string=2 strings.Repeat=1 strings.ReplaceAll=1 strings.ToUpper=2 strings.TrimRight=1 strings.TrimSpace=15 time.Now=7
+backend/internal/application/auth/two_factor_test.go,auth,待进一步检查,未见引用,测试,.Add=1 .Query=1 context.Background=5 func=12 strings.Contains=1 strings.HasPrefix=1 time.Now=2 time.Unix=2
+backend/internal/application/billing/errs.go,billing,已初步检查,未见引用,源码,
+backend/internal/application/billing/official_pricing.go,billing,已初步检查,未见引用,源码,.Lock=1 .Unlock=1 append=26 fmt.Errorf=3 fmt.Sprintf=2 func=22 json.MarshalIndent=2 json.NewDecoder=1 json.Unmarshal=5 make=13 range=14 sort.Slice=1 sort.Strings=1 string=2 strings.HasPrefix=2 strings.NewReader=1 strings.ToLower=1 strings.TrimSpace=13 sync.Mutex=1 time.Now=1 time.Since=1
+backend/internal/application/billing/official_pricing_regression_test.go,billing,待进一步检查,未见引用,测试,append=1 fmt.Sprintf=3 func=6 json.Marshal=1 json.Unmarshal=2 range=13 reflect.DeepEqual=2 time.Now=1
+backend/internal/application/billing/official_pricing_snapshot.go,billing,已初步检查,未见引用,源码,.Close=2 .Lock=1 .Unlock=1 bytes.NewReader=1 fmt.Errorf=4 func=3 io.LimitReader=1 io.ReadAll=1 json.NewEncoder=1
+backend/internal/application/billing/official_pricing_snapshot_test.go,billing,待进一步检查,未见引用,测试,func=5 range=1 string=2 time.Date=3 time.Now=1
+backend/internal/application/billing/official_pricing_test.go,billing,待进一步检查,未见引用,测试,append=1 context.Background=11 func=21 json.Unmarshal=1 range=7 reflect.DeepEqual=1 time.Now=3
+backend/internal/application/billing/payment_checkout.go,billing,已初步检查,未见引用,源码,fmt.Errorf=2 fmt.Sprintf=1 func=5
+backend/internal/application/billing/payment_checkout_test.go,billing,待进一步检查,未见引用,测试,func=5
+backend/internal/application/billing/schedule_pricing.go,billing,已初步检查,未见引用,源码,append=4 fmt.Sprintf=2 for=1 func=7 json.Marshal=1 json.Unmarshal=1 make=3 range=7 sort.Ints=1 sort.Slice=1 string=1 strings.TrimSpace=3 time.Parse=1
+backend/internal/application/billing/schedule_pricing_test.go,billing,待进一步检查,未见引用,测试,context.Background=1 for=1 func=8 json.Unmarshal=1 make=1 range=4 string=1 time.ParseInLocation=1
+backend/internal/application/billing/service.go,billing,已初步检查,未见引用,源码,.Add=3 .Lock=2 .RLock=1 .RUnlock=2 .Unlock=2 append=32 fmt.Errorf=1 fmt.Sprintf=1 for=6 forever=1 func=139 json.Marshal=4 json.Unmarshal=2 make=32 range=35 sort.SliceStable=1 string=4 strings.EqualFold=1 strings.HasPrefix=1 strings.ToLower=6 strings.ToUpper=2 strings.TrimSpace=79 sync.RWMutex=1 time.Date=15 time.Month=1 time.Now=19
+backend/internal/application/billing/service_audit.go,billing,已初步检查,未见引用,源码,func=2
+backend/internal/application/billing/service_group_rate_test.go,billing,待进一步检查,未见引用,测试,append=1 context.Background=8 context.TODO=1 func=12 json.Unmarshal=3
+backend/internal/application/billing/service_mcp_tool_test.go,billing,待进一步检查,未见引用,测试,func=3
+backend/internal/application/billing/service_model_identity_test.go,billing,待进一步检查,未见引用,测试,.Add=2 append=2 context.Background=22 func=76 json.Unmarshal=11 make=4 range=7 time.Date=2 time.Now=3
+backend/internal/application/billing/service_personal_model_test.go,billing,待进一步检查,未见引用,测试,context.Background=4 func=4 time.Now=2
+backend/internal/application/billing/service_redemption.go,billing,已初步检查,未见引用,源码,append=6 fmt.Sprintf=2 for=1 func=26 json.Unmarshal=1 make=6 range=5 strings.ToUpper=2 strings.TrimSpace=17 time.Now=3
+backend/internal/application/billing/service_redemption_test.go,billing,待进一步检查,未见引用,测试,.Add=1 append=3 context.Background=24 func=29 range=5 time.Now=1
+backend/internal/application/billing/service_statistics_test.go,billing,待进一步检查,未见引用,测试,func=2 range=2 time.Date=3
+backend/internal/application/billing/service_subscription_timeline_test.go,billing,待进一步检查,未见引用,测试,.Add=11 context.Background=13 func=12 range=1 time.Date=3 time.Now=7
+backend/internal/application/billing/service_tiered_test.go,billing,待进一步检查,未见引用,测试,func=6 range=1
+backend/internal/application/billing/service_usage_estimate_test.go,billing,待进一步检查,未见引用,测试,context.Background=6 func=4 range=2
+backend/internal/application/billing/service_usage_summary_test.go,billing,待进一步检查,未见引用,测试,func=1 time.Date=1
+backend/internal/application/billing/view.go,billing,已初步检查,未见引用,源码,
+backend/internal/application/channel/dto.go,channel,已初步检查,未见引用,源码,func=2
+backend/internal/application/channel/errs.go,channel,已初步检查,未见引用,源码,func=2
+backend/internal/application/channel/external_model_protocols.go,channel,已初步检查,未见引用,源码,append=3 func=7 json.Marshal=1 make=3 range=6 string=1 strings.LastIndex=1 strings.ToLower=1 strings.TrimSpace=2
+backend/internal/application/channel/external_model_protocols_test.go,channel,待进一步检查,未见引用,测试,func=2 range=2 strings.Join=2
+backend/internal/application/channel/input.go,channel,已初步检查,未见引用,源码,
+backend/internal/application/channel/keyring_test.go,channel,待进一步检查,未见引用,测试,func=1
+backend/internal/application/channel/model_catalog.go,channel,已初步检查,未见引用,源码,append=2 func=26 json.Marshal=2 json.Unmarshal=2 make=7 range=11 string=2 strings.HasPrefix=14 strings.ToLower=15 strings.TrimSpace=17
+backend/internal/application/channel/model_catalog_test.go,channel,待进一步检查,未见引用,测试,func=42 json.Unmarshal=8 range=29
+backend/internal/application/channel/model_reasoning_view.go,channel,已初步检查,未见引用,源码,append=1 func=3 json.Unmarshal=2 make=2 range=3 strings.TrimSpace=4
+backend/internal/application/channel/model_reasoning_view_test.go,channel,待进一步检查,未见引用,测试,func=2 range=1 reflect.DeepEqual=2
+backend/internal/application/channel/service.go,channel,已初步检查,未见引用,源码,.Lock=1 .Unlock=1 func=13 make=1 range=3 sync.Map=1 sync.RWMutex=2
+backend/internal/application/channel/service_default_route.go,channel,已初步检查,未见引用,源码,func=2 range=1 strings.TrimSpace=2
+backend/internal/application/channel/service_external_model.go,channel,已初步检查,未见引用,源码,append=2 func=2 json.Marshal=1 make=1 range=1 string=1 strings.TrimSpace=6
+backend/internal/application/channel/service_model.go,channel,已深入分析,未见引用,源码,.Add=1 .Done=1 .Lock=1 .RLock=2 .RUnlock=4 .Unlock=1 append=14 context.WithTimeout=1 context.WithoutCancel=1 for=2 forever=2 func=31 json.Marshal=1 json.Unmarshal=1 make=12 range=13 select=1 string=1 strings.EqualFold=1 strings.TrimSpace=19 time.Now=2
+backend/internal/application/channel/service_model_catalog.go,channel,已深入分析,未见引用,源码,.Lock=9 .RLock=5 .RUnlock=5 .Unlock=9 append=4 context.WithTimeout=2 context.WithoutCancel=2 fmt.Errorf=1 func=18 go=1 string=2 strings.TrimSpace=4 sync.Mutex=1 sync.RWMutex=1 time.Now=3
+backend/internal/application/channel/service_model_catalog_test.go,channel,待进一步检查,未见引用,测试,.Add=9 context.Background=12 func=13 range=1 strings.Contains=1 strings.Join=7 time.Date=2 time.Now=4
+backend/internal/application/channel/service_model_icon_asset.go,channel,已深入分析,未见引用,源码,.Add=6 .Close=2 .Done=1 .Stop=1 append=1 bytes.Equal=1 bytes.NewReader=3 fmt.Errorf=6 fmt.Sprintf=1 for=1 forever=1 func=18 go=1 io.LimitReader=2 io.ReadAll=2 make=1 range=2 regexp.MustCompile=2 select=1 strings.EqualFold=1 strings.HasPrefix=2 strings.ReplaceAll=1 strings.ToLower=6 strings.TrimPrefix=1 strings.TrimSpace=6 time.NewTicker=1 time.Now=6
+backend/internal/application/channel/service_model_icon_asset_test.go,channel,待进一步检查,未见引用,测试,.Add=11 .Close=2 .Lock=19 .Unlock=19 append=3 bytes.Equal=1 bytes.NewReader=15 func=36 io.ReadAll=1 make=6 range=9 strings.Repeat=1 sync.Mutex=1 time.Now=21
+backend/internal/application/channel/service_model_presentation.go,channel,已初步检查,未见引用,源码,append=4 func=17 make=5 range=4 regexp.MustCompile=2 strings.Contains=1 strings.ContainsFunc=1 strings.HasPrefix=4 strings.ToLower=3 strings.TrimSpace=6
+backend/internal/application/channel/service_model_protocols.go,channel,已初步检查,未见引用,源码,append=5 func=3 make=7 range=5 strings.ToLower=2 strings.TrimSpace=2
+backend/internal/application/channel/service_model_protocols_integration_test.go,channel_test,待进一步检查,未见引用,测试,.Close=1 .Find=4 context.Background=4 filepath.Join=1 func=5 range=2
+backend/internal/application/channel/service_model_update_test.go,channel,待进一步检查,未见引用,测试,append=6 context.Background=10 for=1 func=84 make=6 range=13 reflect.DeepEqual=11
+backend/internal/application/channel/service_probe.go,channel,已初步检查,未见引用,源码,.Add=1 .Done=2 .Lock=2 .Unlock=2 .Wait=1 append=1 chan=1 func=21 go=1 make=4 range=6 select=1 send=1 string=1 strings.ReplaceAll=3 strings.ToLower=1 strings.TrimSpace=20 sync.Mutex=1 sync.WaitGroup=1 time.Now=1 time.Since=1
+backend/internal/application/channel/service_probe_test.go,channel,待进一步检查,未见引用,测试,func=6 strings.Contains=3
+backend/internal/application/channel/service_routing.go,channel,已初步检查,未见引用,源码,.Add=4 .Lock=2 .RLock=1 .RUnlock=2 .Unlock=2 append=6 for=3 func=35 make=5 range=9 strings.EqualFold=1 strings.ReplaceAll=1 strings.ToLower=3 strings.TrimSpace=20 time.Now=4
+backend/internal/application/channel/service_routing_test.go,channel,待进一步检查,未见引用,测试,.Add=1 .Lock=1 .Unlock=1 append=2 context.Background=8 func=28 json.Unmarshal=1 range=3 time.Date=1
+backend/internal/application/channel/service_sync.go,channel,已初步检查,未见引用,源码,append=26 fmt.Errorf=1 fmt.Sprintf=1 func=15 json.Marshal=2 make=19 range=19 slices.SortFunc=1 sort.Slice=2 string=1 strings.Compare=1 strings.EqualFold=4 strings.TrimSpace=33 time.Now=1
+backend/internal/application/channel/service_sync_test.go,channel,待进一步检查,未见引用,测试,context.Background=1 func=4 range=1
+backend/internal/application/channel/service_sync_unresolved_test.go,channel,待进一步检查,未见引用,测试,func=10 range=2 reflect.DeepEqual=5
+backend/internal/application/channel/service_test_helpers_test.go,channel,待进一步检查,未见引用,测试,func=1
+backend/internal/application/channel/service_upstream.go,channel,已初步检查,未见引用,源码,append=9 fmt.Errorf=8 fmt.Sprintf=1 func=27 json.Marshal=2 json.Unmarshal=6 make=8 range=10 string=2 strings.TrimSpace=21
+backend/internal/application/channel/service_upstream_model.go,channel,已初步检查,未见引用,源码,append=10 func=16 make=6 range=7 sort.Slice=1 strings.Join=2 strings.TrimSpace=6
+backend/internal/application/channel/service_upstream_test.go,channel,待进一步检查,未见引用,测试,func=10 json.Unmarshal=4
+backend/internal/application/channel/service_view_normalization.go,channel,已初步检查,未见引用,源码,append=4 func=36 json.Marshal=3 json.Unmarshal=4 make=7 range=11 sort.Strings=1 string=3 strings.Contains=29 strings.ContainsFunc=1 strings.EqualFold=1 strings.HasPrefix=105 strings.Index=1 strings.LastIndex=1 strings.ReplaceAll=1 strings.ToLower=7 strings.TrimSpace=23
+backend/internal/application/compact/doc.go,compact,已初步检查,未见引用,源码,
+backend/internal/application/compact/service.go,compact,已深入分析,未见引用,源码,.Lock=2 .RLock=1 .RUnlock=1 .Unlock=2 append=16 fmt.Sprintf=6 func=20 make=3 range=3 string=3 strings.Join=1 strings.ReplaceAll=2 strings.TrimSpace=11 sync.Mutex=1 sync.RWMutex=1 time.Now=3 time.Since=1 time.Unix=1
+backend/internal/application/compact/snapshot_scope.go,compact,已初步检查,未见引用,源码,append=2 fmt.Fprintf=1 for=1 func=8 range=5 strings.TrimSpace=11
+backend/internal/application/compact/snapshot_scope_test.go,compact,待进一步检查,未见引用,测试,.Add=3 .Done=1 .Lock=4 .Unlock=4 .Wait=1 append=2 chan=2 func=26 go=2 make=2 select=1 send=1 strings.Contains=14 strings.Repeat=4 sync.Mutex=1 sync.WaitGroup=1 time.After=1
+backend/internal/application/contentmoderation/admin_api.go,contentmoderation,已初步检查,未见引用,源码,.Add=2 func=5 json.Unmarshal=1 range=1 string=1 strings.TrimSpace=9 time.Now=4
+backend/internal/application/contentmoderation/admin_api_test.go,contentmoderation,待进一步检查,未见引用,测试,context.Background=3 func=3 range=2 strings.Repeat=1
+backend/internal/application/contentmoderation/audit.go,contentmoderation,已初步检查,未见引用,源码,func=1
+backend/internal/application/contentmoderation/audit_test.go,contentmoderation,待进一步检查,未见引用,测试,context.Background=1 func=2
+backend/internal/application/contentmoderation/categories.go,contentmoderation,已初步检查,未见引用,源码,append=2 func=5 range=2
+backend/internal/application/contentmoderation/cleanup.go,contentmoderation,已深入分析,未见引用,源码,.Add=2 .Done=2 .Stop=2 append=2 context.WithTimeout=4 for=2 forever=1 func=11 json.Unmarshal=1 make=1 range=5 select=1 time.NewTicker=2 time.Now=2
+backend/internal/application/contentmoderation/config.go,contentmoderation,已初步检查,未见引用,源码,.Lock=2 .RLock=1 .RUnlock=2 .Unlock=2 func=14 json.Marshal=1 json.Unmarshal=1 make=1 range=2 string=1 strings.EqualFold=1 strings.ToLower=1 strings.TrimSpace=17 time.Duration=2 time.Now=1 time.Since=1
+backend/internal/application/contentmoderation/config_test.go,contentmoderation,待进一步检查,未见引用,测试,.Lock=1 .Unlock=1 append=4 context.Background=7 func=14 make=1 range=4
+backend/internal/application/contentmoderation/coordinator.go,contentmoderation,已初步检查,未见引用,源码,.Done=1 .Lock=9 .Stop=1 .Unlock=12 append=8 chan=2 func=25 make=9 range=3 select=2 strings.TrimSpace=7 sync.Mutex=1 sync.Once=1 time.After=1 time.NewTimer=1
+backend/internal/application/contentmoderation/coordinator_test.go,contentmoderation,待进一步检查,未见引用,测试,.Add=2 .Lock=17 .Unlock=17 .Wait=1 append=6 context.Background=15 context.WithCancel=1 for=1 func=27 go=1 select=1 string=1 sync.Mutex=2 time.Now=3 time.Sleep=1
+backend/internal/application/contentmoderation/errs.go,contentmoderation,已初步检查,未见引用,源码,
+backend/internal/application/contentmoderation/keyring_test.go,contentmoderation,待进一步检查,未见引用,测试,func=1
+backend/internal/application/contentmoderation/policy.go,contentmoderation,已初步检查,未见引用,源码,append=5 func=8 make=2 range=1 sort.Strings=1 strings.TrimSpace=1
+backend/internal/application/contentmoderation/probe.go,contentmoderation,已初步检查,未见引用,源码,base64.StdEncoding=1 base64.StdEncoding.DecodeString=1 func=2 range=2 strings.EqualFold=1 strings.TrimSpace=1 time.Now=2 time.Since=2
+backend/internal/application/contentmoderation/probe_test.go,contentmoderation,待进一步检查,未见引用,测试,func=1 range=1
+backend/internal/application/contentmoderation/provider.go,contentmoderation,已初步检查,未见引用,源码,func=2 strings.TrimSpace=1
+backend/internal/application/contentmoderation/provider_test.go,contentmoderation,待进一步检查,未见引用,测试,func=3
+backend/internal/application/contentmoderation/service.go,contentmoderation,已深入分析,未见引用,源码,.Add=3 .Done=1 .Lock=9 .Unlock=9 .Wait=1 append=1 chan=8 context.WithTimeout=1 fmt.Sprintf=1 for=1 func=31 go=3 json.Marshal=1 make=7 range=2 select=2 send=1 string=1 strings.ReplaceAll=1 strings.TrimSpace=6 sync.Mutex=3 sync.RWMutex=1 sync.WaitGroup=1
+backend/internal/application/contentmoderation/storage_json.go,contentmoderation,已初步检查,未见引用,源码,append=2 func=3 json.Unmarshal=1 make=2 range=2 strings.TrimSpace=1
+backend/internal/application/contentmoderation/storage_json_test.go,contentmoderation,待进一步检查,未见引用,测试,func=2 json.Marshal=1 json.Unmarshal=1 range=1 reflect.DeepEqual=1
+backend/internal/application/contentmoderation/worker.go,contentmoderation,已初步检查,未见引用,源码,.Add=5 .Done=4 .Lock=4 .Unlock=7 append=2 context.AfterFunc=1 context.WithCancel=1 context.WithTimeout=5 context.WithoutCancel=1 for=2 forever=2 func=15 make=2 range=4 select=5 send=3 strings.TrimSpace=7 time.Now=5 time.Since=1
+backend/internal/application/conversation/context_artifact.go,conversation,已初步检查,未见引用,源码,.Add=1 append=11 fmt.Sprintf=6 for=3 func=27 json.Marshal=1 make=9 range=17 string=4 strings.Contains=3 strings.EqualFold=1 strings.Fields=2 strings.Join=1 strings.ToLower=6 strings.TrimSpace=55 time.Duration=1 time.Now=1
+backend/internal/application/conversation/context_artifact_test.go,conversation,待进一步检查,未见引用,测试,append=2 context.Background=1 func=14 json.Unmarshal=1 range=2 strings.Contains=3 strings.Repeat=1
+backend/internal/application/conversation/context_assembler.go,conversation,已初步检查,未见引用,源码,append=7 fmt.Sprintf=1 for=2 func=6 make=4 range=4 strings.TrimSpace=1
+backend/internal/application/conversation/context_compaction_policy.go,conversation,已初步检查,未见引用,源码,func=2
+backend/internal/application/conversation/dto.go,conversation,已初步检查,未见引用,源码,
+backend/internal/application/conversation/errs.go,conversation,已初步检查,未见引用,源码,func=1
+backend/internal/application/conversation/full_context_limit.go,conversation,已初步检查,未见引用,源码,func=4 strings.TrimSpace=1
+backend/internal/application/conversation/full_context_limit_test.go,conversation,待进一步检查,未见引用,测试,fmt.Sprintf=1 for=1 func=14 range=1 strings.Contains=2 strings.Repeat=4
+backend/internal/application/conversation/generation_active_stream.go,conversation,已深入分析,未见引用,源码,.Add=2 .Done=3 .Lock=6 .Stop=1 .Unlock=11 append=1 chan=5 context.AfterFunc=1 context.WithCancel=1 for=1 forever=1 func=10 go=1 json.Marshal=1 json.Unmarshal=1 make=4 range=5 select=2 send=1 sort.Slice=1 string=1 strings.TrimSpace=2 sync.Once=1 time.NewTimer=1
+backend/internal/application/conversation/generation_stream.go,conversation,已深入分析,明确引用,源码,.Add=7 .Done=8 .Lock=18 .Stop=4 .Unlock=25 .Wait=4 append=7 chan=15 context.AfterFunc=2 context.Background=2 context.WithCancel=5 context.WithValue=1 for=5 forever=3 func=67 go=3 json.Marshal=3 json.Unmarshal=4 make=12 range=14 select=8 send=3 string=3 strings.HasPrefix=1 strings.TrimSpace=16 sync.Mutex=2 sync.Once=2 sync.WaitGroup=4 time.NewTicker=1 time.NewTimer=3 time.Now=7 time.Until=1
+backend/internal/application/conversation/generation_stream_context_test.go,conversation,待进一步检查,未见引用,测试,context.Background=1 context.WithCancel=1 context.WithValue=1 func=1
+backend/internal/application/conversation/generation_stream_test.go,conversation,已深入分析,未见引用,测试,.Add=1 .Done=7 .Lock=11 .Unlock=11 chan=18 context.Background=24 context.WithCancel=1 context.WithoutCancel=1 fmt.Sprintf=1 for=3 func=43 go=6 json.Marshal=1 json.Unmarshal=2 make=15 range=1 select=24 send=3 string=1 strings.Contains=2 strings.Repeat=2 sync.Mutex=2 sync.Once=2 time.After=20 time.Now=2 time.Sleep=3
+backend/internal/application/conversation/message_trace_summary.go,conversation,已深入分析,明确引用,源码,append=1 func=9 json.Marshal=2 json.Unmarshal=2 make=1 range=4 string=2 strings.EqualFold=2 strings.TrimSpace=4
+backend/internal/application/conversation/message_trace_summary_test.go,conversation,待进一步检查,未见引用,测试,append=1 context.Background=3 func=4 json.Unmarshal=1 make=1 range=4 strings.Contains=1 strings.Join=1 strings.Repeat=2
+backend/internal/application/conversation/model_option_controls.go,conversation,已初步检查,未见引用,源码,func=1 make=2 range=2 strings.TrimSpace=2
+backend/internal/application/conversation/model_option_controls_test.go,conversation,待进一步检查,未见引用,测试,fmt.Sprint=1 func=7 make=1 range=1 reflect.DeepEqual=4
+backend/internal/application/conversation/model_option_policy.go,conversation,已初步检查,未见引用,源码,append=13 func=37 json.Unmarshal=4 make=22 range=34 strings.ContainsAny=1 strings.Join=2 strings.Split=1 strings.ToLower=2 strings.TrimSpace=25
+backend/internal/application/conversation/model_option_policy_test.go,conversation,待进一步检查,未见引用,测试,func=40 range=18
+backend/internal/application/conversation/model_option_reasoning.go,conversation,已初步检查,未见引用,源码,func=16 make=5 range=11 strings.ToLower=2 strings.TrimSpace=2
+backend/internal/application/conversation/model_option_reasoning_test.go,conversation,待进一步检查,未见引用,测试,fmt.Sprint=1 func=13 range=10 reflect.DeepEqual=4
+backend/internal/application/conversation/native_input.go,conversation,已初步检查,未见引用,源码,.Close=1 append=2 fmt.Errorf=1 for=1 func=22 io.LimitReader=1 io.ReadAll=1 make=8 range=6 strings.EqualFold=3 strings.HasPrefix=2 strings.Index=1 strings.ToLower=3 strings.TrimSpace=22
+backend/internal/application/conversation/native_input_failed_pdf_test.go,conversation,待进一步检查,未见引用,测试,bytes.NewReader=1 func=5 string=1 strings.Contains=1
+backend/internal/application/conversation/native_input_test.go,conversation,待进一步检查,未见引用,测试,append=2 bytes.NewReader=3 func=11 make=2 range=9 string=2 strings.Contains=7 strings.Count=1 strings.HasPrefix=1 strings.Join=2
+backend/internal/application/conversation/openai_prompt_cache_policy.go,conversation,已初步检查,未见引用,源码,append=1 for=2 func=10 make=1 range=4 strings.EqualFold=4 strings.ToLower=2 strings.TrimSpace=9
+backend/internal/application/conversation/openai_prompt_cache_policy_test.go,conversation,待进一步检查,未见引用,测试,append=4 for=1 func=14 make=1 range=4
+backend/internal/application/conversation/prompt_documents.go,conversation,已初步检查,未见引用,源码,append=10 fmt.Sprintf=1 for=1 func=15 make=6 range=12 sort.SliceStable=1 strings.EqualFold=4 strings.TrimSpace=10
+backend/internal/application/conversation/prompt_documents_test.go,conversation,待进一步检查,未见引用,测试,append=1 func=10 range=7 string=2 strings.Contains=7 strings.HasPrefix=1
+backend/internal/application/conversation/prompt_plan.go,conversation,已初步检查,未见引用,源码,append=4 fmt.Sprintf=5 func=23 make=8 range=22 string=5 strings.HasPrefix=1 strings.TrimSpace=14
+backend/internal/application/conversation/prompt_plan_test.go,conversation,待进一步检查,未见引用,测试,for=1 func=6 range=4 strings.Contains=3 strings.HasPrefix=1 strings.TrimSpace=1
+backend/internal/application/conversation/prompt_scope.go,conversation,已初步检查,未见引用,源码,append=10 func=11 make=2 range=4 strings.EqualFold=1 strings.ToLower=2 strings.TrimSpace=8
+backend/internal/application/conversation/prompt_scope_merge_test.go,conversation,待进一步检查,未见引用,测试,func=2 range=2 strings.Contains=1
+backend/internal/application/conversation/prompt_scope_test.go,conversation,待进一步检查,未见引用,测试,func=10
+backend/internal/application/conversation/prompt_trace.go,conversation,已初步检查,未见引用,源码,append=4 func=5 json.Unmarshal=1 make=2 range=3 string=1 strings.TrimSpace=10
+backend/internal/application/conversation/route_config_guard_test.go,conversation,待进一步检查,未见引用,测试,filepath.Clean=1 func=2 os.ReadDir=1 os.ReadFile=1 range=1 string=1 strings.Count=1 strings.HasSuffix=2
+backend/internal/application/conversation/route_resolver_contract_test.go,conversation,待进一步检查,未见引用,测试,
+backend/internal/application/conversation/service.go,conversation,已深入分析,未见引用,源码,func=13 sync.Map=3
+backend/internal/application/conversation/service_assistant_image_content.go,conversation,已初步检查,未见引用,源码,append=5 base64.RawStdEncoding=1 base64.RawStdEncoding.DecodeString=1 base64.StdEncoding=1 base64.StdEncoding.DecodeString=1 bytes.NewReader=1 for=1 func=14 json.Unmarshal=1 make=5 range=7 regexp.MustCompile=1 strings.HasPrefix=6 strings.Index=2 strings.Join=1 strings.Split=1 strings.ToLower=2 strings.TrimSpace=11 time.Now=1
+backend/internal/application/conversation/service_assistant_image_content_test.go,conversation,待进一步检查,未见引用,测试,func=5 strings.Join=1
+backend/internal/application/conversation/service_attachment_status_test.go,conversation,待进一步检查,未见引用,测试,append=1 func=9 make=1 range=4 strings.Contains=1 strings.Join=3 strings.Repeat=1
+backend/internal/application/conversation/service_audit.go,conversation,已初步检查,未见引用,源码,func=1
+backend/internal/application/conversation/service_billing.go,conversation,已初步检查,未见引用,源码,.Done=1 .Stop=1 append=1 fmt.Errorf=1 fmt.Sprint=1 for=1 func=34 json.Unmarshal=1 make=2 range=4 select=1 strings.EqualFold=5 strings.TrimSpace=25 time.NewTimer=1
+backend/internal/application/conversation/service_billing_retry_test.go,conversation,待进一步检查,未见引用,测试,context.Background=3 context.WithCancel=1 func=3
+backend/internal/application/conversation/service_branch.go,conversation,已深入分析,未见引用,源码,append=9 for=9 func=14 make=9 range=6 strings.EqualFold=6 strings.TrimSpace=10
+backend/internal/application/conversation/service_branch_test.go,conversation,待进一步检查,未见引用,测试,append=2 fmt.Sprintf=1 for=1 func=16 json.Marshal=3 make=1 range=5 string=3
+backend/internal/application/conversation/service_cache.go,conversation,已深入分析,未见引用,源码,.Add=2 .Done=1 .Stop=1 append=1 for=1 forever=1 func=7 make=2 range=2 select=1 time.NewTicker=1 time.Now=4
+backend/internal/application/conversation/service_cache_test.go,conversation,待进一步检查,未见引用,测试,.Add=4 func=1 time.Now=1
+backend/internal/application/conversation/service_conversation.go,conversation,已深入分析,明确引用,源码,append=2 func=29 make=3 range=2 strings.TrimSpace=13 time.Now=3
+backend/internal/application/conversation/service_conversation_export_test.go,conversation,待进一步检查,未见引用,测试,func=4 reflect.DeepEqual=3
+backend/internal/application/conversation/service_conversation_search_test.go,conversation,待进一步检查,未见引用,测试,append=1 context.Background=1 func=2
+backend/internal/application/conversation/service_error_summary_test.go,conversation,待进一步检查,未见引用,测试,fmt.Errorf=4 fmt.Sprint=1 func=5 range=2 strings.Contains=3
+backend/internal/application/conversation/service_export_test.go,conversation,待进一步检查,未见引用,测试,context.TODO=1 func=4 range=2
+backend/internal/application/conversation/service_file.go,conversation,已初步检查,明确引用,源码,func=2 strings.TrimSpace=3
+backend/internal/application/conversation/service_file_cleanup.go,conversation,已深入分析,未见引用,源码,func=1 range=1 strings.TrimSpace=1
+backend/internal/application/conversation/service_file_context.go,conversation,已初步检查,未见引用,源码,append=26 fmt.Sprintf=1 func=21 json.Unmarshal=1 make=20 range=23 string=2 strings.EqualFold=10 strings.ToLower=1 strings.TrimSpace=28
+backend/internal/application/conversation/service_file_context_test.go,conversation,待进一步检查,未见引用,测试,append=2 bytes.NewReader=2 context.Background=3 fmt.Sprintf=2 for=3 func=29 make=3 range=5 string=3 strings.Contains=6 strings.Repeat=2 time.Unix=1
+backend/internal/application/conversation/service_file_pipeline.go,conversation,已深入分析,未见引用,源码,.Done=1 .Lock=1 .Stop=1 .Unlock=1 .Wait=1 append=5 context.WithTimeout=1 for=2 forever=2 func=9 json.Marshal=1 make=11 range=9 select=1 string=1 strings.EqualFold=1 strings.TrimSpace=7 sync.Mutex=1 time.NewTicker=1 time.Now=1
+backend/internal/application/conversation/service_file_policy.go,conversation,已初步检查,未见引用,源码,append=1 func=4 make=2 range=3 sort.Strings=1 strings.Split=1 strings.ToLower=1 strings.TrimSpace=1
+backend/internal/application/conversation/service_fork.go,conversation,已深入分析,明确引用,源码,append=2 func=3 make=2 range=1 strings.EqualFold=3 strings.TrimSpace=7
+backend/internal/application/conversation/service_fork_test.go,conversation,待进一步检查,未见引用,测试,.Add=1 context.Background=6 func=12 range=5 time.Now=2
+backend/internal/application/conversation/service_generation_support.go,conversation,已初步检查,未见引用,源码,append=6 context.WithValue=1 fmt.Errorf=6 func=8 make=3 range=2 string=1 strings.TrimSpace=23 time.Now=1 time.Since=1
+backend/internal/application/conversation/service_image_attachment_processor.go,conversation,已初步检查,未见引用,源码,.Close=1 append=6 base64.StdEncoding=1 base64.StdEncoding.EncodeToString=1 fmt.Errorf=16 fmt.Sprintf=3 func=7 io.LimitReader=1 io.ReadAll=1 json.Marshal=3 json.Unmarshal=1 make=7 range=5 string=3 strings.Join=1 strings.TrimSpace=11 time.Now=1 time.Since=1
+backend/internal/application/conversation/service_image_attachment_processor_test.go,conversation,待进一步检查,未见引用,测试,.Close=2 bytes.NewReader=2 for=2 func=9 json.NewDecoder=1 json.NewEncoder=2 json.RawMessage=1 range=3 strings.Contains=5 strings.HasPrefix=1
+backend/internal/application/conversation/service_image_context_cache.go,conversation,已初步检查,未见引用,源码,.Lock=2 .Unlock=2 fmt.Sprintf=1 for=1 func=5 make=1 strings.TrimSpace=4 sync.Mutex=1
+backend/internal/application/conversation/service_mcp_tools.go,conversation,已初步检查,未见引用,源码,append=6 fmt.Errorf=6 for=1 func=10 json.RawMessage=2 json.Unmarshal=1 make=6 range=4 strings.EqualFold=1 strings.TrimSpace=13
+backend/internal/application/conversation/service_mcp_tools_test.go,conversation,待进一步检查,未见引用,测试,func=2 range=2 strings.Contains=2
+backend/internal/application/conversation/service_mcp_usage.go,conversation,已初步检查,未见引用,源码,append=1 func=2 make=2 range=1 strings.ToLower=2 strings.TrimSpace=2
+backend/internal/application/conversation/service_mcp_usage_test.go,conversation,待进一步检查,未见引用,测试,func=2
+backend/internal/application/conversation/service_media.go,conversation,已初步检查,未见引用,源码,bytes.NewReader=1 filepath.Ext=1 fmt.Errorf=3 func=4 strings.TrimSpace=3 strings.TrimSuffix=1
+backend/internal/application/conversation/service_media_artifact.go,conversation,已初步检查,未见引用,源码,func=7 strings.TrimSpace=13
+backend/internal/application/conversation/service_media_billing_test.go,conversation,待进一步检查,未见引用,测试,.Add=1 func=4 time.Now=3
+backend/internal/application/conversation/service_media_cancel.go,conversation,已初步检查,未见引用,源码,func=10 make=2 range=3 strings.ToLower=1 strings.TrimSpace=2 strings.TrimSuffix=5 time.Since=2
+backend/internal/application/conversation/service_media_download_test.go,conversation,待进一步检查,未见引用,测试,context.WithCancel=1 fmt.Errorf=2 func=16 range=1 string=2
+backend/internal/application/conversation/service_media_generation.go,conversation,已初步检查,未见引用,源码,.Close=1 append=10 base64.StdEncoding=1 base64.StdEncoding.DecodeString=1 bytes.Equal=5 bytes.NewReader=1 context.WithCancel=1 fmt.Errorf=2 fmt.Sprintf=5 func=23 io.LimitReader=1 io.ReadAll=1 json.Unmarshal=1 make=9 range=9 string=2 strings.HasPrefix=2 strings.Index=1 strings.Join=1 strings.ToLower=2 strings.Trim=2 strings.TrimSpace=43 time.Now=4 time.Since=1
+backend/internal/application/conversation/service_media_generation_test.go,conversation,待进一步检查,未见引用,测试,.Close=2 base64.StdEncoding=2 base64.StdEncoding.EncodeToString=2 bytes.Equal=2 bytes.HasPrefix=1 bytes.NewReader=2 fmt.Fprintf=1 fmt.Sprintf=2 func=14 io.ReadAll=1 json.Marshal=1 make=2 range=4 string=1
+backend/internal/application/conversation/service_media_video.go,conversation,已初步检查,未见引用,源码,.Close=1 append=9 base64.StdEncoding=1 base64.StdEncoding.DecodeString=1 bytes.Equal=2 bytes.NewReader=1 context.WithCancel=1 fmt.Errorf=1 fmt.Sprintf=5 func=14 io.LimitReader=1 io.ReadAll=1 json.Marshal=1 make=8 range=6 string=2 strings.HasPrefix=1 strings.Join=1 strings.ToLower=2 strings.TrimSpace=29 time.Now=4 time.Since=1
+backend/internal/application/conversation/service_media_video_test.go,conversation,待进一步检查,未见引用,测试,func=1
+backend/internal/application/conversation/service_message_completion.go,conversation,已深入分析,明确引用,源码,append=2 func=21 make=1 range=2 strings.TrimSpace=11 time.Since=1
+backend/internal/application/conversation/service_message_completion_test.go,conversation,待进一步检查,未见引用,测试,func=12 time.Now=8
+backend/internal/application/conversation/service_message_context.go,conversation,已初步检查,未见引用,源码,.Close=2 .Find=1 append=22 context.WithTimeout=1 fmt.Errorf=11 fmt.Sprintf=6 for=5 func=67 io.LimitReader=2 io.ReadAll=2 json.Marshal=2 json.Unmarshal=3 make=23 range=30 string=3 strings.Contains=9 strings.EqualFold=3 strings.Fields=1 strings.HasPrefix=5 strings.Join=10 strings.NewReplacer=1 strings.ReplaceAll=1 strings.ToLower=13 strings.TrimRight=1 strings.TrimSpace=61
+backend/internal/application/conversation/service_message_delete.go,conversation,已深入分析,未见引用,源码,func=1 strings.EqualFold=1 strings.TrimSpace=4
+backend/internal/application/conversation/service_message_delete_test.go,conversation,待进一步检查,未见引用,测试,context.Background=2 func=7 range=1
+backend/internal/application/conversation/service_message_error_code_test.go,conversation,待进一步检查,未见引用,测试,fmt.Errorf=3 func=5 range=4
+backend/internal/application/conversation/service_message_failover_test.go,conversation,待进一步检查,未见引用,测试,func=1 range=1
+backend/internal/application/conversation/service_message_hydration.go,conversation,已深入分析,明确引用,源码,append=5 func=5 make=4 range=10
+backend/internal/application/conversation/service_message_hydration_test.go,conversation,待进一步检查,未见引用,测试,.Add=23 fmt.Sprintf=1 func=9 range=1 time.Now=7
+backend/internal/application/conversation/service_message_preparation.go,conversation,已深入分析,未见引用,源码,append=1 func=3 make=1 range=1 string=1 strings.TrimSpace=14 time.Now=3
+backend/internal/application/conversation/service_message_preparation_test.go,conversation,待进一步检查,未见引用,测试,append=1 context.Background=4 func=13 range=2
+backend/internal/application/conversation/service_message_route_attempt.go,conversation,已初步检查,未见引用,源码,.Add=2 append=1 func=3
+backend/internal/application/conversation/service_message_route_attempt_test.go,conversation,待进一步检查,未见引用,测试,func=2 range=1 strings.Contains=2
+backend/internal/application/conversation/service_message_send.go,conversation,已深入分析,未见引用,源码,append=15 chan=3 context.WithCancel=1 context.WithTimeout=1 for=2 func=14 go=2 make=4 range=2 send=2 string=4 strings.TrimSpace=25 time.Now=1 time.Since=5
+backend/internal/application/conversation/service_message_send_generation.go,conversation,已深入分析,明确引用,源码,append=1 func=11 make=1 strings.EqualFold=1 strings.TrimSpace=15 time.Since=1
+backend/internal/application/conversation/service_message_send_generation_test.go,conversation,待进一步检查,未见引用,测试,.Add=1 append=1 context.Background=8 context.WithCancel=1 func=8 time.Now=2
+backend/internal/application/conversation/service_message_send_retrieval.go,conversation,已初步检查,未见引用,源码,append=6 context.WithTimeout=1 fmt.Sprintf=2 func=3 make=6 range=5 string=1 strings.TrimSpace=7 time.Duration=1
+backend/internal/application/conversation/service_message_send_retrieval_test.go,conversation,待进一步检查,未见引用,测试,func=1
+backend/internal/application/conversation/service_message_ui_state.go,conversation,已初步检查,未见引用,源码,append=1 bytes.TrimRight=1 func=6 json.Compact=1 json.NewDecoder=1 json.NewEncoder=1 json.RawMessage=2 json.Valid=1 make=5 range=8 regexp.MustCompile=1 string=1 strings.EqualFold=1 strings.NewReader=1 strings.TrimSpace=6
+backend/internal/application/conversation/service_message_ui_state_test.go,conversation,待进一步检查,未见引用,测试,context.Background=5 func=15 range=2 string=2 strings.Repeat=3 strings.TrimSpace=1
+backend/internal/application/conversation/service_message_usage.go,conversation,已初步检查,未见引用,源码,append=17 for=5 func=31 make=7 range=7 string=1 strings.TrimSpace=4
+backend/internal/application/conversation/service_message_usage_test.go,conversation,待进一步检查,未见引用,测试,append=6 func=31 range=3 strings.Contains=2 strings.Repeat=26
+backend/internal/application/conversation/service_metadata.go,conversation,已初步检查,未见引用,源码,append=6 fmt.Errorf=7 for=5 func=37 json.Marshal=2 json.Unmarshal=2 make=7 range=6 regexp.MustCompile=5 string=7 strings.Contains=1 strings.Fields=4 strings.HasPrefix=2 strings.HasSuffix=1 strings.IndexAny=1 strings.Join=5 strings.LastIndex=1 strings.ReplaceAll=1 strings.Split=1 strings.ToLower=6 strings.Trim=4 strings.TrimLeft=1 strings.TrimPrefix=1 strings.TrimSpace=34 time.Now=1 time.Since=1
+backend/internal/application/conversation/service_metadata_test.go,conversation,待进一步检查,未见引用,测试,append=1 func=29 range=9 strings.Contains=12 strings.HasPrefix=1 strings.Repeat=3
+backend/internal/application/conversation/service_moderation.go,conversation,已初步检查,未见引用,源码,.Close=2 append=5 bytes.NewReader=1 func=31 io.LimitReader=1 io.ReadAll=2 json.Marshal=1 make=5 range=5 string=2 strings.EqualFold=1 strings.Join=1 strings.TrimSpace=9
+backend/internal/application/conversation/service_personal_model_test.go,conversation,待进一步检查,未见引用,测试,append=1 func=4
+backend/internal/application/conversation/service_post_billing.go,conversation,已深入分析,未见引用,源码,func=4 string=1
+backend/internal/application/conversation/service_project.go,conversation,已初步检查,未见引用,源码,append=3 func=20 make=8 range=11 slices.Equal=3 strings.ToLower=2 strings.TrimSpace=27
+backend/internal/application/conversation/service_project_test.go,conversation,待进一步检查,未见引用,测试,append=1 context.Background=9 func=16 range=1 reflect.DeepEqual=2 strings.Repeat=1
+backend/internal/application/conversation/service_prompt_fingerprint.go,conversation,已初步检查,未见引用,源码,append=5 fmt.Sprintf=2 for=2 func=12 json.Marshal=3 make=3 range=7 sort.SliceStable=2 string=2 strings.TrimSpace=16
+backend/internal/application/conversation/service_prompt_shape.go,conversation,已初步检查,未见引用,源码,func=3 range=2 strings.Contains=8 strings.TrimSpace=3
+backend/internal/application/conversation/service_responses_background.go,conversation,已初步检查,未见引用,源码,.Done=1 for=1 func=1 select=1 strings.TrimSpace=1 time.After=1
+backend/internal/application/conversation/service_run.go,conversation,已初步检查,未见引用,源码,func=17 strings.TrimSpace=3 time.Now=1 time.Since=1
+backend/internal/application/conversation/service_run_reasoning_test.go,conversation,待进一步检查,未见引用,测试,func=1
+backend/internal/application/conversation/service_run_test.go,conversation,待进一步检查,未见引用,测试,.Add=1 .Done=1 .Lock=2 .Unlock=2 .Wait=1 chan=2 context.Background=6 func=17 go=1 make=4 range=3 send=1 sync.Mutex=1 sync.WaitGroup=1 time.Now=1
+backend/internal/application/conversation/service_share.go,conversation,已初步检查,未见引用,源码,append=17 for=1 forever=1 func=33 json.Marshal=3 json.Unmarshal=4 make=29 range=29 sort.SliceStable=3 string=3 strings.Contains=3 strings.NewReplacer=1 strings.ToLower=2 strings.TrimSpace=50 time.Now=5
+backend/internal/application/conversation/service_share_test.go,conversation,待进一步检查,未见引用,测试,append=2 context.Background=2 func=12 make=1 range=1 reflect.DeepEqual=4
+backend/internal/application/conversation/service_skill_prompt.go,conversation,已初步检查,未见引用,源码,append=10 fmt.Sprintf=4 func=12 make=7 range=8 strings.Contains=1 strings.Join=3 strings.TrimSpace=9
+backend/internal/application/conversation/service_skill_prompt_test.go,conversation,待进一步检查,未见引用,测试,context.Background=1 func=5 range=3 strings.Contains=5
+backend/internal/application/conversation/service_stateful_responses.go,conversation,已初步检查,未见引用,源码,append=2 for=1 func=15 json.Unmarshal=1 make=3 range=2 strings.Contains=15 strings.EqualFold=2 strings.Join=1 strings.ToLower=3 strings.TrimSpace=12
+backend/internal/application/conversation/service_stateful_responses_test.go,conversation,待进一步检查,未见引用,测试,func=17 range=1
+backend/internal/application/conversation/service_stream_fallback_test.go,conversation,待进一步检查,未见引用,测试,func=12 range=1 strings.Contains=16
+backend/internal/application/conversation/service_temporary_chat.go,conversation,已深入分析,未见引用,源码,append=3 func=6 make=3 range=7 strings.TrimSpace=12 time.Now=2 time.Since=2
+backend/internal/application/conversation/service_temporary_chat_attachment.go,conversation,已初步检查,未见引用,源码,append=4 fmt.Errorf=2 func=2 make=1 os.ReadFile=1 range=3 strings.ToLower=1 strings.TrimSpace=2
+backend/internal/application/conversation/service_temporary_chat_test.go,conversation,已深入分析,未见引用,测试,append=1 bytes.NewReader=1 func=22 range=5 string=2 strings.Contains=2 strings.NewReader=2 strings.Repeat=1
+backend/internal/application/conversation/service_temporary_context.go,conversation,已初步检查,未见引用,源码,append=1 context.WithTimeout=1 func=1 make=1 range=1 string=1 strings.TrimSpace=2 time.Duration=1
+backend/internal/application/conversation/service_temporary_tools.go,conversation,已深入分析,未见引用,源码,append=1 for=1 func=1 strings.EqualFold=1 strings.TrimSpace=1 time.Since=1
+backend/internal/application/conversation/service_text_task_route.go,conversation,已初步检查,未见引用,源码,append=3 fmt.Errorf=3 func=6 make=2 range=2 strings.EqualFold=1 strings.TrimSpace=16
+backend/internal/application/conversation/service_text_task_route_test.go,conversation,待进一步检查,未见引用,测试,context.Background=3 func=9 strings.Contains=3
+backend/internal/application/conversation/service_tool.go,conversation,已深入分析,未见引用,源码,.Add=1 .Done=2 .Stop=1 chan=4 fmt.Errorf=5 for=1 func=9 make=2 range=2 select=2 send=1 strings.TrimSpace=6 time.Duration=1 time.NewTimer=1 time.Now=1
+backend/internal/application/conversation/service_tool_arguments.go,conversation,已初步检查,未见引用,源码,append=5 bytes.NewReader=1 bytes.TrimSpace=1 fmt.Sprintf=4 func=18 json.Marshal=1 json.NewDecoder=2 make=5 range=11 reflect.DeepEqual=1 string=1 strings.Join=1 strings.NewReader=1 strings.ToLower=1 strings.TrimSpace=10
+backend/internal/application/conversation/service_tool_arguments_test.go,conversation,待进一步检查,未见引用,测试,func=5 json.RawMessage=5 strings.Contains=2
+backend/internal/application/conversation/service_tool_execution.go,conversation,已深入分析,未见引用,源码,append=5 fmt.Errorf=1 fmt.Sprintf=4 for=2 func=27 json.Marshal=1 json.Unmarshal=1 make=8 range=9 sort.Slice=1 string=8 strings.EqualFold=1 strings.ToLower=2 strings.TrimSpace=28 time.Now=1 time.Since=1
+backend/internal/application/conversation/service_tool_loop.go,conversation,已初步检查,未见引用,源码,append=5 func=25 json.Marshal=1 make=5 range=5 string=1 strings.Contains=2 strings.ToLower=8 strings.TrimSpace=33
+backend/internal/application/conversation/service_tool_test.go,conversation,待进一步检查,未见引用,测试,append=1 base64.RawURLEncoding=2 base64.RawURLEncoding.DecodeString=1 base64.RawURLEncoding.EncodeToString=1 context.Background=8 fmt.Errorf=4 func=19 json.Unmarshal=1 range=1 strings.Contains=3 strings.SplitN=1 strings.TrimPrefix=1 time.Now=1
+backend/internal/application/conversation/service_trace.go,conversation,已深入分析,明确引用,源码,.Done=1 .Lock=3 .Unlock=5 append=74 chan=3 fmt.Sprintf=26 for=6 forever=2 func=122 go=1 json.Marshal=4 json.RawMessage=1 json.Unmarshal=2 make=18 range=29 select=1 string=3 strings.Contains=5 strings.Fields=2 strings.HasPrefix=7 strings.HasSuffix=1 strings.Index=1 strings.IndexByte=1 strings.Join=10 strings.LastIndex=1 strings.Replace=1 strings.Split=1 strings.ToLower=6 strings.TrimSpace=103 sync.Mutex=1 time.Now=9 time.Since=2
+backend/internal/application/conversation/service_trace_compat.go,conversation,已初步检查,未见引用,源码,append=3 for=4 func=8 json.Unmarshal=1 make=3 range=3 strings.Contains=1 strings.EqualFold=8 strings.HasSuffix=2 strings.ToLower=2 strings.TrimSpace=21
+backend/internal/application/conversation/service_trace_integration_test.go,conversation,待进一步检查,未见引用,测试,append=1 context.Background=7 context.WithCancel=1 func=11 make=1 range=2
+backend/internal/application/conversation/service_trace_live_snapshot_test.go,conversation,待进一步检查,未见引用,测试,append=2 for=1 func=5 json.Marshal=2 json.RawMessage=1 range=7 string=1 strings.Join=1 strings.Repeat=4
+backend/internal/application/conversation/service_trace_persistence_test.go,conversation,待进一步检查,未见引用,测试,.Lock=3 .Unlock=3 append=3 chan=4 context.Background=3 context.WithTimeout=1 context.WithValue=2 func=3 make=2 select=1 sync.Mutex=1 sync.Once=1 time.After=1
+backend/internal/application/conversation/service_trace_think_snapshot_test.go,conversation,已深入分析,未见引用,测试,.Add=1 append=2 context.Background=1 func=8 strings.Contains=1 time.Now=1
+backend/internal/application/conversation/service_trace_thinking_test.go,conversation,待进一步检查,未见引用,测试,func=5 range=1
+backend/internal/application/conversation/service_trace_tool_test.go,conversation,待进一步检查,未见引用,测试,append=7 context.Background=2 context.WithCancel=1 fmt.Sprintf=4 for=1 func=60 json.Marshal=11 json.Unmarshal=5 make=6 range=11 string=8 strings.Contains=39 strings.HasPrefix=1 strings.Join=2 strings.Repeat=17 strings.TrimSpace=4
+backend/internal/application/conversation/service_ui_components.go,conversation,已初步检查,未见引用,源码,func=1
+backend/internal/application/conversation/service_usage_session.go,conversation,已初步检查,未见引用,源码,.Lock=1 .Stop=1 .Unlock=1 append=1 chan=2 context.Background=1 for=1 forever=1 func=9 go=1 make=2 select=1 sync.Mutex=1 sync.Once=1 time.NewTicker=1
+backend/internal/application/conversation/service_usage_session_test.go,conversation,待进一步检查,未见引用,测试,.Close=5 chan=1 context.Background=6 context.TODO=2 func=5 go=1 make=1 select=1 time.After=1
+backend/internal/application/conversation/service_user_settings_test.go,conversation,待进一步检查,未见引用,测试,.Lock=2 .RLock=3 .RUnlock=3 .Unlock=2 append=1 chan=3 context.Background=4 func=11 go=1 make=6 range=4 sync.RWMutex=1
+backend/internal/application/conversation/system_prompt.go,conversation,已初步检查,未见引用,源码,append=8 for=1 func=16 json.Unmarshal=1 make=2 range=6 strings.Contains=1 strings.Cut=3 strings.Join=1 strings.ReplaceAll=1 strings.ToLower=2 strings.TrimSpace=8
+backend/internal/application/conversation/system_prompt_test.go,conversation,待进一步检查,未见引用,测试,func=20 range=10 strings.Contains=30 strings.Index=7
+backend/internal/application/conversation/trace_payload.go,conversation,已初步检查,未见引用,源码,append=20 func=6 json.RawMessage=1 make=3 range=6 strings.TrimSpace=6
+backend/internal/application/conversation/ui_state_context.go,conversation,已初步检查,未见引用,源码,append=4 for=1 func=6 make=6 range=6 sort.SliceStable=1 strings.Fields=1 strings.Join=1 strings.TrimSpace=5
+backend/internal/application/conversation/ui_state_context_test.go,conversation,待进一步检查,未见引用,测试,append=2 fmt.Sprintf=2 for=1 func=13 make=2 range=2 strings.Contains=3 strings.Repeat=2
+backend/internal/application/doc.go,application,已初步检查,未见引用,源码,
+backend/internal/application/embedding/doc.go,embedding,已初步检查,未见引用,源码,
+backend/internal/application/embedding/errs.go,embedding,已初步检查,未见引用,源码,
+backend/internal/application/embedding/service.go,embedding,已深入分析,未见引用,源码,.Add=2 .Done=6 .Lock=5 .Stop=1 .Unlock=6 .Wait=1 append=9 chan=5 context.WithTimeout=2 fmt.Errorf=8 for=5 forever=3 func=61 go=1 make=10 range=18 select=5 send=3 strings.Contains=6 strings.EqualFold=1 strings.LastIndex=4 strings.ToLower=15 strings.TrimRight=7 strings.TrimSpace=45 sync.Mutex=2 sync.WaitGroup=1 time.After=1 time.NewTicker=1 time.Now=10
+backend/internal/application/embedding/service_empty_test.go,embedding,待进一步检查,未见引用,测试,context.Background=7 func=7
+backend/internal/application/embedding/service_error_summary_test.go,embedding,待进一步检查,未见引用,测试,fmt.Errorf=3 func=4 range=3 strings.Contains=2 strings.Repeat=1
+backend/internal/application/embedding/service_test.go,embedding,待进一步检查,未见引用,测试,.Add=1 .Done=1 .Lock=2 .Unlock=2 append=12 chan=4 context.Background=22 context.WithCancel=1 fmt.Sprintf=1 for=2 func=47 make=13 range=10 select=2 sync.Mutex=1 time.After=1 time.Now=2 time.Sleep=1
+backend/internal/application/embedding/task.go,embedding,已初步检查,未见引用,源码,.Add=2 append=4 func=8 make=2 range=1 strings.ToLower=2 strings.TrimSpace=3 time.Now=2
+backend/internal/application/embedding/task_test.go,embedding,待进一步检查,未见引用,测试,.Add=1 append=1 context.Background=5 func=7 make=1 range=5 slices.Contains=4 slices.Equal=1 time.Now=1
+backend/internal/application/errorlog/doc.go,errorlog,已初步检查,未见引用,源码,
+backend/internal/application/errorlog/service.go,errorlog,已初步检查,未见引用,源码,.Add=1 chan=2 for=1 func=5 make=1 select=1 send=1 strings.TrimSpace=15 time.Now=1
+backend/internal/application/errorlog/service_test.go,errorlog,待进一步检查,未见引用,测试,.Lock=1 .Unlock=1 append=1 chan=4 context.Background=3 context.WithCancel=1 for=1 func=5 make=2 select=1 send=1 strings.Repeat=2 sync.Mutex=1 time.After=1 time.Sleep=1
+backend/internal/application/errs_layout_test.go,application,待进一步检查,未见引用,测试,append=1 filepath.Base=1 filepath.Clean=1 filepath.Dir=1 filepath.Join=2 filepath.WalkDir=1 func=3 range=5 strings.HasSuffix=2
+backend/internal/application/extraction/doc.go,extraction,已初步检查,未见引用,源码,
+backend/internal/application/extraction/errs.go,extraction,已初步检查,未见引用,源码,func=8 strings.HasSuffix=1 strings.TrimSpace=1
+backend/internal/application/extraction/mineru_support_test.go,extraction,待进一步检查,未见引用,测试,func=1 range=1
+backend/internal/application/extraction/service.go,extraction,已深入分析,明确引用,源码,.Close=2 append=5 bytes.NewReader=1 filepath.Clean=2 filepath.Ext=1 filepath.IsAbs=1 filepath.Join=1 filepath.Rel=1 filepath.ToSlash=1 fmt.Errorf=4 fmt.Sprintf=1 func=56 io.LimitReader=2 io.ReadAll=3 make=6 os.ReadFile=3 os.Stat=1 os.TempDir=1 range=10 string=2 strings.Contains=6 strings.ContainsRune=1 strings.EqualFold=1 strings.HasPrefix=1 strings.Join=1 strings.ReplaceAll=1 strings.Split=1 strings.ToLower=6 strings.TrimPrefix=1 strings.TrimSpace=25 time.Now=1
+backend/internal/application/extraction/service_test.go,extraction,待进一步检查,未见引用,测试,.Close=1 func=10 os.CreateTemp=1 os.Remove=1
+backend/internal/application/knowledgebase/errs.go,knowledgebase,已初步检查,未见引用,源码,
+backend/internal/application/knowledgebase/errs_test.go,knowledgebase,待进一步检查,未见引用,测试,.Find=1 fmt.Errorf=1 func=1 range=1
+backend/internal/application/knowledgebase/service.go,knowledgebase,已初步检查,未见引用,源码,append=1 func=56 make=2 range=2 strings.TrimSpace=23
+backend/internal/application/knowledgebase/service_test.go,knowledgebase,待进一步检查,未见引用,测试,context.Background=18 func=36 range=1
+backend/internal/application/logcleanup/errs.go,logcleanup,已初步检查,未见引用,源码,
+backend/internal/application/logcleanup/service.go,logcleanup,已初步检查,未见引用,源码,func=3 strings.ToLower=1 strings.TrimSpace=1 time.Now=1
+backend/internal/application/logcleanup/service_test.go,logcleanup,待进一步检查,未见引用,测试,.Add=3 context.Background=2 func=4 range=1 time.Now=3
+backend/internal/application/mcp/errs.go,mcp,已初步检查,未见引用,源码,
+backend/internal/application/mcp/service.go,mcp,已初步检查,未见引用,源码,append=3 fmt.Errorf=1 func=25 json.Unmarshal=2 make=10 range=12 string=1 strings.ToLower=2 strings.TrimSpace=34
+backend/internal/application/mcp/service_attachment_test.go,mcp,待进一步检查,未见引用,测试,func=7
+backend/internal/application/mcp/service_security_test.go,mcp,待进一步检查,未见引用,测试,func=1
+backend/internal/application/mcp/service_sync_security_test.go,mcp,待进一步检查,未见引用,测试,context.Background=2 func=5
+backend/internal/application/mcp/service_tool_price_test.go,mcp,待进一步检查,未见引用,测试,context.Background=3 func=7 range=2
+backend/internal/application/mcp/tool_schema.go,mcp,已初步检查,未见引用,源码,func=4 json.NewDecoder=1 make=1 range=7 strings.HasPrefix=1 strings.NewReader=1 strings.ReplaceAll=2 strings.Split=1 strings.TrimPrefix=1 strings.TrimSpace=2
+backend/internal/application/memory/errs.go,memory,已初步检查,未见引用,源码,
+backend/internal/application/memory/service.go,memory,已初步检查,未见引用,源码,func=11 strings.TrimSpace=8
+backend/internal/application/objectstorage/provider.go,objectstorage,已初步检查,未见引用,源码,.Lock=1 .Unlock=1 func=3 sync.Mutex=1
+backend/internal/application/objectstorage/provider_test.go,objectstorage,待进一步检查,未见引用,测试,.Add=1 .Done=1 .Lock=1 .Unlock=1 .Wait=1 func=2 go=1 range=1 sync.Mutex=1 sync.WaitGroup=1
+backend/internal/application/personalprovider/errs.go,personalprovider,已初步检查,未见引用,源码,
+backend/internal/application/personalprovider/policy.go,personalprovider,已初步检查,未见引用,源码,append=3 func=10 range=5 strings.EqualFold=1 strings.FieldsFunc=1 strings.HasSuffix=1 strings.ToLower=5 strings.TrimPrefix=1 strings.TrimRight=1 strings.TrimSpace=6 strings.TrimSuffix=3
+backend/internal/application/personalprovider/route_resolver.go,personalprovider,已初步检查,未见引用,源码,func=6
+backend/internal/application/personalprovider/service.go,personalprovider,已初步检查,未见引用,源码,append=7 context.WithTimeout=1 fmt.Errorf=1 func=33 make=8 range=9 sort.Strings=1 string=1 strings.Join=2 strings.ToLower=2 strings.TrimSpace=7
+backend/internal/application/personalprovider/service_test.go,personalprovider,待进一步检查,未见引用,测试,.Lock=11 .Unlock=11 append=6 context.Background=53 func=41 range=23 strings.Contains=4 strings.HasPrefix=1 strings.Join=4 strings.ToLower=1 sync.Mutex=3 time.Unix=1
+backend/internal/application/processing/doc.go,processing,已初步检查,未见引用,源码,
+backend/internal/application/processing/errs.go,processing,已初步检查,未见引用,源码,
+backend/internal/application/processing/service.go,processing,已深入分析,未见引用,源码,.Done=5 .Stop=1 append=9 chan=9 context.WithCancel=4 context.WithTimeout=4 fmt.Errorf=1 fmt.Sprintf=2 for=4 forever=4 func=48 go=5 make=11 range=9 select=8 send=2 strings.EqualFold=1 strings.ToLower=6 strings.TrimSpace=16 time.After=2 time.Duration=2 time.NewTicker=1 time.Now=7
+backend/internal/application/processing/service_embedding_test.go,processing,待进一步检查,未见引用,测试,.Add=1 append=4 context.Background=8 func=23 make=5 range=7 time.Now=2
+backend/internal/application/processing/service_empty_test.go,processing,待进一步检查,未见引用,测试,context.Background=1 func=2 range=2
+backend/internal/application/processing/service_error_message_test.go,processing,待进一步检查,未见引用,测试,func=3 range=4
+backend/internal/application/processing/service_reprocess_test.go,processing,待进一步检查,未见引用,测试,.Add=2 .Close=1 context.Background=4 func=10 make=1 range=1 strings.NewReader=1
+backend/internal/application/processing/service_timeout_test.go,processing,待进一步检查,未见引用,测试,context.Background=1 func=17 range=1
+backend/internal/application/promptpreset/errs.go,promptpreset,已初步检查,未见引用,源码,
+backend/internal/application/promptpreset/service.go,promptpreset,已初步检查,未见引用,源码,func=20 strings.TrimLeft=1 strings.TrimSpace=11
+backend/internal/application/promptpreset/service_test.go,promptpreset,待进一步检查,未见引用,测试,context.Background=3 func=8 strings.Repeat=1
+backend/internal/application/rag/doc.go,rag,已初步检查,未见引用,源码,
+backend/internal/application/rag/service.go,rag,已初步检查,未见引用,源码,append=8 chan=2 fmt.Errorf=8 fmt.Sprintf=2 for=5 func=20 go=2 make=14 range=11 send=2 sort.Strings=1 strings.Fields=1 strings.Join=1 strings.TrimRight=1 strings.TrimSpace=13 time.Duration=1
+backend/internal/application/rag/service_test.go,rag,待进一步检查,未见引用,测试,.Add=1 append=4 func=14 make=2 range=3 time.Unix=1
+backend/internal/application/runtime/service.go,runtime,已初步检查,未见引用,源码,.Add=1 .Done=1 fmt.Errorf=10 for=1 forever=1 func=22 select=1 strings.TrimSpace=14 time.After=1 time.Now=2
+backend/internal/application/runtime/service_test.go,runtime,待进一步检查,未见引用,测试,context.Background=7 func=12 range=1 strings.Contains=1
+backend/internal/application/secretrotation/service.go,secretrotation,已深入分析,未见引用,源码,append=8 fmt.Sprintf=4 for=2 forever=2 func=12 go=1 range=4 string=8
+backend/internal/application/secretrotation/service_test.go,secretrotation,待进一步检查,未见引用,测试,.Lock=6 .Unlock=6 append=6 context.Background=8 context.WithCancel=1 for=2 func=21 range=10 sort.Slice=1 string=6 strings.Contains=4 strings.Join=2 sync.Mutex=1 time.Date=1 time.Sleep=1
+backend/internal/application/settings/dto.go,settings,已初步检查,未见引用,源码,
+backend/internal/application/settings/duplicates.go,settings,已初步检查,未见引用,源码,append=8 func=8 make=8 range=6
+backend/internal/application/settings/duplicates_test.go,settings,待进一步检查,未见引用,测试,.Add=4 append=4 context.Background=4 func=17 range=5 slices.Clone=1 slices.Contains=1 slices.DeleteFunc=1 slices.Equal=1 time.Date=2
+backend/internal/application/settings/errs.go,settings,已初步检查,未见引用,源码,append=2 fmt.Sprintf=2 func=12 make=1 range=1 strings.Join=1 strings.TrimSpace=4
+backend/internal/application/settings/errs_test.go,settings,待进一步检查,未见引用,测试,func=3 range=1 strings.Contains=1
+backend/internal/application/settings/keyring_test.go,settings,待进一步检查,未见引用,测试,func=1
+backend/internal/application/settings/locked.go,settings,已初步检查,未见引用,源码,append=1 func=5 range=4 sort.Strings=1 strings.TrimSpace=2
+backend/internal/application/settings/locked_test.go,settings,待进一步检查,未见引用,测试,context.Background=5 func=5 range=1 reflect.DeepEqual=2
+backend/internal/application/settings/model_option_policy.go,settings,已初步检查,未见引用,源码,func=3 json.Unmarshal=1 range=4 strings.Contains=1 strings.ContainsAny=1 strings.HasPrefix=1 strings.HasSuffix=1 strings.Split=1 strings.TrimSpace=4
+backend/internal/application/settings/registry.go,settings,已深入分析,未见引用,源码,append=2 func=10 make=2 range=4 strings.TrimSpace=3
+backend/internal/application/settings/registry_test.go,settings,待进一步检查,未见引用,测试,append=1 for=1 func=10 make=1 range=9 reflect.DeepEqual=1 reflect.ValueOf=2 strings.Repeat=3 strings.TrimSpace=4
+backend/internal/application/settings/runtime_settings.go,settings,已初步检查,未见引用,源码,func=17 range=2 strings.TrimSpace=12
+backend/internal/application/settings/seed.go,settings,已初步检查,未见引用,源码,func=1
+backend/internal/application/settings/sensitive.go,settings,已初步检查,未见引用,源码,append=2 func=9 make=4 range=6 strings.TrimSpace=9
+backend/internal/application/settings/service.go,settings,已初步检查,未见引用,源码,append=12 func=33 json.Unmarshal=2 make=9 range=30 strings.Split=1 strings.ToLower=1 strings.TrimSpace=35
+backend/internal/application/settings/service_security_test.go,settings,待进一步检查,未见引用,测试,func=2
+backend/internal/application/settings/service_seed_test.go,settings,待进一步检查,未见引用,测试,append=3 context.Background=15 func=22 json.Marshal=6 json.Unmarshal=6 make=2 range=7 string=6
+backend/internal/application/settings/service_test.go,settings,待进一步检查,未见引用,测试,append=1 context.Background=9 func=34 make=1 range=14
+backend/internal/application/settings/validators.go,settings,已初步检查,未见引用,源码,append=1 fmt.Sprintf=3 func=25 json.Unmarshal=1 make=3 range=10 strings.Contains=4 strings.FieldsFunc=1 strings.HasPrefix=4 strings.Join=1 strings.Split=3 strings.ToLower=4 strings.TrimPrefix=2 strings.TrimSpace=7
+backend/internal/application/skill/errs.go,skill,已初步检查,未见引用,源码,
+backend/internal/application/skill/service.go,skill,已初步检查,未见引用,源码,func=21 strings.TrimLeft=1 strings.TrimSpace=11
+backend/internal/application/skill/service_test.go,skill,待进一步检查,未见引用,测试,context.Background=4 func=8
+backend/internal/application/uicomponent/errs.go,uicomponent,已初步检查,未见引用,源码,
+backend/internal/application/uicomponent/service.go,uicomponent,已初步检查,未见引用,源码,append=13 func=31 json.Unmarshal=1 make=6 range=7 regexp.MustCompile=1 slices.Contains=1 strings.Cut=2 strings.Join=4 strings.TrimSpace=16
+backend/internal/application/uicomponent/service_test.go,uicomponent,待进一步检查,未见引用,测试,append=6 context.Background=13 func=20 make=2 range=13 slices.Contains=1 strings.Contains=30 strings.Cut=8 strings.HasPrefix=1 strings.HasSuffix=1 strings.Repeat=1
+backend/internal/application/upload/doc.go,upload,已初步检查,未见引用,源码,
+backend/internal/application/upload/service.go,upload,已深入分析,未见引用,源码,.Close=2 .Done=1 .Lock=2 .Unlock=2 chan=2 context.WithTimeout=2 context.WithoutCancel=2 filepath.Base=1 filepath.Ext=3 filepath.Join=1 filepath.ToSlash=1 fmt.Sprintf=2 for=1 forever=1 func=42 io.Copy=1 make=3 os.Open=1 os.Remove=1 range=1 select=1 send=2 strings.Contains=6 strings.HasPrefix=5 strings.Index=2 strings.ReplaceAll=3 strings.Split=1 strings.ToLower=12 strings.TrimPrefix=2 strings.TrimSpace=29 sync.Mutex=1 time.Now=3
+backend/internal/application/upload/service_test.go,upload,待进一步检查,未见引用,测试,.Add=1 .Done=1 .Lock=11 .Unlock=11 .Wait=1 append=5 bytes.NewReader=3 chan=3 context.Background=14 for=1 func=47 go=1 io.NopCloser=1 io.ReadAll=1 make=4 os.IsNotExist=1 os.Stat=2 range=15 send=2 strings.HasPrefix=1 strings.NewReader=2 sync.Mutex=2 sync.WaitGroup=1 time.Now=3 time.Sleep=1
+backend/internal/application/upload/temporary_file.go,upload,已深入分析,未见引用,源码,.Close=2 func=2 io.Copy=1 io.LimitReader=1 io.MultiWriter=1 os.CreateTemp=1 os.Remove=2 strings.TrimSpace=1
+backend/internal/application/user/activity.go,user,已初步检查,未见引用,源码,append=2 for=1 func=2 make=2 range=1 time.Date=1
+backend/internal/application/user/activity_test.go,user,待进一步检查,未见引用,测试,context.Background=1 func=2 range=1 time.Date=1
+backend/internal/application/user/constants.go,user,已初步检查,未见引用,源码,
+backend/internal/application/user/contact.go,user,已初步检查,未见引用,源码,func=2 range=1 strings.TrimPrefix=1 strings.TrimSpace=2
+backend/internal/application/user/dto.go,user,已初步检查,未见引用,源码,
+backend/internal/application/user/errs.go,user,已初步检查,未见引用,源码,
+backend/internal/application/user/policy.go,user,已初步检查,未见引用,源码,append=1 for=1 func=5 range=2 string=1 strings.Contains=1 strings.ToLower=1 strings.TrimSpace=4
+backend/internal/application/user/policy_test.go,user,待进一步检查,未见引用,测试,func=3 range=3
+backend/internal/application/user/service.go,user,已初步检查,未见引用,源码,.Close=1 filepath.Ext=1 func=25 string=2 strings.HasPrefix=1 strings.ReplaceAll=2 strings.Split=1 strings.ToLower=5 strings.ToUpper=1 strings.TrimSpace=11 time.LoadLocation=1 time.Now=2
+backend/internal/application/usersettings/errs.go,usersettings,已初步检查,未见引用,源码,fmt.Errorf=1 func=1
+backend/internal/application/usersettings/service.go,usersettings,已深入分析,未见引用,源码,append=3 fmt.Sprintf=10 func=7 json.Unmarshal=2 make=4 range=7 strings.Join=1 strings.TrimSpace=4 time.Now=1
+backend/internal/application/usersettings/service_test.go,usersettings,待进一步检查,未见引用,测试,func=9 range=10
+backend/internal/application/userview/view.go,userview,已初步检查,未见引用,源码,func=4 strings.TrimSpace=5
+backend/internal/cli/server.go,cli,已深入分析,未见引用,源码,.Close=2 filepath.Abs=1 fmt.Errorf=1 fmt.Fprintf=1 func=2 go=1 io.Copy=1 json.Marshal=1 os.Getpid=1
+backend/internal/domain/announcement/doc.go,announcement,已初步检查,未见引用,源码,
+backend/internal/domain/announcement/types.go,announcement,已初步检查,未见引用,源码,func=2 strings.TrimSpace=2
+backend/internal/domain/audit/doc.go,audit,已初步检查,未见引用,源码,
+backend/internal/domain/audit/types.go,audit,已初步检查,未见引用,源码,
+backend/internal/domain/billing/doc.go,billing,已初步检查,未见引用,源码,
+backend/internal/domain/billing/epay.go,billing,已初步检查,未见引用,源码,fmt.Sprintf=1 func=2 strings.EqualFold=3 strings.TrimSpace=1 strings.TrimSuffix=4
+backend/internal/domain/billing/epay_test.go,billing,待进一步检查,未见引用,测试,func=3 range=3
+backend/internal/domain/billing/redemption.go,billing,已初步检查,未见引用,源码,func=2 strings.TrimSpace=4
+backend/internal/domain/billing/types.go,billing,已初步检查,未见引用,源码,func=2 strings.TrimSpace=2
+backend/internal/domain/channel/breaker_defaults.go,channel,已初步检查,未见引用,源码,func=2 range=2 strings.TrimSpace=1
+backend/internal/domain/channel/breaker_defaults_test.go,channel,待进一步检查,未见引用,测试,func=1 range=1
+backend/internal/domain/channel/doc.go,channel,已初步检查,未见引用,源码,
+backend/internal/domain/channel/model_caps.go,channel,已初步检查,未见引用,源码,append=2 func=15 json.NewDecoder=1 make=1 range=7 strings.FieldsFunc=1 strings.NewReader=1 strings.ToLower=3 strings.TrimSpace=4
+backend/internal/domain/channel/model_caps_test.go,channel,待进一步检查,未见引用,测试,func=10 range=6
+backend/internal/domain/channel/model_catalog.go,channel,已初步检查,未见引用,源码,append=17 func=26 json.Marshal=1 make=10 range=28 reflect.DeepEqual=1 sort.SliceStable=1 string=1 strings.Contains=2 strings.HasPrefix=4 strings.Index=3 strings.LastIndex=3 strings.ToLower=1 strings.TrimSpace=1
+backend/internal/domain/channel/model_catalog_external_test.go,channel,待进一步检查,未见引用,测试,func=1 range=1
+backend/internal/domain/channel/model_catalog_snapshot.go,channel,已初步检查,未见引用,源码,
+backend/internal/domain/channel/model_catalog_test.go,channel,待进一步检查,未见引用,测试,func=4 range=3
+backend/internal/domain/channel/model_controls.go,channel,已初步检查,未见引用,源码,append=10 func=29 make=7 range=22 regexp.MustCompile=2 strings.Split=2 strings.ToLower=4 strings.TrimSpace=10
+backend/internal/domain/channel/model_controls_test.go,channel,待进一步检查,未见引用,测试,append=2 func=6 make=2 range=8 reflect.DeepEqual=4
+backend/internal/domain/channel/model_input_modalities.go,channel,已初步检查,未见引用,源码,append=4 func=9 make=2 range=5 strings.ToLower=3 strings.TrimSpace=3
+backend/internal/domain/channel/model_input_modalities_test.go,channel,待进一步检查,未见引用,测试,func=3 range=1 reflect.DeepEqual=2
+backend/internal/domain/channel/model_reasoning.go,channel,已初步检查,未见引用,源码,append=5 func=29 make=5 range=15 sort.SliceStable=1 strings.EqualFold=1 strings.Split=1 strings.ToLower=1 strings.TrimSpace=4
+backend/internal/domain/channel/model_reasoning_native.go,channel,已初步检查,未见引用,源码,append=2 func=9 make=1 range=9 strings.Split=1 strings.ToLower=1 strings.TrimSpace=5
+backend/internal/domain/channel/model_reasoning_native_test.go,channel,待进一步检查,未见引用,测试,func=3 range=2 reflect.DeepEqual=1
+backend/internal/domain/channel/model_reasoning_template.go,channel,已初步检查,未见引用,源码,append=1 func=2 make=1 range=5
+backend/internal/domain/channel/model_reasoning_template_test.go,channel,待进一步检查,未见引用,测试,func=2 strings.Join=2
+backend/internal/domain/channel/model_reasoning_test.go,channel,待进一步检查,未见引用,测试,func=14 range=12 reflect.DeepEqual=3
+backend/internal/domain/channel/permission_group.go,channel,已初步检查,未见引用,源码,
+backend/internal/domain/channel/types.go,channel,已初步检查,未见引用,源码,func=1
+backend/internal/domain/contentmoderation/types.go,contentmoderation,已初步检查,未见引用,源码,append=1 func=2 make=3 range=4 sort.Strings=1 strings.EqualFold=1 strings.TrimSpace=2
+backend/internal/domain/conversation/context_artifact.go,conversation,已初步检查,未见引用,源码,
+backend/internal/domain/conversation/doc.go,conversation,已初步检查,未见引用,源码,
+backend/internal/domain/conversation/message.go,conversation,已初步检查,未见引用,源码,append=1 func=1 make=2 range=1 strings.TrimSpace=1
+backend/internal/domain/conversation/types.go,conversation,已初步检查,未见引用,源码,func=1
+backend/internal/domain/doc.go,domain,已初步检查,未见引用,源码,
+backend/internal/domain/errorlog/doc.go,errorlog,已初步检查,未见引用,源码,
+backend/internal/domain/errorlog/types.go,errorlog,已初步检查,未见引用,源码,
+backend/internal/domain/knowledgebase/errors.go,knowledgebase,已初步检查,未见引用,源码,
+backend/internal/domain/knowledgebase/types.go,knowledgebase,已初步检查,未见引用,源码,
+backend/internal/domain/mcp/types.go,mcp,已初步检查,未见引用,源码,
+backend/internal/domain/memory/doc.go,memory,已初步检查,未见引用,源码,
+backend/internal/domain/memory/types.go,memory,已初步检查,未见引用,源码,
+backend/internal/domain/personalprovider/doc.go,personalprovider,已初步检查,未见引用,源码,
+backend/internal/domain/personalprovider/ref.go,personalprovider,已初步检查,未见引用,源码,func=6 range=3 strings.Cut=1 strings.CutPrefix=1 strings.HasPrefix=1 strings.TrimSpace=5
+backend/internal/domain/personalprovider/ref_test.go,personalprovider,待进一步检查,未见引用,测试,func=4 range=3 strings.Repeat=1
+backend/internal/domain/personalprovider/types.go,personalprovider,已初步检查,未见引用,源码,func=3 range=1 string=2 strings.TrimSpace=3
+backend/internal/domain/promptpreset/doc.go,promptpreset,已初步检查,未见引用,源码,
+backend/internal/domain/promptpreset/types.go,promptpreset,已初步检查,未见引用,源码,
+backend/internal/domain/settings/doc.go,settings,已初步检查,未见引用,源码,
+backend/internal/domain/settings/types.go,settings,已初步检查,未见引用,源码,
+backend/internal/domain/skill/doc.go,skill,已初步检查,未见引用,源码,
+backend/internal/domain/skill/types.go,skill,已初步检查,未见引用,源码,
+backend/internal/domain/uicomponent/types.go,uicomponent,已初步检查,未见引用,源码,append=1 func=5 make=1 range=2
+backend/internal/domain/uicomponent/types_test.go,uicomponent,待进一步检查,未见引用,测试,func=2 range=2 regexp.MustCompile=1
+backend/internal/domain/user/activity.go,user,已初步检查,未见引用,源码,
+backend/internal/domain/user/avatar.go,user,已初步检查,未见引用,源码,func=4 range=1 strings.HasPrefix=5 strings.TrimPrefix=1 strings.TrimSpace=4
+backend/internal/domain/user/avatar_test.go,user,待进一步检查,未见引用,测试,func=3 range=3
+backend/internal/domain/user/doc.go,user,已初步检查,未见引用,源码,
+backend/internal/domain/user/types.go,user,已初步检查,未见引用,源码,func=1
+backend/internal/domain/usersettings/doc.go,usersettings,已初步检查,未见引用,源码,
+backend/internal/domain/usersettings/types.go,usersettings,已初步检查,未见引用,源码,
+backend/internal/infra/cache/cache.go,cache,已初步检查,未见引用,源码,fmt.Errorf=1 func=9 strings.ToLower=1 strings.TrimSpace=1
+backend/internal/infra/cache/memory/cache.go,memory,已深入分析,未见引用,源码,.Add=2 chan=2 func=8 make=1 sync.Mutex=1 time.Now=3
+backend/internal/infra/cache/memory/channel.go,memory,已初步检查,未见引用,源码,.Add=9 .Lock=19 .Unlock=19 append=2 fmt.Sprintf=1 for=1 func=29 make=3 range=2 strings.TrimSpace=4 time.Duration=5 time.Now=9 time.Until=1
+backend/internal/infra/cache/memory/channel_test.go,memory,待进一步检查,未见引用,测试,.Add=7 .Lock=7 .Unlock=7 context.Background=8 func=11 time.Now=7
+backend/internal/infra/cache/memory/file_queue.go,memory,已初步检查,未见引用,源码,.Done=1 .Lock=7 .Stop=1 .Unlock=9 append=4 chan=3 for=1 forever=1 func=19 make=2 range=1 select=1 string=1 strings.TrimRight=1 strings.TrimSpace=20 time.NewTimer=1 time.Now=7
+backend/internal/infra/cache/memory/file_queue_test.go,memory,待进一步检查,未见引用,测试,.Add=1 .Lock=2 .Unlock=2 context.Background=4 func=4 make=1 time.Now=1
+backend/internal/infra/cache/memory/generation_stream.go,memory,已深入分析,明确引用,源码,.Add=1 .Done=2 .Lock=16 .Unlock=18 append=5 chan=4 for=1 forever=1 func=27 make=5 range=2 select=2 strings.Index=1 strings.TrimSpace=27 time.After=2 time.Now=18 time.Until=2
+backend/internal/infra/cache/memory/generation_stream_test.go,memory,待进一步检查,未见引用,测试,context.Background=7 func=8 range=2 time.Sleep=3
+backend/internal/infra/cache/memory/maintenance.go,memory,已深入分析,未见引用,源码,.Add=5 append=1 func=4 range=15
+backend/internal/infra/cache/memory/provider_auth_bridge.go,memory,已初步检查,未见引用,源码,.Add=2 .Lock=4 .Unlock=4 func=4 time.Now=4
+backend/internal/infra/cache/memory/rag.go,memory,已初步检查,未见引用,源码,.Lock=2 .Unlock=2 append=2 func=2 time.Now=1
+backend/internal/infra/cache/memory/rate_limiter.go,memory,已初步检查,未见引用,源码,.Add=2 .Lock=2 .Unlock=2 append=2 func=2 range=2 strings.TrimSpace=2 time.Now=2
+backend/internal/infra/cache/memory/settings.go,memory,已初步检查,未见引用,源码,.Add=1 .Lock=2 .Unlock=2 func=3 time.Now=2
+backend/internal/infra/cache/memory/usersettings.go,memory,已初步检查,未见引用,源码,.Lock=4 .Unlock=4 fmt.Sprintf=2 func=6 time.Now=4
+backend/internal/infra/cache/memory/usersettings_test.go,memory,待进一步检查,未见引用,测试,.Add=1 .Done=1 .Wait=1 chan=1 context.Background=2 func=2 go=1 make=2 range=2 send=1 sync.WaitGroup=1
+backend/internal/infra/cache/redis/channel_cache.go,redis,已初步检查,未见引用,源码,.Add=2 .Scan=1 append=2 fmt.Errorf=1 fmt.Sprintf=16 for=1 forever=1 func=39 json.Marshal=1 make=3 range=3 string=1 strings.HasSuffix=1 strings.TrimSpace=10 time.Now=6
+backend/internal/infra/cache/redis/channel_cache_test.go,redis,待进一步检查,未见引用,测试,append=1 func=3 make=1 range=1 reflect.DeepEqual=1
+backend/internal/infra/cache/redis/conversation_cache.go,redis,已深入分析,明确引用,源码,.Add=2 .Exec=1 append=10 fmt.Errorf=5 fmt.Sprintf=1 for=1 func=55 json.Marshal=1 json.Unmarshal=1 make=10 range=10 string=3 strings.Contains=1 strings.TrimRight=2 strings.TrimSpace=50 time.Now=3
+backend/internal/infra/cache/redis/file_queue_test.go,redis,待进一步检查,未见引用,测试,func=2
+backend/internal/infra/cache/redis/provider_auth_bridge.go,redis,已初步检查,未见引用,源码,fmt.Errorf=1 func=9 json.Marshal=1 json.Unmarshal=1
+backend/internal/infra/cache/redis/rate_limiter.go,redis,已初步检查,未见引用,源码,.Exec=2 append=1 fmt.Sprintf=1 func=3 make=1 range=2 time.Now=1
+backend/internal/infra/cache/redis/redis.go,redis,已初步检查,未见引用,源码,context.Background=1 context.WithTimeout=1 func=1
+backend/internal/infra/cache/redis/settings_cache.go,redis,已初步检查,未见引用,源码,fmt.Sprintf=1 func=4
+backend/internal/infra/cache/redis/usersettings.go,redis,已初步检查,未见引用,源码,fmt.Sprintf=2 func=6
+backend/internal/infra/cache/redis_backend.go,cache,已初步检查,未见引用,源码,.Close=1 func=9
+backend/internal/infra/cache/redis_backend_off.go,cache,已初步检查,未见引用,源码,func=1
+backend/internal/infra/catalogdata/catalogdata.go,catalogdata,已初步检查,未见引用,源码,func=3
+backend/internal/infra/catalogdata/catalogdata_test.go,catalogdata_test,待进一步检查,未见引用,测试,func=1
+backend/internal/infra/config/capabilities.go,config,已初步检查,未见引用,源码,func=4 json.Marshal=1 json.Unmarshal=1
+backend/internal/infra/config/capabilities_test.go,config,待进一步检查,未见引用,测试,for=1 func=4 range=3 reflect.DeepEqual=1 reflect.TypeOf=1 reflect.ValueOf=1
+backend/internal/infra/config/config.go,config,已深入分析,未见引用,源码,append=6 filepath.Abs=1 filepath.Clean=1 filepath.Dir=1 filepath.IsAbs=1 filepath.Join=1 fmt.Errorf=10 fmt.Fprintf=1 func=41 make=2 os.Getenv=1 os.LookupEnv=9 os.ReadFile=1 range=7 string=1 strings.Contains=3 strings.Cut=2 strings.EqualFold=2 strings.Fields=1 strings.HasPrefix=1 strings.Join=2 strings.Split=2 strings.ToLower=9 strings.ToUpper=4 strings.TrimSpace=40 sync.Map=1
+backend/internal/infra/config/config_test.go,config,待进一步检查,未见引用,测试,filepath.Clean=1 filepath.EvalSymlinks=2 filepath.Join=10 func=20 os.Chdir=2 os.Getwd=1 os.LookupEnv=1 os.MkdirAll=1 os.Setenv=1 os.Unsetenv=2 os.WriteFile=4 range=8
+backend/internal/infra/config/encryption_keys_test.go,config,待进一步检查,未见引用,测试,func=3 range=1 strings.Join=1
+backend/internal/infra/config/local.go,config,已深入分析,未见引用,源码,filepath.IsAbs=1 filepath.Join=3 fmt.Errorf=6 func=4 json.MarshalIndent=1 json.Unmarshal=1 make=1 os.MkdirAll=1 os.ReadFile=1 os.Rename=1 os.WriteFile=1 strings.TrimSpace=1
+backend/internal/infra/config/local_test.go,config,待进一步检查,未见引用,测试,filepath.Join=3 func=3 os.Stat=1 os.WriteFile=1 strings.Contains=2 strings.HasPrefix=1
+backend/internal/infra/contentmoderation/client.go,contentmoderation,已初步检查,未见引用,源码,fmt.Errorf=2 func=3
+backend/internal/infra/contentmoderation/provider.go,contentmoderation,已初步检查,未见引用,源码,.Add=1 .Close=1 .Done=1 .Stop=1 append=10 base64.StdEncoding=1 base64.StdEncoding.EncodeToString=1 bytes.NewReader=1 context.WithTimeout=2 fmt.Errorf=10 for=3 func=19 io.LimitReader=1 io.ReadAll=1 json.Marshal=1 json.Unmarshal=1 make=6 range=7 select=1 string=1 strings.Contains=1 strings.HasSuffix=2 strings.ToLower=1 strings.TrimRight=1 strings.TrimSpace=8 time.Duration=1 time.NewTimer=1 time.Now=1 time.Until=3
+backend/internal/infra/contentmoderation/provider_test.go,contentmoderation,待进一步检查,未见引用,测试,context.Background=2 for=1 func=7 io.NopCloser=2 json.NewDecoder=1 make=2 range=2 strings.Contains=1 strings.NewReader=2 strings.Repeat=1
+backend/internal/infra/doc.go,infra,已初步检查,未见引用,源码,
+backend/internal/infra/embedding/client.go,embedding,已初步检查,未见引用,源码,.Add=1 .Close=1 bytes.NewReader=1 context.WithTimeout=1 fmt.Errorf=6 func=4 io.LimitReader=2 io.ReadAll=2 range=3 string=1 time.Duration=1
+backend/internal/infra/embedding/client_test.go,embedding,待进一步检查,未见引用,测试,.Close=6 context.Background=7 func=7 json.NewDecoder=5 json.NewEncoder=6 make=1 range=2 string=1 strings.Contains=2
+backend/internal/infra/embedding/protocol.go,embedding,已初步检查,未见引用,源码,append=6 base64.StdEncoding=2 base64.StdEncoding.EncodeToString=2 fmt.Errorf=10 func=10 json.Marshal=4 json.Unmarshal=2 make=6 range=6 string=1 strings.HasPrefix=1 strings.TrimPrefix=1 strings.TrimRight=4 strings.TrimSpace=5
+backend/internal/infra/extraction/builtin/excel.go,builtin,已初步检查,未见引用,源码,.Close=2 .Rows=1 bytes.NewReader=3 for=6 forever=1 func=9 range=1 string=1 strings.EqualFold=3 strings.ToLower=2 strings.TrimPrefix=2 strings.TrimSpace=7
+backend/internal/infra/extraction/builtin/excel_test.go,builtin,待进一步检查,未见引用,测试,.Close=5 bytes.Equal=1 bytes.NewReader=2 bytes.Replace=1 fmt.Sprintf=3 for=3 func=4 io.ReadAll=1 range=1 strings.Contains=2 strings.Split=2
+backend/internal/infra/extraction/builtin/pdf.go,builtin,已初步检查,未见引用,源码,.Close=2 append=7 fmt.Errorf=1 for=6 func=17 make=4 range=2 strings.ContainsRune=4 strings.Fields=2 strings.Join=5 strings.ReplaceAll=1 strings.Split=1 strings.TrimSpace=5
+backend/internal/infra/extraction/builtin/text.go,builtin,已初步检查,未见引用,源码,func=1 string=1 strings.TrimSpace=1
+backend/internal/infra/extraction/builtin/word.go,builtin,已初步检查,未见引用,源码,.Rows=1 append=2 filepath.Ext=1 func=15 make=1 range=6 strings.Contains=2 strings.Join=2 strings.ReplaceAll=3 strings.Split=1 strings.ToLower=2 strings.TrimPrefix=1 strings.TrimSpace=6
+backend/internal/infra/extraction/client_support.go,extraction,已初步检查,未见引用,源码,append=1 chan=1 func=3 make=1 range=2 strings.Join=1 strings.Split=1 strings.TrimSpace=2
+backend/internal/infra/extraction/docling/client.go,docling,已初步检查,未见引用,源码,.Close=7 chan=2 context.Background=1 context.WithTimeout=1 filepath.Base=1 fmt.Errorf=8 fmt.Sprintf=1 func=9 go=1 io.Copy=2 io.LimitReader=3 io.Pipe=1 io.ReadAll=2 json.NewDecoder=1 make=1 os.Open=1 send=1 string=2 strings.Contains=1 strings.HasSuffix=1 strings.ToLower=1 strings.TrimRight=2 strings.TrimSpace=9 strings.TrimSuffix=1 time.Duration=1
+backend/internal/infra/extraction/engines/engines.go,engines,已初步检查,未见引用,源码,func=10 strings.TrimSpace=5
+backend/internal/infra/extraction/mineru/client.go,mineru,已深入分析,未见引用,源码,.Close=18 .Done=1 .Stop=1 bytes.NewReader=2 chan=2 context.Background=3 context.WithTimeout=3 filepath.Base=2 fmt.Errorf=15 fmt.Sprintf=6 for=1 forever=1 func=19 go=1 io.Copy=4 io.LimitReader=13 io.Pipe=1 io.ReadAll=7 json.Marshal=1 json.NewDecoder=3 make=1 os.Open=2 range=3 select=1 send=1 string=6 strings.HasSuffix=3 strings.ToLower=4 strings.TrimRight=4 strings.TrimSpace=25 time.Duration=1 time.NewTicker=1
+backend/internal/infra/extraction/mineru/client_test.go,mineru,待进一步检查,未见引用,测试,context.Background=2 fmt.Errorf=2 func=8 io.NopCloser=2 json.Unmarshal=2 make=1 range=2 strings.NewReader=2
+backend/internal/infra/extraction/ocr/client.go,ocr,已初步检查,未见引用,源码,.Close=7 append=13 chan=2 context.Background=3 context.WithTimeout=2 filepath.Base=1 filepath.Ext=1 fmt.Errorf=22 fmt.Sprintf=6 for=1 func=34 go=1 io.Copy=2 io.LimitReader=3 io.Pipe=1 io.ReadAll=2 json.NewDecoder=1 json.Unmarshal=2 make=11 os.MkdirTemp=1 os.Open=1 os.ReadFile=1 os.RemoveAll=1 range=11 send=1 string=2 strings.Contains=1 strings.EqualFold=1 strings.HasPrefix=1 strings.HasSuffix=1 strings.Join=6 strings.Split=1 strings.ToLower=3 strings.TrimRight=4 strings.TrimSpace=39 strings.TrimSuffix=1 time.Duration=1
+backend/internal/infra/extraction/ocr/client_test.go,ocr,待进一步检查,未见引用,测试,func=2 json.Unmarshal=2
+backend/internal/infra/extraction/ocr/mistral.go,ocr,已初步检查,未见引用,源码,.Close=9 append=6 base64.NewEncoder=1 base64.StdEncoding=1 bytes.Clone=1 bytes.Index=1 fmt.Errorf=13 func=5 go=1 io.Copy=1 io.LimitReader=2 io.Pipe=1 io.ReadAll=1 json.Marshal=3 json.NewDecoder=1 make=3 os.Open=1 range=3 sort.SliceStable=1 string=1 strings.Join=1 strings.ReplaceAll=1 strings.TrimSpace=8
+backend/internal/infra/extraction/ocr/mistral_test.go,ocr,待进一步检查,未见引用,测试,.Add=1 .Close=5 base64.StdEncoding=3 base64.StdEncoding.EncodeToString=3 bytes.NewReader=1 context.Background=5 filepath.Join=1 func=8 io.ReadAll=1 json.Marshal=1 json.NewDecoder=2 json.Unmarshal=2 os.WriteFile=1 range=2 reflect.DeepEqual=2 strings.Contains=1
+backend/internal/infra/extraction/pdfrender/renderer.go,pdfrender,已初步检查,未见引用,源码,.Close=2 filepath.Join=2 fmt.Errorf=5 fmt.Sprintf=2 func=7 os.Create=1 os.MkdirTemp=1 os.Open=1 os.ReadFile=1 os.RemoveAll=1 range=1 string=1 strings.TrimSpace=5
+backend/internal/infra/extraction/probe/probe.go,probe,已初步检查,未见引用,源码,func=7
+backend/internal/infra/extraction/tika/client.go,tika,已初步检查,未见引用,源码,.Close=3 context.Background=3 context.WithTimeout=2 fmt.Errorf=4 fmt.Sprintf=1 func=7 io.Copy=1 io.LimitReader=3 io.ReadAll=2 os.Open=1 string=2 strings.EqualFold=1 strings.TrimRight=2 strings.TrimSpace=11 time.Duration=1
+backend/internal/infra/geoip/client.go,geoip,已初步检查,未见引用,源码,.Close=3 .Query=1 fmt.Errorf=2 func=9 json.NewDecoder=2 strings.Split=1 strings.ToLower=1 strings.TrimRight=1 strings.TrimSpace=6 time.Duration=2
+backend/internal/infra/geoip/mmdb.go,geoip,已初步检查,未见引用,源码,.Add=1 .Close=6 .Done=1 .Lock=3 .RLock=1 .RUnlock=2 .Stop=1 .Unlock=3 chan=4 context.Background=2 filepath.Dir=2 fmt.Errorf=3 for=2 forever=1 func=16 go=1 io.Copy=1 io.LimitReader=1 io.Reader=1 make=2 os.CreateTemp=1 os.MkdirAll=1 os.ReadFile=1 os.Remove=1 os.Rename=1 os.Stat=1 range=2 select=2 strings.TrimSpace=4 sync.Mutex=1 sync.Once=1 sync.RWMutex=1 time.NewTimer=1 time.Until=1
+backend/internal/infra/geoip/mmdb_test.go,geoip,待进一步检查,未见引用,测试,.Add=1 .Close=1 append=1 context.Background=1 filepath.Join=2 func=6 os.Chtimes=1 os.WriteFile=1 time.Now=1
+backend/internal/infra/identityprovider/client.go,identityprovider,已初步检查,未见引用,源码,.Close=1 fmt.Errorf=7 func=7 io.LimitReader=1 io.ReadAll=1 make=1 range=3 strings.NewReader=1 strings.TrimSpace=2
+backend/internal/infra/identityprovider/client_test.go,identityprovider,待进一步检查,未见引用,测试,.Add=1 .Done=1 .Wait=1 chan=1 fmt.Sprintf=1 for=1 func=6 go=1 make=1 range=1 send=1 sync.WaitGroup=1
+backend/internal/infra/llm/adapter.go,llm,已初步检查,未见引用,源码,
+backend/internal/infra/llm/adapter_test.go,llm,待进一步检查,未见引用,测试,func=4
+backend/internal/infra/llm/anthropic.go,llm,已初步检查,未见引用,源码,.Close=3 .Query=1 .Scan=1 .Stop=2 append=26 base64.StdEncoding=2 base64.StdEncoding.EncodeToString=2 bytes.NewReader=2 context.WithCancel=1 context.WithTimeout=2 fmt.Errorf=6 fmt.Sprintf=5 for=5 forever=1 func=60 json.Marshal=2 json.Unmarshal=5 make=29 range=28 string=4 strings.Contains=4 strings.EqualFold=1 strings.HasPrefix=2 strings.HasSuffix=1 strings.Join=5 strings.Split=1 strings.ToLower=1 strings.TrimPrefix=1 strings.TrimRight=1 strings.TrimSpace=102 strings.TrimSuffix=4 time.AfterFunc=1
+backend/internal/infra/llm/chat_completions_stream_retry.go,llm,已初步检查,未见引用,源码,func=4 strings.Contains=2 strings.ToLower=1 strings.TrimSpace=1
+backend/internal/infra/llm/client.go,llm,已深入分析,未见引用,源码,append=17 chan=1 fmt.Errorf=15 fmt.Sprintf=3 func=89 go=1 io.LimitReader=1 io.ReadAll=1 json.Marshal=3 json.Unmarshal=3 json.Valid=1 make=19 range=31 select=1 send=1 string=5 strings.Contains=5 strings.Join=3 strings.ReplaceAll=1 strings.ToLower=2 strings.TrimSpace=65 strings.TrimSuffix=1 time.Duration=5 time.NewTimer=1
+backend/internal/infra/llm/client_fixture_test.go,llm,待进一步检查,未见引用,测试,func=1
+backend/internal/infra/llm/client_http_test.go,llm,待进一步检查,未见引用,测试,.Close=11 .Query=6 append=5 context.Background=3 func=26 io.Copy=1 io.MultiReader=1 json.NewDecoder=1 json.NewEncoder=9 make=1 range=2 strings.NewReader=2
+backend/internal/infra/llm/dsml_tool_calls.go,llm,已初步检查,未见引用,源码,append=3 func=6 json.Marshal=1 json.Unmarshal=1 make=2 range=4 regexp.MustCompile=4 string=1 strings.Contains=2 strings.EqualFold=1 strings.ToLower=3 strings.TrimSpace=8
+backend/internal/infra/llm/endpoint_url.go,llm,已初步检查,未见引用,源码,for=2 func=4 range=1 strings.HasPrefix=1 strings.Split=1 strings.ToLower=1 strings.Trim=2 strings.TrimLeft=1 strings.TrimRight=1 strings.TrimSpace=4
+backend/internal/infra/llm/endpoint_url_test.go,llm,待进一步检查,未见引用,测试,func=6 range=5
+backend/internal/infra/llm/gemini.go,llm,已初步检查,未见引用,源码,.Close=3 .Query=1 .Scan=1 .Stop=2 append=27 base64.StdEncoding=2 base64.StdEncoding.EncodeToString=2 bytes.NewReader=2 context.WithCancel=1 context.WithTimeout=2 fmt.Errorf=1 fmt.Sprintf=2 for=3 forever=1 func=68 json.Marshal=2 json.Unmarshal=5 make=26 range=48 string=4 strings.HasPrefix=2 strings.HasSuffix=1 strings.Join=3 strings.Replace=1 strings.ToLower=6 strings.ToUpper=1 strings.TrimPrefix=2 strings.TrimRight=4 strings.TrimSpace=54 strings.TrimSuffix=2 time.AfterFunc=1
+backend/internal/infra/llm/gemini_images.go,llm,已初步检查,未见引用,源码,.Close=2 .Stop=2 append=5 base64.StdEncoding=1 base64.StdEncoding.EncodeToString=1 bytes.NewReader=2 context.WithCancel=1 context.WithTimeout=1 fmt.Errorf=1 func=18 json.Marshal=2 json.Unmarshal=1 make=7 range=6 string=1 strings.Contains=2 strings.ToLower=3 strings.ToUpper=1 strings.TrimSpace=15 time.AfterFunc=1
+backend/internal/infra/llm/gemini_interactions.go,llm,已深入分析,未见引用,源码,.Close=2 .Scan=1 .Stop=2 append=31 base64.StdEncoding=1 base64.StdEncoding.EncodeToString=1 bytes.NewReader=2 context.WithCancel=1 context.WithTimeout=1 fmt.Errorf=2 fmt.Sprintf=2 for=1 func=71 json.Marshal=4 json.Unmarshal=5 make=33 range=35 string=3 strings.EqualFold=1 strings.HasPrefix=6 strings.Join=4 strings.ToLower=34 strings.ToUpper=2 strings.TrimPrefix=1 strings.TrimRight=1 strings.TrimSpace=95 time.AfterFunc=1
+backend/internal/infra/llm/gemini_interactions_test.go,llm,待进一步检查,未见引用,测试,.Close=2 append=8 base64.StdEncoding=3 base64.StdEncoding.EncodeToString=3 context.Background=3 func=24 json.NewDecoder=2 json.RawMessage=3 make=3 range=7 strings.Contains=3 strings.HasSuffix=2 strings.Join=1
+backend/internal/infra/llm/gemini_test.go,llm,待进一步检查,未见引用,测试,.Close=1 append=3 context.Background=1 func=17 json.NewDecoder=1 make=6 range=1
+backend/internal/infra/llm/image_parts.go,llm,已初步检查,未见引用,源码,append=1 func=1 make=1 range=2
+backend/internal/infra/llm/native_document.go,llm,已初步检查,未见引用,源码,base64.StdEncoding=1 base64.StdEncoding.EncodeToString=1 func=4 strings.ToLower=1 strings.TrimPrefix=1 strings.TrimSpace=3
+backend/internal/infra/llm/native_document_test.go,llm,待进一步检查,未见引用,测试,base64.StdEncoding=5 base64.StdEncoding.EncodeToString=5 func=8 range=1
+backend/internal/infra/llm/openai.go,llm,已深入分析,未见引用,源码,.Close=4 .Scan=1 .Stop=2 append=11 bytes.NewReader=2 context.WithCancel=1 context.WithTimeout=3 fmt.Errorf=4 for=2 func=23 json.Marshal=2 json.Unmarshal=4 make=13 range=5 string=1 strings.EqualFold=1 strings.HasPrefix=2 strings.HasSuffix=1 strings.Join=2 strings.ToLower=1 strings.Trim=1 strings.TrimPrefix=1 strings.TrimRight=2 strings.TrimSpace=27 time.AfterFunc=1
+backend/internal/infra/llm/openai_chat_completions.go,llm,已深入分析,未见引用,源码,append=17 base64.StdEncoding=2 base64.StdEncoding.EncodeToString=2 for=2 func=29 make=8 range=13 strings.Contains=5 strings.HasPrefix=2 strings.Join=3 strings.ToLower=3 strings.TrimLeft=1 strings.TrimSpace=28
+backend/internal/infra/llm/openai_images.go,llm,已初步检查,未见引用,源码,.Close=5 .Scan=1 .Stop=4 append=7 bytes.NewReader=4 context.WithCancel=2 context.WithTimeout=2 fmt.Errorf=12 fmt.Sprintf=5 for=3 func=39 json.Marshal=3 json.Unmarshal=3 make=16 range=10 string=1 strings.Contains=4 strings.EqualFold=1 strings.HasPrefix=6 strings.Join=3 strings.NewReplacer=1 strings.ToLower=6 strings.TrimPrefix=1 strings.TrimRight=1 strings.TrimSpace=42 time.AfterFunc=2
+backend/internal/infra/llm/openai_images_test.go,llm,待进一步检查,未见引用,测试,.Close=4 append=3 bytes.NewReader=4 context.Background=3 fmt.Fprintf=2 fmt.Sprintf=1 func=18 json.NewDecoder=2 json.Unmarshal=1 range=6 strings.HasPrefix=1 strings.NewReader=1
+backend/internal/infra/llm/openai_prompt_cache.go,llm,已初步检查,未见引用,源码,func=6 strings.EqualFold=2 strings.ToLower=1 strings.TrimSpace=5
+backend/internal/infra/llm/openai_responses.go,llm,已深入分析,未见引用,源码,append=22 base64.StdEncoding=1 base64.StdEncoding.EncodeToString=1 for=1 func=49 make=10 range=28 strings.Contains=6 strings.HasPrefix=1 strings.HasSuffix=3 strings.Join=3 strings.TrimPrefix=2 strings.TrimSpace=66 strings.TrimSuffix=4
+backend/internal/infra/llm/openai_responses_ephemeral_test.go,llm,待进一步检查,未见引用,测试,func=2 range=1
+backend/internal/infra/llm/openai_stream_retry_test.go,llm,待进一步检查,未见引用,测试,.Close=2 context.Background=2 func=4 json.NewDecoder=1
+backend/internal/infra/llm/openai_system_merge_test.go,llm,待进一步检查,未见引用,测试,func=7 range=1 strings.Contains=2
+backend/internal/infra/llm/openrouter_chat_completions.go,llm,已初步检查,未见引用,源码,func=5
+backend/internal/infra/llm/openrouter_images.go,llm,已初步检查,未见引用,源码,append=2 base64.StdEncoding=1 base64.StdEncoding.EncodeToString=1 fmt.Errorf=3 func=20 json.Marshal=2 make=5 range=4 regexp.MustCompile=1 strings.ToLower=8 strings.ToUpper=1 strings.TrimSpace=11
+backend/internal/infra/llm/openrouter_images_test.go,llm,待进一步检查,未见引用,测试,.Close=7 append=4 context.Background=7 func=14 json.Marshal=2 json.NewDecoder=2 json.Valid=1 range=5 string=5 strings.Contains=5 strings.HasPrefix=2
+backend/internal/infra/llm/openrouter_responses.go,llm,已初步检查,未见引用,源码,append=3 func=9 make=1 range=4 strings.Trim=1 strings.TrimSpace=7
+backend/internal/infra/llm/reasoning_effort_request_test.go,llm,待进一步检查,未见引用,测试,func=11 json.Marshal=1 json.Unmarshal=1 range=6
+backend/internal/infra/llm/request_params_test.go,llm,待进一步检查,未见引用,测试,append=2 for=1 func=44 make=5 range=20 string=3
+backend/internal/infra/llm/request_tools_test.go,llm,待进一步检查,未见引用,测试,append=6 bytes.NewBufferString=2 bytes.NewReader=1 func=67 json.Marshal=2 json.RawMessage=11 make=35 range=5 string=2 strings.Contains=28 strings.Join=18 strings.NewReader=18 strings.Repeat=1
+backend/internal/infra/llm/untrusted_endpoint_test.go,llm,待进一步检查,未见引用,测试,.Add=1 func=5 json.NewEncoder=1 strings.Contains=2
+backend/internal/infra/llm/upstream_debug_test.go,llm,待进一步检查,未见引用,测试,func=3 json.Valid=2 range=1 strings.Contains=5 strings.Repeat=4
+backend/internal/infra/llm/usage_test.go,llm,待进一步检查,未见引用,测试,func=21 json.Unmarshal=3 reflect.DeepEqual=1 strings.Join=1 strings.NewReader=1
+backend/internal/infra/llm/xai.go,llm,已初步检查,未见引用,源码,append=5 func=20 make=3 range=2 strings.TrimSpace=7
+backend/internal/infra/llm/xai_images.go,llm,已初步检查,未见引用,源码,.Close=1 append=5 base64.StdEncoding=1 base64.StdEncoding.EncodeToString=1 bytes.NewReader=1 context.WithTimeout=1 fmt.Errorf=7 func=20 json.Marshal=2 json.Unmarshal=1 make=5 range=2 string=1 strings.HasPrefix=1 strings.ToLower=4 strings.TrimSpace=15
+backend/internal/infra/llm/xai_images_test.go,llm,待进一步检查,未见引用,测试,.Close=3 context.Background=3 func=10 json.NewDecoder=2 range=2 string=2 strings.Contains=1 strings.HasPrefix=2
+backend/internal/infra/llm/xai_videos.go,llm,已初步检查,未见引用,源码,.Close=2 .Done=2 .Stop=1 base64.StdEncoding=2 base64.StdEncoding.EncodeToString=2 bytes.NewReader=1 context.WithTimeout=1 fmt.Errorf=15 for=1 forever=1 func=23 json.Marshal=3 json.Unmarshal=2 make=5 range=2 select=2 string=1 strings.ToLower=3 strings.TrimSpace=20 time.Duration=1 time.NewTimer=1
+backend/internal/infra/llm/xai_videos_test.go,llm,待进一步检查,未见引用,测试,.Close=2 context.Background=2 func=9 json.NewDecoder=1 range=3 string=3 strings.Contains=7 strings.HasPrefix=2
+backend/internal/infra/mcp/client.go,mcp,已深入分析,未见引用,源码,.Add=1 .Close=1 append=2 bytes.NewReader=1 context.WithTimeout=1 fmt.Errorf=10 for=1 forever=1 func=19 io.LimitReader=1 io.ReadAll=1 json.Marshal=1 json.NewDecoder=1 json.RawMessage=1 json.Unmarshal=3 make=2 range=4 string=3 strings.EqualFold=1 strings.HasPrefix=3 strings.Join=2 strings.NewReader=2 strings.TrimPrefix=2 strings.TrimRight=1 strings.TrimSpace=16 time.Duration=1
+backend/internal/infra/mcp/client_test.go,mcp,待进一步检查,未见引用,测试,.Close=5 append=1 context.Background=6 func=7 json.NewDecoder=4 json.NewEncoder=7 json.Unmarshal=1 strings.Contains=2 strings.Repeat=1
+backend/internal/infra/mediaartifact/client.go,mediaartifact,已初步检查,未见引用,源码,.Close=2 .Done=1 .Stop=1 append=1 context.WithTimeout=2 fmt.Errorf=17 for=1 func=23 io.Copy=1 io.LimitReader=2 io.ReadAll=1 json.Unmarshal=1 range=2 select=1 strings.EqualFold=5 strings.HasPrefix=2 strings.Index=1 strings.Join=1 strings.Split=2 strings.ToLower=3 strings.Trim=1 strings.TrimSpace=20 time.NewTimer=1
+backend/internal/infra/mediaartifact/client_test.go,mediaartifact,待进一步检查,未见引用,测试,.Close=1 append=1 func=22 io.NopCloser=1 make=7 range=2 string=6 strings.Contains=7 strings.NewReader=1
+backend/internal/infra/modelcatalog/modelsdev/builtin.go,modelsdev,已初步检查,未见引用,源码,func=1
+backend/internal/infra/modelcatalog/modelsdev/client.go,modelsdev,已初步检查,未见引用,源码,.Close=1 fmt.Errorf=3 func=3 io.LimitReader=1 io.ReadAll=1 strings.TrimSpace=1
+backend/internal/infra/modelcatalog/modelsdev/modelsdev_test.go,modelsdev,待进一步检查,未见引用,测试,.Close=1 context.Background=2 func=2 range=2 string=1
+backend/internal/infra/modelcatalog/modelsdev/snapshot.go,modelsdev,已初步检查,未见引用,源码,.Close=2 append=7 bytes.NewReader=2 fmt.Errorf=7 func=8 io.LimitReader=1 io.ReadAll=1 json.MarshalIndent=1 json.NewEncoder=1 json.Unmarshal=4 make=5 range=8 sort.SliceStable=1 strings.ToLower=2 strings.TrimSpace=11
+backend/internal/infra/modelcatalog/modelsdev/snapshot_test.go,modelsdev,待进一步检查,未见引用,测试,func=4 range=1 reflect.DeepEqual=5 time.Date=1
+backend/internal/infra/modelpricing/openrouter/client.go,openrouter,已初步检查,未见引用,源码,.Close=1 fmt.Errorf=3 func=2 io.LimitReader=1 io.ReadAll=1
+backend/internal/infra/objectstorage/local.go,objectstorage,已深入分析,未见引用,源码,.Close=3 filepath.Abs=1 filepath.Base=1 filepath.Clean=1 filepath.Dir=2 filepath.FromSlash=1 filepath.IsAbs=2 filepath.Join=1 filepath.Rel=1 func=7 io.Copy=1 os.CreateTemp=1 os.MkdirAll=1 os.Open=1 os.Remove=2 os.Rename=1 os.Stat=1 strings.HasPrefix=2 strings.ReplaceAll=1 strings.Trim=1 strings.TrimSpace=4 time.Now=1
+backend/internal/infra/objectstorage/s3.go,objectstorage,已深入分析,未见引用,源码,.Close=4 append=2 fmt.Errorf=1 func=11 io.Copy=1 os.CreateTemp=1 os.Remove=1 strings.TrimSpace=10 sync.Once=1 time.Now=1
+backend/internal/infra/objectstorage/s3_off.go,objectstorage,已初步检查,未见引用,源码,func=1
+backend/internal/infra/objectstorage/s3_test.go,objectstorage,待进一步检查,未见引用,测试,func=2
+backend/internal/infra/objectstorage/store.go,objectstorage,已初步检查,未见引用,源码,func=2 strings.ToLower=1 strings.TrimSpace=1
+backend/internal/infra/observability/logger/logger.go,logger,已初步检查,未见引用,源码,func=2
+backend/internal/infra/observability/tracing/exporter_otlp.go,tracing,已初步检查,未见引用,源码,append=8 fmt.Errorf=1 func=3 make=2 strings.Contains=2 strings.TrimSpace=2
+backend/internal/infra/observability/tracing/exporter_otlp_off.go,tracing,已初步检查,未见引用,源码,func=1
+backend/internal/infra/observability/tracing/exporter_otlp_off_test.go,tracing,待进一步检查,未见引用,测试,context.Background=2 func=1
+backend/internal/infra/observability/tracing/http.go,tracing,已初步检查,未见引用,源码,func=2
+backend/internal/infra/observability/tracing/tracing.go,tracing,已初步检查,未见引用,源码,func=7 make=1 os.Getenv=3 os.Hostname=1 range=1 strings.Cut=1 strings.Split=1 strings.TrimSpace=6
+backend/internal/infra/observability/tracing/tracing_test.go,tracing,待进一步检查,未见引用,测试,func=4
+backend/internal/infra/openwebui/loader.go,openwebui,已初步检查,未见引用,源码,.Close=1 .Scan=1 append=1 func=4 make=2 range=1 strings.HasPrefix=3 strings.ToLower=1 strings.TrimSpace=2
+backend/internal/infra/openwebui/postgres_source.go,openwebui,已初步检查,未见引用,源码,func=1
+backend/internal/infra/openwebui/postgres_source_off.go,openwebui,已初步检查,未见引用,源码,fmt.Errorf=1 func=1
+backend/internal/infra/openwebui/postgres_source_off_test.go,openwebui,待进一步检查,未见引用,测试,func=1
+backend/internal/infra/outboundhttp/pool.go,outboundhttp,已深入分析,未见引用,源码,.Lock=2 .Unlock=2 fmt.Errorf=10 for=2 func=6 make=1 strings.TrimSpace=4 sync.Mutex=1
+backend/internal/infra/outboundhttp/pool_test.go,outboundhttp,待进一步检查,未见引用,测试,.Add=2 .Close=3 .Done=1 .Wait=1 chan=1 func=9 go=1 make=3 range=3 send=1 sync.WaitGroup=1
+backend/internal/infra/payment/epay/client.go,epay,已初步检查,未见引用,源码,append=1 fmt.Errorf=7 func=6 make=1 range=3 sort.Strings=1 strings.EqualFold=3 strings.ToLower=1 strings.TrimSpace=17
+backend/internal/infra/payment/epay/client_test.go,epay,待进一步检查,未见引用,测试,.Query=1 func=4 range=1
+backend/internal/infra/payment/stripe/client.go,stripe,已初步检查,未见引用,源码,.Close=1 fmt.Errorf=11 func=4 io.LimitReader=1 io.ReadAll=1 json.Unmarshal=1 strings.EqualFold=3 strings.NewReader=1 strings.ToLower=1 strings.TrimSpace=5
+backend/internal/infra/payment/stripe/client_test.go,stripe,待进一步检查,未见引用,测试,func=3 io.NopCloser=2 io.ReadAll=1 make=2 string=1 strings.NewReader=2
+backend/internal/infra/persistence/dberror/gorm.go,dberror,已初步检查,未见引用,源码,func=3
+backend/internal/infra/persistence/dberror/gorm_test.go,dberror,待进一步检查,未见引用,测试,func=5 range=2
+backend/internal/infra/persistence/filecache/catalog_file.go,filecache,已初步检查,未见引用,源码,.Close=3 filepath.Base=1 filepath.Clean=1 filepath.Dir=2 filepath.FromSlash=1 filepath.Join=2 fmt.Errorf=13 func=5 io.LimitReader=1 io.ReadAll=1 os.CreateTemp=1 os.IsNotExist=2 os.MkdirAll=2 os.Open=1 os.Remove=1 os.Rename=2 os.Stat=2
+backend/internal/infra/persistence/filecache/model_catalog.go,filecache,已初步检查,未见引用,源码,fmt.Errorf=4 func=3
+backend/internal/infra/persistence/filecache/model_catalog_test.go,filecache,待进一步检查,未见引用,测试,context.Background=2 filepath.Dir=1 filepath.FromSlash=1 filepath.Join=3 func=2 os.IsNotExist=1 os.MkdirAll=1 os.Stat=1 os.WriteFile=3 reflect.DeepEqual=1 time.Date=1
+backend/internal/infra/persistence/filecache/openrouter_pricing.go,filecache,已初步检查,未见引用,源码,fmt.Errorf=2 func=3
+backend/internal/infra/persistence/filecache/openrouter_pricing_test.go,filecache,待进一步检查,未见引用,测试,context.Background=1 context.WithCancel=1 filepath.Dir=1 filepath.FromSlash=1 filepath.Join=3 func=3 os.IsNotExist=1 os.MkdirAll=1 os.Stat=3 os.WriteFile=1 string=4
+backend/internal/infra/persistence/models/announcement.go,models,已初步检查,未见引用,源码,func=2
+backend/internal/infra/persistence/models/base.go,models,已初步检查,未见引用,源码,
+backend/internal/infra/persistence/models/billing.go,models,已初步检查,未见引用,源码,func=11
+backend/internal/infra/persistence/models/channel.go,models,已初步检查,未见引用,源码,func=8
+backend/internal/infra/persistence/models/chat.go,models,已深入分析,明确引用,源码,func=16
+backend/internal/infra/persistence/models/contentmoderation.go,models,已初步检查,未见引用,源码,func=2
+backend/internal/infra/persistence/models/knowledgebase.go,models,已初步检查,未见引用,源码,func=2
+backend/internal/infra/persistence/models/log.go,models,已初步检查,未见引用,源码,func=2
+backend/internal/infra/persistence/models/mcp.go,models,已初步检查,未见引用,源码,func=2
+backend/internal/infra/persistence/models/memory.go,models,已初步检查,未见引用,源码,func=1
+backend/internal/infra/persistence/models/message_ui_state.go,models,已初步检查,未见引用,源码,func=1
+backend/internal/infra/persistence/models/permission_group.go,models,已初步检查,未见引用,源码,func=4
+backend/internal/infra/persistence/models/promptpreset.go,models,已初步检查,未见引用,源码,func=1
+backend/internal/infra/persistence/models/setting.go,models,已初步检查,未见引用,源码,func=2
+backend/internal/infra/persistence/models/skill.go,models,已初步检查,未见引用,源码,func=1
+backend/internal/infra/persistence/models/table_names_test.go,models,待进一步检查,未见引用,测试,func=2 range=2 sync.Map=1
+backend/internal/infra/persistence/models/table_prefix_test.go,models_test,待进一步检查,未见引用,测试,func=2 make=1 range=2 strings.HasPrefix=1
+backend/internal/infra/persistence/models/uicomponent.go,models,已初步检查,未见引用,源码,func=1
+backend/internal/infra/persistence/models/user.go,models,已初步检查,未见引用,源码,func=9
+backend/internal/infra/persistence/open.go,persistence,已深入分析,未见引用,源码,fmt.Errorf=1 func=1 strings.ToLower=1 strings.TrimSpace=1
+backend/internal/infra/persistence/postgres/announcement/repository.go,announcement,已初步检查,未见引用,源码,.Find=2 .Transaction=2 append=4 func=10 make=4 range=2 strings.ToLower=1 strings.TrimSpace=7
+backend/internal/infra/persistence/postgres/announcement/repository_sqlite_test.go,announcement,待进一步检查,未见引用,测试,.Add=2 .Close=1 context.Background=2 func=2 time.Date=1
+backend/internal/infra/persistence/postgres/audit/repository.go,audit,已初步检查,未见引用,源码,.Find=1 append=1 func=5 make=2 range=1 strings.TrimSpace=4
+backend/internal/infra/persistence/postgres/billing/repository.go,billing,已初步检查,未见引用,源码,.Add=1 .Find=12 .Scan=13 .Transaction=11 append=38 for=2 func=104 json.Marshal=2 json.Unmarshal=1 make=53 range=36 sort.SliceStable=1 string=2 strings.ToLower=6 strings.ToUpper=1 strings.TrimSpace=79 time.Date=1 time.Duration=1 time.Now=9 time.Parse=5
+backend/internal/infra/persistence/postgres/billing/repository_activity_test.go,billing,待进一步检查,未见引用,测试,.Add=5 context.Background=1 func=1 time.Date=1
+backend/internal/infra/persistence/postgres/billing/repository_postgres_integration_test.go,billing,待进一步检查,未见引用,测试,.Add=1 .Close=1 .Done=1 .Wait=1 chan=2 context.Background=1 fmt.Sprintf=1 for=1 func=1 go=1 make=2 os.Getenv=1 range=1 send=1 strings.TrimSpace=1 sync.WaitGroup=1 time.Now=1
+backend/internal/infra/persistence/postgres/billing/repository_redemptions_sqlite_test.go,billing,待进一步检查,未见引用,测试,.Add=2 .Close=1 context.Background=1 func=2 range=1 time.Date=1 time.Duration=1
+backend/internal/infra/persistence/postgres/billing/repository_reservation.go,billing,已初步检查,未见引用,源码,.Add=2 .Scan=3 .Transaction=3 func=16 strings.TrimSpace=9 time.Now=6
+backend/internal/infra/persistence/postgres/billing/repository_sqlite_test.go,billing,待进一步检查,未见引用,测试,.Add=40 .Close=1 .Exec=2 .Find=2 .Transaction=2 append=3 context.Background=25 fmt.Sprintf=3 for=4 func=32 json.Unmarshal=2 make=3 range=7 time.Date=23 time.Now=9
+backend/internal/infra/persistence/postgres/billing/repository_timeline_test.go,billing,待进一步检查,未见引用,测试,.Add=26 func=6 range=1 time.Date=5
+backend/internal/infra/persistence/postgres/channel/column_parsers.go,channel,已初步检查,未见引用,源码,fmt.Errorf=1 func=3 json.Unmarshal=2 strings.TrimSpace=3
+backend/internal/infra/persistence/postgres/channel/errors_alias.go,channel,已初步检查,未见引用,源码,
+backend/internal/infra/persistence/postgres/channel/model_presentation.go,channel,已初步检查,未见引用,源码,.Find=4 .Scan=4 .Transaction=6 append=5 func=33 make=11 range=7 strings.ToLower=2 strings.TrimSpace=11
+backend/internal/infra/persistence/postgres/channel/permission_group.go,channel,已初步检查,未见引用,源码,.Find=9 .Scan=3 .Transaction=4 append=9 func=46 make=46 range=33 sort.Slice=5 strings.TrimSpace=11 time.Now=1
+backend/internal/infra/persistence/postgres/channel/repository.go,channel,已深入分析,未见引用,源码,.Find=10 .Scan=13 .Transaction=5 append=23 for=2 func=82 json.Marshal=2 make=66 range=41 sort.Slice=2 sort.Strings=1 string=2 strings.ToLower=3 strings.TrimSpace=39 time.Now=2
+backend/internal/infra/persistence/postgres/channel/repository_sqlite_test.go,channel,待进一步检查,未见引用,测试,.Add=13 .Close=1 .Find=3 append=5 context.Background=30 fmt.Sprintf=2 for=2 func=44 json.Unmarshal=2 make=15 range=15 reflect.DeepEqual=13 strings.Repeat=2 time.Now=2
+backend/internal/infra/persistence/postgres/contentmoderation/repository.go,contentmoderation,已初步检查,未见引用,源码,.Find=3 .Scan=1 .Transaction=1 append=7 fmt.Errorf=1 func=19 make=5 range=4 strings.Join=1 strings.ToLower=2 strings.TrimSpace=14 time.Now=1
+backend/internal/infra/persistence/postgres/contentmoderation/repository_test.go,contentmoderation,待进一步检查,未见引用,测试,.Add=1 .Find=1 context.Background=5 func=3 range=1 time.Now=5
+backend/internal/infra/persistence/postgres/conversation/repository.go,conversation,已深入分析,明确引用,源码,.Exec=9 .Find=26 .Scan=12 .Transaction=16 append=44 fmt.Errorf=6 fmt.Sprintf=29 for=1 func=170 json.Marshal=2 json.Unmarshal=2 make=82 range=60 string=4 strings.Fields=1 strings.Join=7 strings.NewReplacer=1 strings.Split=1 strings.ToLower=7 strings.TrimSpace=59 time.Now=8
+backend/internal/infra/persistence/postgres/conversation/repository_context_artifact.go,conversation,已初步检查,未见引用,源码,.Find=1 append=3 func=7 make=5 range=4 string=2 strings.TrimSpace=1 time.Now=2
+backend/internal/infra/persistence/postgres/conversation/repository_embedding_task.go,conversation,已初步检查,未见引用,源码,.Find=3 .Scan=1 append=20 func=7 make=8 range=4 strings.Join=3 strings.ToLower=3 strings.TrimSpace=5
+backend/internal/infra/persistence/postgres/conversation/repository_embedding_task_sqlite_test.go,conversation,待进一步检查,未见引用,测试,.Add=10 .Close=1 .Find=1 context.Background=14 func=13 range=8 time.Now=9
+backend/internal/infra/persistence/postgres/conversation/repository_fork.go,conversation,已深入分析,明确引用,源码,.Find=4 .Transaction=1 append=6 fmt.Sprintf=1 func=6 json.Marshal=1 json.Unmarshal=1 make=15 range=11 string=1 strings.TrimSpace=12 time.Now=1
+backend/internal/infra/persistence/postgres/conversation/repository_fork_test.go,conversation,待进一步检查,未见引用,测试,.Add=1 .Find=3 context.Background=3 func=3 json.Unmarshal=1 range=1 time.Date=1
+backend/internal/infra/persistence/postgres/conversation/repository_historical_scope.go,conversation,已初步检查,未见引用,源码,func=2
+backend/internal/infra/persistence/postgres/conversation/repository_message_delete.go,conversation,已深入分析,未见引用,源码,.Scan=1 .Transaction=1 func=3 make=1 strings.EqualFold=1 strings.TrimSpace=1
+backend/internal/infra/persistence/postgres/conversation/repository_message_delete_test.go,conversation,待进一步检查,未见引用,测试,context.Background=3 func=5
+backend/internal/infra/persistence/postgres/conversation/repository_message_ui_state.go,conversation,已初步检查,未见引用,源码,.Find=2 .Transaction=1 append=6 func=3 make=10 range=6 regexp.MustCompile=1 strings.TrimSpace=4
+backend/internal/infra/persistence/postgres/conversation/repository_message_ui_state_test.go,conversation,待进一步检查,未见引用,测试,context.Background=6 fmt.Sprintf=1 for=1 func=6 make=1 range=1
+backend/internal/infra/persistence/postgres/conversation/repository_moderation_files.go,conversation,已初步检查,未见引用,源码,func=5 strings.TrimSpace=4
+backend/internal/infra/persistence/postgres/conversation/repository_postgres_integration_test.go,conversation,待进一步检查,未见引用,测试,.Close=4 .Exec=7 .Scan=1 context.Background=2 fmt.Sprintf=1 func=3 make=2 os.Getenv=2 strings.Contains=1 strings.ContainsRune=1 strings.TrimSpace=2 time.Now=4
+backend/internal/infra/persistence/postgres/conversation/repository_processing.go,conversation,已初步检查,未见引用,源码,.Find=1 append=5 func=9 strings.Join=1 strings.TrimSpace=2 time.Now=4
+backend/internal/infra/persistence/postgres/conversation/repository_project.go,conversation,已初步检查,未见引用,源码,.Find=4 .Scan=1 .Transaction=4 append=11 func=15 make=17 range=11 strings.TrimSpace=7
+backend/internal/infra/persistence/postgres/conversation/repository_sqlite_vector_test.go,conversation,待进一步检查,未见引用,测试,.Add=1 .Close=1 .Find=1 context.Background=4 func=5 make=3 range=3 time.Now=1
+backend/internal/infra/persistence/postgres/conversation/repository_test.go,conversation,待进一步检查,未见引用,测试,.Add=2 .Close=1 .Scan=1 append=7 context.Background=30 fmt.Sprintf=10 for=6 func=32 make=6 range=12 reflect.DeepEqual=9 string=9 strings.Contains=1 strings.NewReplacer=1 strings.Repeat=6 time.Now=12
+backend/internal/infra/persistence/postgres/errorlog/repository.go,errorlog,已初步检查,未见引用,源码,.Find=1 append=1 func=5 make=2 range=1 strings.ToLower=2 strings.TrimSpace=5
+backend/internal/infra/persistence/postgres/errorlog/repository_sqlite_test.go,errorlog,待进一步检查,未见引用,测试,.Add=2 .Close=1 context.Background=1 func=2 range=1 strings.NewReplacer=1 time.Date=1
+backend/internal/infra/persistence/postgres/knowledgebase/repository.go,knowledgebase,已初步检查,未见引用,源码,.Find=4 .Scan=8 .Transaction=5 append=5 func=27 make=17 range=8 strings.ToLower=2 strings.TrimSpace=10
+backend/internal/infra/persistence/postgres/knowledgebase/repository_sqlite_test.go,knowledgebase,待进一步检查,未见引用,测试,.Find=1 context.Background=17 func=1 range=3
+backend/internal/infra/persistence/postgres/logcleanup/repository.go,logcleanup,已初步检查,未见引用,源码,fmt.Errorf=1 func=2
+backend/internal/infra/persistence/postgres/logcleanup/repository_test.go,logcleanup,待进一步检查,未见引用,测试,.Add=2 .Find=1 context.Background=1 func=1 time.Now=1
+backend/internal/infra/persistence/postgres/mcp/repository.go,mcp,已初步检查,未见引用,源码,.Find=6 .Scan=3 .Transaction=5 append=9 func=16 make=15 range=13 strings.TrimSpace=4 time.Now=1
+backend/internal/infra/persistence/postgres/mcp/repository_sqlite_test.go,mcp,待进一步检查,未见引用,测试,.Find=1 append=1 context.Background=7 func=11 make=1 range=3 reflect.DeepEqual=1
+backend/internal/infra/persistence/postgres/memory/repository.go,memory,已初步检查,未见引用,源码,.Exec=6 .Find=1 .Scan=3 .Transaction=4 append=4 fmt.Sprintf=6 func=12 make=4 range=3 strings.TrimSpace=8
+backend/internal/infra/persistence/postgres/memory/repository_sqlite_vector_test.go,memory,待进一步检查,未见引用,测试,.Close=1 context.Background=1 func=2 range=1
+backend/internal/infra/persistence/postgres/personalprovider/repository.go,personalprovider,已初步检查,未见引用,源码,.Find=2 append=5 func=16 json.Marshal=1 json.Unmarshal=3 make=5 range=4 string=1 strings.ToLower=3 strings.TrimSpace=11 time.Now=3
+backend/internal/infra/persistence/postgres/personalprovider/repository_sqlite_test.go,personalprovider,待进一步检查,未见引用,测试,context.Background=7 func=8 range=2
+backend/internal/infra/persistence/postgres/postgres.go,postgres,已深入分析,未见引用,源码,.Exec=17 .Scan=5 fmt.Errorf=8 fmt.Sprintf=6 fmt.Sscanf=2 func=29 range=9 strings.Contains=5 strings.Fields=1 strings.HasPrefix=1 strings.Join=1 strings.ReplaceAll=2 strings.ToLower=1 strings.TrimSpace=4 time.Duration=2
+backend/internal/infra/persistence/postgres/postgres_test.go,postgres,待进一步检查,未见引用,测试,.Close=1 context.Background=1 func=2 io.ReadAll=1 os.Pipe=1 string=1 strings.Contains=1 time.Now=1
+backend/internal/infra/persistence/postgres/postgres_tracing.go,postgres,已初步检查,未见引用,源码,.Query=2 append=5 func=4 make=1 range=1 strings.TrimPrefix=1 strings.TrimSpace=2
+backend/internal/infra/persistence/postgres/promptpreset/repository.go,promptpreset,已初步检查,未见引用,源码,.Find=1 .Scan=1 .Transaction=2 append=1 func=9 make=2 range=1 strings.ToLower=1 strings.TrimSpace=11
+backend/internal/infra/persistence/postgres/secretrotation/repository.go,secretrotation,已初步检查,未见引用,源码,.Scan=4 fmt.Errorf=1 func=8 range=1
+backend/internal/infra/persistence/postgres/secretrotation/repository_sqlite_test.go,secretrotation,待进一步检查,未见引用,测试,.Add=5 .Exec=4 .Scan=1 append=5 context.Background=6 fmt.Sprintf=5 func=6 range=4 strings.Repeat=1 strings.TrimSuffix=1 time.Now=4
+backend/internal/infra/persistence/postgres/settings/repository.go,settings,已初步检查,未见引用,源码,.Exec=1 .Find=2 .Transaction=1 append=2 func=9 make=2 range=2
+backend/internal/infra/persistence/postgres/skill/repository.go,skill,已初步检查,未见引用,源码,.Find=1 .Scan=1 .Transaction=3 append=1 func=9 make=2 range=1 strings.ToLower=1 strings.TrimSpace=11
+backend/internal/infra/persistence/postgres/skill/repository_test.go,skill,待进一步检查,未见引用,测试,.Close=1 context.Background=1 func=1
+backend/internal/infra/persistence/postgres/uicomponent/repository.go,uicomponent,已初步检查,未见引用,源码,.Find=1 .Scan=1 .Transaction=2 append=1 func=9 make=1 range=1 strings.ToLower=1 strings.TrimSpace=12
+backend/internal/infra/persistence/postgres/uicomponent/repository_test.go,uicomponent,待进一步检查,未见引用,测试,.Close=1 append=1 context.Background=8 func=3 make=1 range=4
+backend/internal/infra/persistence/postgres/user/repository.go,user,已初步检查,未见引用,源码,.Find=12 .Transaction=13 append=8 fmt.Errorf=1 func=95 make=28 range=16 strings.Contains=2 strings.NewReplacer=1 strings.ToLower=4 strings.TrimSpace=11 time.Now=11
+backend/internal/infra/persistence/postgres/user/repository_session_test.go,user,待进一步检查,未见引用,测试,.Add=7 func=3 range=1 time.Now=3
+backend/internal/infra/persistence/postgres/user/repository_sqlite_test.go,user,待进一步检查,未见引用,测试,.Add=3 context.Background=6 func=5 range=1 time.Now=3
+backend/internal/infra/persistence/postgres/user/repository_superadmin_guard_test.go,user,待进一步检查,未见引用,测试,.Close=2 .Exec=3 context.Background=1 fmt.Sprintf=1 func=2 os.Getenv=1 strings.TrimSpace=1 time.Now=1
+backend/internal/infra/persistence/postgres/user/repository_test.go,user,待进一步检查,未见引用,测试,func=1
+backend/internal/infra/persistence/postgres/usersettings/repository.go,usersettings,已深入分析,未见引用,源码,.Find=1 append=2 func=7 make=2 range=2
+backend/internal/infra/persistence/postgres/vector_baseline_postgres_integration_test.go,postgres,待进一步检查,未见引用,测试,.Close=1 .Exec=7 .Scan=5 fmt.Sprintf=2 func=5 os.Getenv=1 range=3 strings.Contains=6 strings.TrimSpace=1 time.Now=1
+backend/internal/infra/persistence/postgres_driver.go,persistence,已初步检查,未见引用,源码,func=1
+backend/internal/infra/persistence/postgres_driver_off.go,persistence,已初步检查,未见引用,源码,func=1
+backend/internal/infra/persistence/schema/schema.go,schema,已深入分析,未见引用,源码,.Exec=2 .Find=1 .Transaction=4 append=1 func=18 make=3 range=8
+backend/internal/infra/persistence/schema/schema_test.go,schema,待进一步检查,未见引用,测试,.Close=1 .Find=2 func=11 range=1 strings.NewReplacer=5 time.Date=1
+backend/internal/infra/persistence/sqlite/sqlite.go,sqlite,已深入分析,未见引用,源码,.Exec=8 filepath.Dir=1 fmt.Errorf=1 fmt.Sprintf=7 func=4 os.MkdirAll=1 strings.TrimSpace=2
+backend/internal/infra/persistence/sqlite/sqlite_test.go,sqlite,待进一步检查,未见引用,测试,.Close=1 filepath.Join=1 func=1
+backend/internal/infra/persistence/sqlitevec/sqlitevec.go,sqlitevec,已深入分析,未见引用,源码,.Exec=7 .Scan=3 .Transaction=1 append=10 fmt.Errorf=4 fmt.Sprintf=5 func=8 make=1 range=3 regexp.MustCompile=1 strings.Contains=1 strings.Join=4 strings.ToLower=1 strings.TrimSpace=1 sync.Once=1
+backend/internal/infra/persistence/sqlitevec/sqlitevec_test.go,sqlitevec,待进一步检查,未见引用,测试,.Close=2 .Exec=3 .Scan=1 func=4 make=2 strings.Contains=1
+backend/internal/infra/persistence/vectorutil/postgres.go,vectorutil,已初步检查,未见引用,源码,.Exec=2 fmt.Sprintf=2 func=3
+backend/internal/infra/persistence/vectorutil/vector.go,vectorutil,已初步检查,未见引用,源码,fmt.Errorf=2 func=5 make=1 range=1
+backend/internal/infra/persistence/vectorutil/vector_test.go,vectorutil,待进一步检查,未见引用,测试,func=4 make=1 range=2 strings.Count=2 strings.HasPrefix=1 strings.HasSuffix=1
+backend/internal/infra/runtime/docker.go,runtime,已初步检查,未见引用,源码,context.WithTimeout=1 fmt.Errorf=3 func=5 string=1 strings.Contains=2 strings.ToLower=1 strings.TrimSpace=2
+backend/internal/pkg/conv/conv.go,conv,已初步检查,未见引用,源码,func=2 strings.ReplaceAll=1 strings.TrimSpace=1
+backend/internal/pkg/filetype/filetype.go,filetype,已初步检查,未见引用,源码,func=2 strings.HasPrefix=1 strings.LastIndex=1 strings.ToLower=3 strings.TrimSpace=2
+backend/internal/pkg/filetype/filetype_test.go,filetype,待进一步检查,未见引用,测试,func=2 range=2
+backend/internal/pkg/imageutil/imageutil.go,imageutil,已初步检查,未见引用,源码,append=1 bytes.NewReader=1 for=2 func=4 slices.Contains=1 strings.Contains=1 strings.ToLower=2 strings.TrimSpace=2
+backend/internal/pkg/logger/logger.go,logger,已深入分析,未见引用,源码,.Lock=1 append=6 fmt.Sprint=1 fmt.Sprintf=1 func=8 make=3 range=3 sort.Strings=1 strings.Join=2 strings.LastIndexByte=1 strings.TrimSpace=2
+backend/internal/pkg/logger/logger_test.go,logger,待进一步检查,未见引用,测试,func=2 range=1 strings.Contains=2
+backend/internal/pkg/mcpauth/mcpauth.go,mcpauth,已初步检查,未见引用,源码,base64.RawURLEncoding=2 base64.RawURLEncoding.EncodeToString=2 func=1 json.Marshal=1 strings.TrimSpace=1
+backend/internal/pkg/mcpauth/mcpauth_test.go,mcpauth,待进一步检查,未见引用,测试,.Add=6 base64.RawURLEncoding=2 base64.RawURLEncoding.DecodeString=1 base64.RawURLEncoding.EncodeToString=1 func=9 json.Unmarshal=1 range=1 strings.HasPrefix=2 strings.SplitN=2 strings.TrimPrefix=2 time.Now=12
+backend/internal/pkg/secretbox/secretbox.go,secretbox,已初步检查,未见引用,源码,append=3 base64.StdEncoding=2 base64.StdEncoding.DecodeString=1 base64.StdEncoding.EncodeToString=1 bytes.Equal=1 func=15 make=2 range=3 string=2 strings.HasPrefix=1 strings.TrimPrefix=1 strings.TrimSpace=5
+backend/internal/pkg/secretbox/secretbox_test.go,secretbox,待进一步检查,未见引用,测试,base64.StdEncoding=4 base64.StdEncoding.DecodeString=2 base64.StdEncoding.EncodeToString=2 bytes.Equal=1 func=17 make=1 range=2 string=3 strings.Contains=1 strings.HasPrefix=2 strings.TrimPrefix=2 strings.TrimSpace=1
+backend/internal/pkg/textutil/text.go,textutil,已初步检查,未见引用,源码,func=6 range=3 string=2 strings.ContainsRune=1 strings.Fields=1 strings.Join=1 strings.ReplaceAll=1 strings.ToValidUTF8=2 strings.TrimSpace=4
+backend/internal/pkg/textutil/text_test.go,textutil,待进一步检查,未见引用,测试,func=6 range=1
+backend/internal/pkg/token/token.go,token,已初步检查,未见引用,源码,.Add=1 fmt.Errorf=1 func=2 time.Now=2
+backend/internal/pkg/traceid/traceid.go,traceid,已初步检查,未见引用,源码,context.WithValue=1 func=4 make=1 strings.TrimSpace=1
+backend/internal/pkg/traceid/traceid_test.go,traceid,待进一步检查,未见引用,测试,context.Background=2 func=3
+backend/internal/ports/contentmoderation/errors.go,contentmoderation,已初步检查,未见引用,源码,
+backend/internal/ports/doc.go,ports,已初步检查,未见引用,源码,
+backend/internal/ports/embedding/embedding.go,embedding,已初步检查,未见引用,源码,append=1 func=2 make=1 range=1
+backend/internal/ports/extraction/builtin.go,extraction,已初步检查,未见引用,源码,
+backend/internal/ports/extraction/document.go,extraction,已初步检查,未见引用,源码,
+backend/internal/ports/extraction/mineru.go,extraction,已初步检查,未见引用,源码,
+backend/internal/ports/extraction/ocr.go,extraction,已初步检查,未见引用,源码,
+backend/internal/ports/identityprovider/response.go,identityprovider,已初步检查,未见引用,源码,func=1
+backend/internal/ports/llm/adapter.go,llm,已初步检查,未见引用,源码,func=12 strings.HasPrefix=2 strings.ToLower=3 strings.TrimSpace=3
+backend/internal/ports/llm/debug_snapshot.go,llm,已初步检查,未见引用,源码,bytes.NewReader=1 fmt.Sprintf=1 for=3 forever=1 func=14 json.Marshal=4 json.NewDecoder=3 make=2 range=6 string=6 strings.Contains=3 strings.EqualFold=1 strings.HasPrefix=3 strings.Index=5 strings.Join=1 strings.NewReader=2 strings.NewReplacer=1 strings.SplitAfter=1 strings.ToLower=6 strings.TrimPrefix=2 strings.TrimSpace=13 strings.TrimSuffix=1
+backend/internal/ports/llm/debug_snapshot_test.go,llm,待进一步检查,未见引用,测试,func=1 strings.Contains=6
+backend/internal/ports/llm/types.go,llm,已初步检查,未见引用,源码,append=2 fmt.Sprintf=2 func=11 json.Marshal=2 json.Unmarshal=1 make=1 range=1 string=2 strings.Trim=1 strings.TrimSpace=5
+backend/internal/ports/llm/types_test.go,llm,待进一步检查,未见引用,测试,func=2 range=2
+backend/internal/ports/llm/xai_video_options.go,llm,已初步检查,未见引用,源码,func=6 range=1 strings.ToLower=2 strings.TrimSpace=1
+backend/internal/ports/llm/xai_video_options_test.go,llm,待进一步检查,未见引用,测试,func=1 range=1
+backend/internal/ports/mcp/contract.go,mcp,已初步检查,未见引用,源码,
+backend/internal/ports/objectstorage/store.go,objectstorage,已初步检查,未见引用,源码,
+backend/internal/ports/payment/checkout.go,payment,已初步检查,未见引用,源码,
+backend/internal/ports/runtime/errors.go,runtime,已初步检查,未见引用,源码,
+backend/internal/repository/announcement.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/audit.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/auth.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/billing.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/channel.go,repository,已初步检查,未见引用,源码,func=6
+backend/internal/repository/contentmoderation.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/conversation.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/conversation_cache.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/conversation_context_artifact.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/conversation_core.go,repository,已初步检查,未见引用,源码,func=1
+backend/internal/repository/conversation_file.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/doc.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/errorlog.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/errors.go,repository,已初步检查,未见引用,源码,func=2
+backend/internal/repository/knowledgebase.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/logcleanup.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/mcp.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/memory.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/model_catalog_cache.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/official_pricing_cache.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/personalprovider.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/promptpreset.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/provider_auth_bridge.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/secretrotation.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/settings.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/skill.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/uicomponent.go,repository,已初步检查,未见引用,源码,
+backend/internal/repository/user.go,repository,已初步检查,未见引用,源码,func=4
+backend/internal/repository/usersettings.go,repository,已初步检查,未见引用,源码,
+backend/internal/shared/apperr/apperr.go,apperr,已初步检查,未见引用,源码,.Find=2 func=8
+backend/internal/shared/apperr/apperr_test.go,apperr,待进一步检查,未见引用,测试,.Find=3 fmt.Errorf=4 func=6 range=1
+backend/internal/shared/background/background.go,background,已深入分析,未见引用,源码,.Add=1 .Done=2 .Wait=1 chan=1 context.Background=1 context.WithTimeout=1 context.WithoutCancel=1 func=4 go=2 make=1 select=1 sync.WaitGroup=1
+backend/internal/shared/background/background_test.go,background,待进一步检查,未见引用,测试,context.Background=2 context.WithCancel=2 context.WithValue=2 func=2
+backend/internal/shared/background/wait_test.go,background,待进一步检查,未见引用,测试,.Wait=2 chan=1 context.Background=2 context.WithTimeout=2 func=1 make=1
+backend/internal/shared/buildinfo/buildinfo.go,buildinfo,已初步检查,未见引用,源码,append=1 func=3 os.ReadFile=1 range=2 string=1 strings.Join=1 strings.TrimSpace=4 sync.Once=1
+backend/internal/shared/channelconfig/breaker_defaults.go,channelconfig,已初步检查,未见引用,源码,func=2 json.Marshal=1 json.Unmarshal=2 range=1 string=2 strings.TrimSpace=3
+backend/internal/shared/channelconfig/breaker_defaults_test.go,channelconfig,待进一步检查,未见引用,测试,func=2 range=1 reflect.DeepEqual=2
+backend/internal/shared/doc.go,shared,已初步检查,未见引用,源码,
+backend/internal/shared/embeddingutil/chunk.go,embeddingutil,已初步检查,未见引用,源码,append=1 for=2 func=2 range=1 string=3 strings.TrimSpace=2
+backend/internal/shared/embeddingutil/chunk_test.go,embeddingutil,待进一步检查,未见引用,测试,func=4 range=2 strings.ContainsRune=1 strings.Repeat=5 strings.TrimSpace=2
+backend/internal/shared/embeddingutil/signature.go,embeddingutil,已初步检查,未见引用,源码,func=2 strings.TrimRight=1 strings.TrimSpace=3
+backend/internal/shared/embeddingutil/signature_test.go,embeddingutil,待进一步检查,未见引用,测试,func=3
+backend/internal/shared/lifecycle/lifecycle.go,lifecycle,已初步检查,未见引用,源码,chan=3 func=4 make=1 select=1 sync.Once=1
+backend/internal/shared/lifecycle/lifecycle_test.go,lifecycle,待进一步检查,未见引用,测试,.Done=3 func=2 select=3
+backend/internal/shared/nativetool/catalog.go,nativetool,已初步检查,未见引用,源码,.Find=1 append=9 fmt.Errorf=5 func=35 json.MarshalIndent=2 json.Unmarshal=2 make=13 range=22 string=2 strings.Join=1 strings.ToLower=1 strings.TrimSpace=52
+backend/internal/shared/nativetool/catalog_test.go,nativetool,待进一步检查,未见引用,测试,.Find=2 func=9 make=2 range=10
+backend/internal/shared/pagination/pagination.go,pagination,已初步检查,未见引用,源码,func=3
+backend/internal/shared/pagination/pagination_test.go,pagination,待进一步检查,未见引用,测试,func=3 range=1
+backend/internal/shared/requestmeta/session_audit.go,requestmeta,已初步检查,未见引用,源码,append=3 func=2 make=1 strings.Join=1 strings.TrimSpace=11
+backend/internal/shared/response/error_code.go,response,已初步检查,未见引用,源码,func=2
+backend/internal/shared/response/error_code_test.go,response,待进一步检查,未见引用,测试,context.Set=1 filepath.Base=1 filepath.Clean=5 filepath.Dir=1 filepath.Ext=3 filepath.WalkDir=3 fmt.Errorf=1 func=9 json.Unmarshal=2 os.ReadFile=2 range=8 regexp.MustCompile=5 string=2 strings.HasSuffix=1 strings.TrimSpace=1
+backend/internal/shared/response/record_error_test.go,response,待进一步检查,未见引用,测试,fmt.Errorf=1 func=1 strings.Contains=2
+backend/internal/shared/response/request_body.go,response,已初步检查,未见引用,源码,append=2 fmt.Sprintf=2 func=5 make=2 range=4 string=1 strings.Contains=1 strings.HasPrefix=1 strings.Join=2 strings.Split=1 strings.ToLower=1 strings.TrimPrefix=1 strings.TrimSpace=1
+backend/internal/shared/response/request_body_test.go,response,待进一步检查,未见引用,测试,func=1 json.Unmarshal=2 strings.Contains=3
+backend/internal/shared/response/response.go,response,已初步检查,未见引用,源码,.Find=1 func=17
+backend/internal/shared/security/headers.go,security,已初步检查,未见引用,源码,func=2 json.Marshal=1 json.Unmarshal=1 make=1 range=2 string=1 strings.Contains=1 strings.ReplaceAll=1 strings.ToLower=1 strings.TrimSpace=2
+backend/internal/shared/security/headers_test.go,security,待进一步检查,未见引用,测试,func=1
+backend/internal/shared/security/outbound.go,security,已初步检查,未见引用,源码,append=5 fmt.Errorf=26 func=42 make=8 os.Getenv=1 range=16 strings.Contains=6 strings.ContainsAny=1 strings.ContainsRune=1 strings.HasPrefix=1 strings.HasSuffix=1 strings.LastIndex=1 strings.Split=1 strings.ToLower=7 strings.TrimSpace=12 strings.TrimSuffix=1 sync.OnceValue=1
+backend/internal/shared/security/outbound_policy_test.go,security,待进一步检查,未见引用,测试,filepath.Clean=1 filepath.Dir=1 filepath.Ext=1 filepath.Join=3 filepath.Rel=1 filepath.ToSlash=1 filepath.WalkDir=1 func=2 make=1 os.ReadFile=1 range=3 string=1 strings.Contains=1 strings.HasSuffix=1
+backend/internal/shared/security/outbound_proxy_test.go,security,待进一步检查,未见引用,测试,.Close=4 context.Background=3 func=16 go=1 range=7
+backend/internal/shared/security/outbound_test.go,security,待进一步检查,未见引用,测试,append=1 context.Background=8 func=20 make=1 range=11
+backend/internal/shared/tokenestimate/estimate.go,tokenestimate,已初步检查,未见引用,源码,func=2 range=1
+backend/internal/shared/tokenestimate/estimate_test.go,tokenestimate,待进一步检查,未见引用,测试,func=1 range=1
+backend/internal/shared/toolresult/presentation.go,toolresult,已初步检查,未见引用,源码,append=6 for=5 func=16 json.NewDecoder=1 json.Unmarshal=1 make=5 range=12 regexp.MustCompile=5 sort.Slice=1 string=3 strings.ContainsRune=1 strings.EqualFold=1 strings.IndexByte=1 strings.Join=1 strings.NewReader=1 strings.Trim=2 strings.TrimLeft=1 strings.TrimSpace=13
+backend/internal/shared/toolresult/sanitize.go,toolresult,已初步检查,未见引用,源码,fmt.Sprintf=1 func=4 json.Marshal=1 json.NewDecoder=1 range=3 string=1 strings.Contains=1 strings.ContainsAny=1 strings.HasPrefix=1 strings.NewReader=1 strings.ToLower=2 strings.TrimSpace=2
+backend/internal/transport/doc.go,transport,已初步检查,未见引用,源码,
+backend/internal/transport/http/admin/dto.go,admin,已初步检查,未见引用,源码,append=6 func=19 make=7 range=6
+backend/internal/transport/http/admin/errors.go,admin,已初步检查,未见引用,源码,
+backend/internal/transport/http/admin/handler.go,admin,已初步检查,未见引用,源码,.Flush=2 .Query=57 append=17 fmt.Sprintf=1 for=1 forever=1 func=24 json.NewEncoder=1 make=16 range=17 strings.TrimSpace=6 time.Date=1 time.Now=2 time.Parse=4
+backend/internal/transport/http/admin/handler_permission_group.go,admin,已初步检查,未见引用,源码,append=1 func=13 make=1 range=1
+backend/internal/transport/http/admin/handler_security_test.go,admin,待进一步检查,未见引用,测试,func=23 range=2 strings.Contains=4 strings.NewReader=1
+backend/internal/transport/http/admin/module.go,admin,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/admin/router.go,admin,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/announcement/dto.go,announcement,已初步检查,未见引用,源码,append=1 func=4 json.Unmarshal=1 make=1 range=1 string=1 strings.TrimSpace=2 time.Parse=1
+backend/internal/transport/http/announcement/errors.go,announcement,已初步检查,未见引用,源码,
+backend/internal/transport/http/announcement/handler.go,announcement,已初步检查,未见引用,源码,.Close=1 .Query=7 func=9 time.Date=1 time.Now=3
+backend/internal/transport/http/announcement/module.go,announcement,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/announcement/router.go,announcement,已初步检查,未见引用,源码,func=2
+backend/internal/transport/http/auth/dto.go,auth,已初步检查,未见引用,源码,append=5 func=20 make=5 range=5 string=3
+backend/internal/transport/http/auth/errors.go,auth,已初步检查,未见引用,源码,
+backend/internal/transport/http/auth/handler.go,auth,已初步检查,未见引用,源码,.Query=4 append=6 func=55 make=1 time.Unix=1 time.Until=1
+backend/internal/transport/http/auth/handler_account_locked_test.go,auth,待进一步检查,未见引用,测试,func=2 json.Unmarshal=2
+backend/internal/transport/http/auth/module.go,auth,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/auth/router.go,auth,已初步检查,未见引用,源码,func=4
+backend/internal/transport/http/auth/token_delivery.go,auth,已初步检查,未见引用,源码,func=5 strings.Cut=2 strings.HasPrefix=2 strings.ToLower=2 strings.TrimPrefix=2 strings.TrimSpace=3
+backend/internal/transport/http/auth/token_delivery_test.go,auth,待进一步检查,未见引用,测试,.Add=2 func=11 json.Unmarshal=1 range=3 strings.Contains=1 strings.NewReader=2 time.Now=2
+backend/internal/transport/http/billing/dto.go,billing,已初步检查,未见引用,源码,append=7 func=33 json.Marshal=1 json.Unmarshal=4 make=8 range=10 string=3 strings.ReplaceAll=1 strings.ToLower=2 strings.TrimSpace=16 time.Parse=1
+backend/internal/transport/http/billing/dto_test.go,billing,待进一步检查,未见引用,测试,func=7 json.Unmarshal=1 range=3
+backend/internal/transport/http/billing/errors.go,billing,已初步检查,未见引用,源码,
+backend/internal/transport/http/billing/handler.go,billing,已初步检查,未见引用,源码,.Query=17 append=12 func=26 make=6 range=7 strings.TrimSpace=7 time.Now=4 time.Parse=2
+backend/internal/transport/http/billing/module.go,billing,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/billing/official_pricing.go,billing,已初步检查,未见引用,源码,.Query=1 append=3 func=3 make=2 range=2 strings.EqualFold=1 strings.TrimSpace=1
+backend/internal/transport/http/billing/payment.go,billing,已初步检查,未见引用,源码,.Add=2 .Query=1 append=3 fmt.Errorf=11 func=34 io.LimitReader=1 io.ReadAll=1 json.Unmarshal=2 make=5 range=11 strings.Cut=1 strings.EqualFold=7 strings.HasPrefix=3 strings.Split=2 strings.ToLower=1 strings.TrimRight=7 strings.TrimSpace=37 time.Now=2 time.Since=1 time.Unix=1
+backend/internal/transport/http/billing/payment_test.go,billing,待进一步检查,未见引用,测试,fmt.Errorf=1 func=4 json.Unmarshal=1 range=2
+backend/internal/transport/http/billing/router.go,billing,已初步检查,未见引用,源码,func=3
+backend/internal/transport/http/capabilities_test.go,httpx,待进一步检查,未见引用,测试,func=2 json.Unmarshal=1 range=2
+backend/internal/transport/http/channel/dto_model_presentation.go,channel,已初步检查,未见引用,源码,func=4
+backend/internal/transport/http/channel/dto_request.go,channel,已初步检查,未见引用,源码,
+backend/internal/transport/http/channel/dto_request_test.go,channel,待进一步检查,未见引用,测试,func=2 range=2
+backend/internal/transport/http/channel/dto_response.go,channel,已初步检查,未见引用,源码,append=18 func=24 make=11 range=11 strings.TrimSpace=2
+backend/internal/transport/http/channel/dto_response_test.go,channel,待进一步检查,未见引用,测试,func=2 json.Marshal=2 json.Unmarshal=1 string=1
+backend/internal/transport/http/channel/errors.go,channel,已初步检查,未见引用,源码,
+backend/internal/transport/http/channel/handler.go,channel,已深入分析,未见引用,源码,.Query=27 append=8 func=38 make=7 range=8
+backend/internal/transport/http/channel/handler_model_catalog.go,channel,已初步检查,未见引用,源码,func=3
+backend/internal/transport/http/channel/handler_model_icon_asset_test.go,channel,待进一步检查,未见引用,测试,.Add=2 .Close=1 bytes.Equal=1 bytes.NewReader=1 func=20 json.Unmarshal=2 make=1 time.Now=6
+backend/internal/transport/http/channel/handler_model_presentation.go,channel,已初步检查,未见引用,源码,.Close=2 .Query=8 append=4 fmt.Sprintf=2 func=15 io.Copy=1 make=4 range=4 strings.TrimSpace=2
+backend/internal/transport/http/channel/handler_model_presentation_delete_test.go,channel,待进一步检查,未见引用,测试,func=12 json.Unmarshal=1
+backend/internal/transport/http/channel/handler_upstream_sync_test.go,channel,待进一步检查,未见引用,测试,func=4 json.Unmarshal=1 range=1
+backend/internal/transport/http/channel/module.go,channel,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/channel/router.go,channel,已初步检查,未见引用,源码,func=3
+backend/internal/transport/http/contentmoderation/dto.go,contentmoderation,已初步检查,未见引用,源码,append=1 func=6 json.Unmarshal=1 make=2 range=1
+backend/internal/transport/http/contentmoderation/dto_test.go,contentmoderation,待进一步检查,未见引用,测试,func=3 json.Marshal=2 json.Unmarshal=1 range=2 string=2 strings.Contains=7 strings.Count=2
+backend/internal/transport/http/contentmoderation/errors.go,contentmoderation,已初步检查,未见引用,源码,
+backend/internal/transport/http/contentmoderation/handler.go,contentmoderation,已初步检查,未见引用,源码,.Query=10 append=3 func=13 make=3 range=3 strings.TrimSpace=2 time.Parse=1
+backend/internal/transport/http/contentmoderation/handler_test.go,contentmoderation,待进一步检查,未见引用,测试,append=1 fmt.Errorf=2 func=5 json.Unmarshal=2 range=3 time.Date=1
+backend/internal/transport/http/contentmoderation/module.go,contentmoderation,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/contentmoderation/router.go,contentmoderation,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/conversation/dto_request.go,conversation,已深入分析,未见引用,源码,
+backend/internal/transport/http/conversation/dto_request_test.go,conversation,待进一步检查,未见引用,测试,func=7 make=3 range=7 string=2
+backend/internal/transport/http/conversation/dto_response.go,conversation,已深入分析,未见引用,源码,append=13 func=48 json.Marshal=2 json.Unmarshal=4 make=12 range=16 string=3 strings.Contains=3 strings.EqualFold=5 strings.NewReplacer=1 strings.ReplaceAll=1 strings.ToLower=4 strings.TrimSpace=36
+backend/internal/transport/http/conversation/dto_response_file_error_test.go,conversation,待进一步检查,未见引用,测试,func=1 range=1
+backend/internal/transport/http/conversation/dto_response_test.go,conversation,待进一步检查,未见引用,测试,.Add=2 func=4 range=2 strings.Contains=3 time.Now=1
+backend/internal/transport/http/conversation/errors.go,conversation,已初步检查,未见引用,源码,
+backend/internal/transport/http/conversation/handler.go,conversation,已初步检查,未见引用,源码,append=1 func=14 json.Unmarshal=1 make=2 range=3 strings.EqualFold=1 strings.Join=1 strings.Split=1 strings.ToLower=5 strings.TrimSpace=11
+backend/internal/transport/http/conversation/handler_billing.go,conversation,已初步检查,未见引用,源码,func=1 strings.TrimSpace=2
+backend/internal/transport/http/conversation/handler_context_artifact.go,conversation,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/conversation/handler_conversation.go,conversation,已深入分析,明确引用,源码,.Flush=2 .Query=11 append=3 fmt.Sprintf=1 for=1 forever=1 func=14 json.NewEncoder=1 make=2 range=3 strings.TrimSpace=1 time.Now=1
+backend/internal/transport/http/conversation/handler_file.go,conversation,已深入分析,未见引用,源码,.Close=1 .Query=5 append=2 func=11 make=2 range=2 strings.TrimSpace=5
+backend/internal/transport/http/conversation/handler_media.go,conversation,已初步检查,未见引用,源码,.Close=2 .Flush=1 append=1 func=7 json.Marshal=1
+backend/internal/transport/http/conversation/handler_message_delete.go,conversation,已深入分析,未见引用,源码,func=1
+backend/internal/transport/http/conversation/handler_message_query.go,conversation,已深入分析,明确引用,源码,.Query=7 append=4 func=7 make=4 range=5 strings.TrimSpace=4
+backend/internal/transport/http/conversation/handler_message_send.go,conversation,已深入分析,明确引用,源码,.Close=2 .Done=4 .Flush=4 .Query=2 .Stop=2 append=3 fmt.Errorf=1 for=2 forever=2 func=17 go=1 json.Marshal=3 make=3 range=4 select=2 strings.TrimSpace=4 time.NewTicker=2
+backend/internal/transport/http/conversation/handler_message_ui_state.go,conversation,已初步检查,未见引用,源码,append=3 func=4 make=3 range=3 string=3 strings.TrimSpace=1
+backend/internal/transport/http/conversation/handler_message_ui_state_test.go,conversation,待进一步检查,未见引用,测试,func=2 json.Unmarshal=2 make=1 range=3
+backend/internal/transport/http/conversation/handler_project.go,conversation,已初步检查,未见引用,源码,.Query=3 append=2 func=7 make=2 range=2
+backend/internal/transport/http/conversation/handler_share.go,conversation,已初步检查,未见引用,源码,func=9
+backend/internal/transport/http/conversation/handler_temporary_chat.go,conversation,已深入分析,未见引用,源码,.Close=2 .Flush=1 append=7 func=5 go=1 json.Marshal=1 json.Unmarshal=2 make=4 range=4 strings.HasPrefix=1 strings.ToLower=1 strings.TrimSpace=8 sync.Once=1
+backend/internal/transport/http/conversation/handler_temporary_chat_test.go,conversation,待进一步检查,未见引用,测试,func=1
+backend/internal/transport/http/conversation/handler_test.go,conversation,待进一步检查,未见引用,测试,fmt.Errorf=6 fmt.Sprint=1 func=17 json.Unmarshal=2 range=5 strings.Contains=3 strings.Repeat=1
+backend/internal/transport/http/conversation/handler_tool_call.go,conversation,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/conversation/module.go,conversation,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/conversation/router.go,conversation,已深入分析,未见引用,源码,func=2
+backend/internal/transport/http/feature_gate_test.go,httpx,待进一步检查,未见引用,测试,func=5 json.Unmarshal=1 range=3 strings.Contains=2 strings.NewReader=1
+backend/internal/transport/http/filecontent/writer.go,filecontent,已深入分析,未见引用,源码,.Close=1 func=6 io.Copy=1 strings.NewReplacer=1 strings.ToLower=3 strings.TrimSpace=7
+backend/internal/transport/http/filecontent/writer_test.go,filecontent,待进一步检查,未见引用,测试,func=2 range=1
+backend/internal/transport/http/knowledgebase/dto.go,knowledgebase,已初步检查,未见引用,源码,append=4 func=6 make=4 range=4
+backend/internal/transport/http/knowledgebase/errors.go,knowledgebase,已初步检查,未见引用,源码,
+backend/internal/transport/http/knowledgebase/handler.go,knowledgebase,已初步检查,未见引用,源码,.Close=1 .Query=11 func=46 strings.TrimSpace=3
+backend/internal/transport/http/knowledgebase/module.go,knowledgebase,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/knowledgebase/router.go,knowledgebase,已初步检查,未见引用,源码,func=2
+backend/internal/transport/http/layering_test.go,httpx,待进一步检查,未见引用,测试,filepath.Clean=6 filepath.Ext=3 filepath.Join=1 filepath.Rel=1 filepath.ToSlash=1 filepath.WalkDir=3 func=9 os.ReadFile=1 range=12 string=1 strings.Contains=5 strings.HasPrefix=2 strings.HasSuffix=3 strings.Split=1 strings.TrimPrefix=1
+backend/internal/transport/http/mcp/dto.go,mcp,已初步检查,未见引用,源码,
+backend/internal/transport/http/mcp/errors.go,mcp,已初步检查,未见引用,源码,
+backend/internal/transport/http/mcp/handler.go,mcp,已初步检查,未见引用,源码,append=8 func=15 make=8 range=8
+backend/internal/transport/http/mcp/module.go,mcp,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/mcp/router.go,mcp,已初步检查,未见引用,源码,func=2
+backend/internal/transport/http/memory/dto.go,memory,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/memory/errors.go,memory,已初步检查,未见引用,源码,
+backend/internal/transport/http/memory/handler.go,memory,已初步检查,未见引用,源码,append=1 func=4 make=1 range=1
+backend/internal/transport/http/memory/module.go,memory,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/memory/router.go,memory,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/middleware/auth.go,middleware,已初步检查,未见引用,源码,func=2 strings.HasPrefix=1 strings.TrimPrefix=1 strings.TrimSpace=1
+backend/internal/transport/http/middleware/compress.go,middleware,已深入分析,未见引用,源码,.Add=1 .Close=1 .Flush=2 func=9 range=2 strings.Contains=1 strings.Cut=2 strings.EqualFold=2 strings.HasPrefix=2 strings.HasSuffix=2 strings.Split=2 strings.ToLower=1 strings.TrimSpace=4 sync.Pool=1
+backend/internal/transport/http/middleware/compress_test.go,middleware,待进一步检查,未见引用,测试,.Flush=1 bytes.NewReader=1 filepath.Join=2 func=6 io.ReadAll=1 os.WriteFile=1 range=2 string=1 strings.Contains=1 strings.HasPrefix=1 strings.Repeat=2
+backend/internal/transport/http/middleware/context_keys.go,middleware,已初步检查,未见引用,源码,
+backend/internal/transport/http/middleware/context_values.go,middleware,已初步检查,未见引用,源码,func=5
+backend/internal/transport/http/middleware/cors.go,middleware,已初步检查,未见引用,源码,append=2 func=3 make=1 range=2 strings.EqualFold=1 strings.Split=1 strings.TrimRight=2 strings.TrimSpace=2
+backend/internal/transport/http/middleware/cors_test.go,middleware,待进一步检查,未见引用,测试,func=5 range=4 strings.Contains=2 strings.NewReader=1 strings.ToLower=2
+backend/internal/transport/http/middleware/errors.go,middleware,已初步检查,未见引用,源码,
+backend/internal/transport/http/middleware/feature.go,middleware,已初步检查,未见引用,源码,func=5
+backend/internal/transport/http/middleware/feature_test.go,middleware,待进一步检查,未见引用,测试,func=2 json.Unmarshal=1
+backend/internal/transport/http/middleware/logging.go,middleware,已深入分析,未见引用,源码,.Add=1 fmt.Fprintf=3 fmt.Sprintf=1 for=1 func=8 range=1 regexp.MustCompile=3 strings.Cut=1 strings.HasPrefix=1 strings.Join=1 strings.Split=1 strings.ToLower=1 time.Now=1 time.Since=1
+backend/internal/transport/http/middleware/logging_test.go,middleware,待进一步检查,未见引用,测试,append=1 fmt.Errorf=3 func=13 json.Unmarshal=1 range=5 strings.Contains=12 strings.Repeat=1
+backend/internal/transport/http/middleware/ratelimit.go,middleware,已初步检查,未见引用,源码,.Add=1 fmt.Sprintf=4 func=17 strings.Contains=2 strings.HasPrefix=4 strings.HasSuffix=8 strings.TrimPrefix=1 strings.TrimSpace=2 time.Now=1
+backend/internal/transport/http/middleware/ratelimit_test.go,middleware,待进一步检查,未见引用,测试,append=2 func=11 strings.Contains=1
+backend/internal/transport/http/middleware/request_audit.go,middleware,已初步检查,未见引用,源码,func=3 range=1 strings.TrimSpace=2
+backend/internal/transport/http/middleware/request_id.go,middleware,已初步检查,未见引用,源码,for=1 func=2 strings.ToLower=1 strings.TrimSpace=2
+backend/internal/transport/http/middleware/request_id_test.go,middleware,待进一步检查,未见引用,测试,func=3 range=1 strings.Repeat=1
+backend/internal/transport/http/middleware/security_headers.go,middleware,已初步检查,未见引用,源码,func=2
+backend/internal/transport/http/middleware/trusted_proxy.go,middleware,已初步检查,未见引用,源码,append=2 func=3 make=1 range=2 strings.Contains=1 strings.TrimSpace=2
+backend/internal/transport/http/middleware/trusted_proxy_test.go,middleware,待进一步检查,未见引用,测试,func=2
+backend/internal/transport/http/personalprovider/dto.go,personalprovider,已初步检查,未见引用,源码,append=5 func=6 json.Unmarshal=2 make=5 range=5
+backend/internal/transport/http/personalprovider/dto_test.go,personalprovider,待进一步检查,未见引用,测试,func=2 json.Unmarshal=1
+backend/internal/transport/http/personalprovider/handler.go,personalprovider,已初步检查,未见引用,源码,.Query=6 append=1 func=15 make=1 range=2
+backend/internal/transport/http/personalprovider/router.go,personalprovider,已初步检查,未见引用,源码,func=3
+backend/internal/transport/http/promptpreset/dto.go,promptpreset,已初步检查,未见引用,源码,append=1 func=2 make=1 range=1
+backend/internal/transport/http/promptpreset/errors.go,promptpreset,已初步检查,未见引用,源码,
+backend/internal/transport/http/promptpreset/handler.go,promptpreset,已初步检查,未见引用,源码,.Query=11 func=15
+backend/internal/transport/http/promptpreset/module.go,promptpreset,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/promptpreset/router.go,promptpreset,已初步检查,未见引用,源码,func=2
+backend/internal/transport/http/queryparam/query.go,queryparam,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/queryparam/query_test.go,queryparam,待进一步检查,未见引用,测试,func=1 range=1
+backend/internal/transport/http/server.go,httpx,已初步检查,未见引用,源码,context.WithTimeout=1 filepath.Abs=1 filepath.FromSlash=2 filepath.Join=6 fmt.Errorf=2 fmt.Sprintf=1 func=14 os.Stat=2 range=2 strings.Contains=1 strings.Cut=1 strings.CutPrefix=1 strings.EqualFold=1 strings.HasPrefix=6 strings.ToLower=1 strings.TrimPrefix=3 strings.TrimSpace=2
+backend/internal/transport/http/server_test.go,httpx,待进一步检查,未见引用,测试,filepath.Join=11 func=8 os.MkdirAll=3 os.WriteFile=6 range=7 strings.Contains=2 strings.TrimSpace=1
+backend/internal/transport/http/settings/dto.go,settings,已初步检查,未见引用,源码,append=5 func=6 make=5 range=5 strings.TrimSpace=1
+backend/internal/transport/http/settings/dto_runtime.go,settings,已初步检查,未见引用,源码,append=1 func=10 make=1 range=1
+backend/internal/transport/http/settings/errors.go,settings,已初步检查,未见引用,源码,
+backend/internal/transport/http/settings/handler.go,settings,已深入分析,未见引用,源码,append=1 context.WithTimeout=2 func=37 range=5 strings.HasPrefix=2 strings.TrimRight=2 strings.TrimSpace=14
+backend/internal/transport/http/settings/handler_branding_test.go,settings,待进一步检查,未见引用,测试,func=2 json.Unmarshal=2
+backend/internal/transport/http/settings/handler_embedding.go,settings,已初步检查,未见引用,源码,.Query=5 append=2 context.WithTimeout=3 func=8 make=2 range=2 strings.TrimSpace=3 time.Duration=1
+backend/internal/transport/http/settings/handler_embedding_test.go,settings,待进一步检查,未见引用,测试,func=27 json.Unmarshal=2 strings.NewReader=1
+backend/internal/transport/http/settings/handler_feature_policy_test.go,settings,待进一步检查,未见引用,测试,func=3 json.Unmarshal=1 range=1
+backend/internal/transport/http/settings/module.go,settings,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/settings/router.go,settings,已初步检查,未见引用,源码,func=4
+backend/internal/transport/http/skill/dto.go,skill,已初步检查,未见引用,源码,append=2 func=4 make=2 range=2
+backend/internal/transport/http/skill/dto_test.go,skill,待进一步检查,未见引用,测试,func=2 json.Marshal=2 string=2 strings.Contains=3
+backend/internal/transport/http/skill/errors.go,skill,已初步检查,未见引用,源码,
+backend/internal/transport/http/skill/handler.go,skill,已初步检查,未见引用,源码,.Query=11 append=1 func=16 make=2 range=1
+backend/internal/transport/http/skill/module.go,skill,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/skill/router.go,skill,已初步检查,未见引用,源码,func=2
+backend/internal/transport/http/skill/router_test.go,skill,待进一步检查,未见引用,测试,func=6 strings.Contains=1
+backend/internal/transport/http/swagger_ui.go,httpx,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/swagger_ui_off.go,httpx,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/system/dto.go,system,已初步检查,未见引用,源码,
+backend/internal/transport/http/system/handler.go,system,已初步检查,未见引用,源码,func=2
+backend/internal/transport/http/system/module.go,system,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/system/router.go,system,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/uicomponent/dto.go,uicomponent,已初步检查,未见引用,源码,append=1 func=2 make=1 range=1
+backend/internal/transport/http/uicomponent/errors.go,uicomponent,已初步检查,未见引用,源码,
+backend/internal/transport/http/uicomponent/handler.go,uicomponent,已初步检查,未见引用,源码,.Query=12 func=15
+backend/internal/transport/http/uicomponent/module.go,uicomponent,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/uicomponent/router.go,uicomponent,已初步检查,未见引用,源码,func=2
+backend/internal/transport/http/user/dto.go,user,已初步检查,未见引用,源码,
+backend/internal/transport/http/user/errors.go,user,已初步检查,未见引用,源码,
+backend/internal/transport/http/user/handler.go,user,已初步检查,未见引用,源码,.Close=1 .Query=1 append=1 func=3 io.Copy=1 make=1 range=1 strings.HasPrefix=1 strings.ToLower=1 strings.TrimSpace=3 time.Now=1
+backend/internal/transport/http/user/module.go,user,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/user/router.go,user,已初步检查,未见引用,源码,func=2
+backend/internal/transport/http/usersettings/dto.go,usersettings,已初步检查,未见引用,源码,
+backend/internal/transport/http/usersettings/handler.go,usersettings,已深入分析,未见引用,源码,func=3
+backend/internal/transport/http/usersettings/module.go,usersettings,已初步检查,未见引用,源码,func=1
+backend/internal/transport/http/usersettings/router.go,usersettings,已初步检查,未见引用,源码,func=1

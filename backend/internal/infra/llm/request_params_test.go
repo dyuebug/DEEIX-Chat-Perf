@@ -69,9 +69,10 @@ func TestBuildOpenAIResponsesBackgroundIgnoresProviderOverride(t *testing.T) {
 }
 
 func TestOpenAIResponsesCreatedEventEmitsResponseID(t *testing.T) {
+	var buffers streamTextBuffers
 	result := &portllm.GenerateOutput{}
 	var got string
-	err := applyResponsesStreamEvent(
+	err := buffers.applyResponsesStreamEvent(
 		portllm.AdapterOpenAIResponses,
 		"response.created",
 		map[string]any{

@@ -50,7 +50,7 @@ export type SidebarConversationsControllerValue = {
   setProjectByPublicID: (publicID: string, projectID?: string) => Promise<ConversationDTO | null>;
   batchSetProjectByPublicIDs: (publicIDs: string[], projectID?: string) => Promise<number>;
   setStarByPublicID: (publicID: string, starred: boolean) => Promise<ConversationDTO | null>;
-  loadAllStarred: () => Promise<ConversationDTO[]>;
+  loadAllStarred: (signal?: AbortSignal) => Promise<ConversationDTO[]>;
   archiveByPublicID: (publicID: string, archived: boolean) => Promise<ConversationDTO | null>;
   deleteByPublicID: (publicID: string, options?: DeleteConversationOptions) => Promise<boolean>;
 };

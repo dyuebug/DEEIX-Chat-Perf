@@ -79,7 +79,10 @@ func TestUploadFileReturnsExistingActiveDuplicate(t *testing.T) {
 		t.Fatalf("duplicate upload should not create a second active row, got %d", got)
 	}
 	if got := store.objectCount(); got != 1 {
-		t.Fatalf("duplicate upload should remove the transient object, got %d stored objects", got)
+		t.Fatalf("duplicate upload left %d stored objects", got)
+	}
+	if store.puts != 1 {
+		t.Fatalf("duplicate upload wrote %d objects, want 1", store.puts)
 	}
 	if second.Quota.UsedBytes != int64(len("same content")) {
 		t.Fatalf("duplicate upload should not consume quota twice, got %d", second.Quota.UsedBytes)
@@ -146,6 +149,40 @@ func TestUploadFileSerializesConcurrentIdenticalUploads(t *testing.T) {
 	}
 	if got := store.objectCount(); got != 1 {
 		t.Fatalf("concurrent uploads left %d physical objects, want 1", got)
+	}
+	if store.puts != 1 {
+		t.Fatalf("concurrent duplicates wrote %d objects, want 1", store.puts)
+	}
+}
+
+func TestUploadFileFailedReplacementPreservesStaleRecord(t *testing.T) {
+	repo := newUploadTestRepo()
+	store := newUploadTestStore()
+	service := newUploadTestService(repo, store)
+	original, err := service.UploadFile(t.Context(), uploadTestInput("notes.md", "same content"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	store.objects[original.File.StoragePath] = []byte("bad! content")
+	store.putErr = errors.New("replacement unavailable")
+	if _, err := service.UploadFile(t.Context(), uploadTestInput("notes.md", "same content")); !errors.Is(err, store.putErr) {
+		t.Fatalf("replacement error = %v", err)
+	}
+	if repo.fileStatus(original.File.FileID) != "active" || store.objectCount() != 1 {
+		t.Fatal("failed replacement removed the original record or object")
+	}
+}
+
+func TestUploadFileCanceledBeforePut(t *testing.T) {
+	store := newUploadTestStore()
+	service := newUploadTestService(newUploadTestRepo(), store)
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+	if _, err := service.UploadFile(ctx, uploadTestInput("notes.md", "cancel")); !errors.Is(err, context.Canceled) {
+		t.Fatalf("upload error = %v", err)
+	}
+	if store.puts != 0 || len(service.uploadGates) != 0 {
+		t.Fatal("canceled upload wrote an object or leaked a gate")
 	}
 }
 
@@ -637,6 +674,8 @@ func (p uploadTestStoreProvider) Open(ctx context.Context) (objectstorage.Store,
 type uploadTestStore struct {
 	mu      sync.Mutex
 	objects map[string][]byte
+	puts    int
+	putErr  error
 }
 
 func newUploadTestStore() *uploadTestStore {
@@ -651,6 +690,10 @@ func (s *uploadTestStore) Put(ctx context.Context, key string, body io.Reader, o
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	s.puts++
+	if s.putErr != nil {
+		return objectstorage.ObjectInfo{}, s.putErr
+	}
 	s.objects[key] = append([]byte(nil), data...)
 	return objectstorage.ObjectInfo{Key: key, SizeBytes: int64(len(data)), ContentType: opts.ContentType, ModTime: time.Now()}, nil
 }

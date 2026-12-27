@@ -57,6 +57,7 @@ export function useChatData(
   const stateRef = React.useRef(state);
   stateRef.current = state;
   const previousConversationIDRef = React.useRef<string | null>(conversationID);
+  const historySignalRef = React.useRef<AbortSignal | null>(null);
   const resumeSeqByRunRef = React.useRef<Record<string, number>>({});
   const pendingAssistantContentRef = React.useRef("");
   const resumedTextByRunRef = React.useRef<Record<string, string>>({});
@@ -72,7 +73,10 @@ export function useChatData(
   }, []);
 
   React.useEffect(() => {
-    let cancelled = false;
+    // 首屏和上翻共用本轮加载的取消信号，重载同一个会话也会使旧请求失效。
+    const controller = new AbortController();
+    const { signal } = controller;
+    historySignalRef.current = signal;
 
     async function load() {
       if (!conversationID) {
@@ -101,18 +105,19 @@ export function useChatData(
       }));
       try {
         const token = await resolveAccessToken();
+        if (signal.aborted) {
+          return;
+        }
         if (!token) {
-          if (!cancelled) {
-            setState({
-              conversationPublicID: conversationID,
-              loading: false,
-              loadingOlder: false,
-              errorMsg: t("signInRequired"),
-              messages: [],
-              total: 0,
-              hasOlder: false,
-            });
-          }
+          setState({
+            conversationPublicID: conversationID,
+            loading: false,
+            loadingOlder: false,
+            errorMsg: t("signInRequired"),
+            messages: [],
+            total: 0,
+            hasOlder: false,
+          });
           return;
         }
 
@@ -121,8 +126,9 @@ export function useChatData(
           pageSize: MESSAGE_PAGE_SIZE,
           tail: true,
           trace: "summary",
+          signal,
         });
-        if (cancelled) {
+        if (signal.aborted) {
           return;
         }
 
@@ -147,7 +153,7 @@ export function useChatData(
           };
         });
       } catch {
-        if (!cancelled) {
+        if (!signal.aborted) {
           setState((prev) => ({
             ...prev,
             loading: false,
@@ -160,7 +166,8 @@ export function useChatData(
 
     void load();
     return () => {
-      cancelled = true;
+      historySignalRef.current = null;
+      controller.abort();
     };
   }, [conversationID, reloadToken, t]);
 
@@ -179,7 +186,9 @@ export function useChatData(
 
   const loadOlderMessages = React.useCallback(async () => {
     const current = stateRef.current;
+    const signal = historySignalRef.current;
     if (
+      !signal ||
       !conversationID ||
       current.conversationPublicID !== conversationID ||
       current.loading ||
@@ -207,6 +216,9 @@ export function useChatData(
     });
     try {
       const token = await resolveAccessToken();
+      if (signal.aborted) {
+        return false;
+      }
       if (!token) {
         setState((prev) => {
           const next = { ...prev, loadingOlder: false, hasOlder: false };
@@ -220,8 +232,9 @@ export function useChatData(
         pageSize: MESSAGE_PAGE_SIZE,
         beforeID,
         trace: "summary",
+        signal,
       });
-      if (previousConversationIDRef.current !== conversationID) {
+      if (signal.aborted || previousConversationIDRef.current !== conversationID) {
         return false;
       }
       let loaded = false;
@@ -242,6 +255,9 @@ export function useChatData(
       });
       return loaded;
     } catch {
+      if (signal.aborted) {
+        return false;
+      }
       setState((prev) => {
         const next = { ...prev, loadingOlder: false };
         stateRef.current = next;

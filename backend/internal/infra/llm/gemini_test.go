@@ -51,9 +51,10 @@ func TestParseGeminiResponseReasoningAndCitations(t *testing.T) {
 }
 
 func TestApplyGeminiStreamChunkStoresReasoningAndCitations(t *testing.T) {
+	var buffers streamTextBuffers
 	result := &portllm.GenerateOutput{ToolCalls: make([]portllm.ToolCall, 0)}
 	var reasoningText string
-	err := applyGeminiStreamChunk(mustDecodeObject(t, `{
+	err := buffers.applyGeminiStreamChunk(mustDecodeObject(t, `{
 		"responseId": "gemini-stream-1",
 		"candidates": [
 			{
@@ -325,9 +326,10 @@ func TestParseGeminiResponseCapturesCodeExecutionServerToolTrace(t *testing.T) {
 }
 
 func TestApplyGeminiStreamChunkEmitsServerToolTrace(t *testing.T) {
+	var buffers streamTextBuffers
 	result := &portllm.GenerateOutput{ToolCalls: make([]portllm.ToolCall, 0)}
 	events := make([]portllm.ToolCall, 0)
-	err := applyGeminiStreamChunk(mustDecodeObject(t, `{
+	err := buffers.applyGeminiStreamChunk(mustDecodeObject(t, `{
 		"responseId": "gemini-stream-tool-1",
 		"candidates": [{
 			"content": {
@@ -355,9 +357,10 @@ func TestApplyGeminiStreamChunkEmitsServerToolTrace(t *testing.T) {
 }
 
 func TestApplyGeminiStreamChunkEmitsExplicitServerToolInvocation(t *testing.T) {
+	var buffers streamTextBuffers
 	result := &portllm.GenerateOutput{ToolCalls: make([]portllm.ToolCall, 0)}
 	events := make([]portllm.ToolCall, 0)
-	err := applyGeminiStreamChunk(mustDecodeObject(t, `{
+	err := buffers.applyGeminiStreamChunk(mustDecodeObject(t, `{
 		"responseId": "gemini-stream-tool-2",
 		"candidates": [{
 			"serverSideToolInvocations": [{
@@ -385,6 +388,7 @@ func TestApplyGeminiStreamChunkEmitsExplicitServerToolInvocation(t *testing.T) {
 }
 
 func TestApplyGeminiStreamChunkKeepsMultipleCodeExecutionTraces(t *testing.T) {
+	var buffers streamTextBuffers
 	result := &portllm.GenerateOutput{ToolCalls: make([]portllm.ToolCall, 0)}
 	chunks := []string{
 		`{"candidates":[{"content":{"parts":[{"executableCode":{"language":"PYTHON","code":"print(1)"}}]}}]}`,
@@ -393,7 +397,7 @@ func TestApplyGeminiStreamChunkKeepsMultipleCodeExecutionTraces(t *testing.T) {
 		`{"candidates":[{"content":{"parts":[{"codeExecutionResult":{"outcome":"OUTCOME_OK","output":"2\n"}}]}}]}`,
 	}
 	for _, chunk := range chunks {
-		if err := applyGeminiStreamChunk(mustDecodeObject(t, chunk), result, nil); err != nil {
+		if err := buffers.applyGeminiStreamChunk(mustDecodeObject(t, chunk), result, nil); err != nil {
 			t.Fatalf("apply gemini stream chunk: %v", err)
 		}
 	}

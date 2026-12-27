@@ -330,7 +330,7 @@ func responsesTextContentType(role string) string {
 	return "input_text"
 }
 
-func applyResponsesStreamEvent(
+func (buffers *streamTextBuffers) applyResponsesStreamEvent(
 	adapter string,
 	eventName string,
 	parsed map[string]any,
@@ -378,7 +378,7 @@ func applyResponsesStreamEvent(
 		if delta == "" {
 			return nil
 		}
-		result.Text += delta
+		appendStreamText(&result.Text, &buffers.text, delta)
 		if onEvent != nil {
 			return onEvent(portllm.GenerateStreamEvent{
 				Delta:      delta,
@@ -388,14 +388,14 @@ func applyResponsesStreamEvent(
 	case "response.output_text.done":
 		text := textutil.FirstNonEmpty(getString(parsed["text"]), getString(parsed["delta"]))
 		if text != "" && !strings.Contains(result.Text, text) {
-			result.Text += text
+			appendStreamText(&result.Text, &buffers.text, text)
 		}
 	case "response.refusal.delta":
 		delta := getString(parsed["delta"])
 		if delta == "" {
 			return nil
 		}
-		result.Text += delta
+		appendStreamText(&result.Text, &buffers.text, delta)
 		if onEvent != nil {
 			return onEvent(portllm.GenerateStreamEvent{
 				Delta:      delta,
@@ -405,7 +405,7 @@ func applyResponsesStreamEvent(
 	case "response.refusal.done":
 		text := textutil.FirstNonEmpty(getString(parsed["refusal"]), getString(parsed["text"]), getString(parsed["delta"]))
 		if text != "" && !strings.Contains(result.Text, text) {
-			result.Text += text
+			appendStreamText(&result.Text, &buffers.text, text)
 		}
 	case "response.image_generation_call.partial_image":
 		image, ok := parseResponsesPartialImage(parsed)
@@ -423,7 +423,7 @@ func applyResponsesStreamEvent(
 		if reasoning == nil || reasoning.Text == "" {
 			return nil
 		}
-		mergeReasoningDeltaOutput(&result.Reasoning, reasoning)
+		buffers.mergeReasoningDeltaOutput(&result.Reasoning, reasoning)
 		if onEvent != nil {
 			return onEvent(portllm.GenerateStreamEvent{
 				Reasoning:  reasoning,
@@ -436,7 +436,7 @@ func applyResponsesStreamEvent(
 			return nil
 		}
 		if result.Reasoning == nil || !reasoningOutputContains(result.Reasoning, reasoning.Text) {
-			mergeReasoningDeltaOutput(&result.Reasoning, reasoning)
+			buffers.mergeReasoningDeltaOutput(&result.Reasoning, reasoning)
 		}
 	case "response.completed":
 		output := buildGenerateOutputFromParsedForAdapter(portllm.EndpointResponses, adapter, asMap(parsed["response"]), false)
@@ -626,7 +626,7 @@ func mergeResponsesTopLevelToolCalls(result *portllm.GenerateOutput, raw any) {
 	}
 }
 
-func mergeReasoningDeltaOutput(dst **portllm.ReasoningOutput, delta *portllm.ReasoningDelta) {
+func (buffers *streamTextBuffers) mergeReasoningDeltaOutput(dst **portllm.ReasoningOutput, delta *portllm.ReasoningDelta) {
 	if delta == nil {
 		return
 	}
@@ -641,9 +641,9 @@ func mergeReasoningDeltaOutput(dst **portllm.ReasoningOutput, delta *portllm.Rea
 	}
 	switch delta.Kind {
 	case "summary_text":
-		(*dst).Summary += delta.Text
+		appendStreamText(&(*dst).Summary, &buffers.summary, delta.Text)
 	default:
-		(*dst).Text += delta.Text
+		appendStreamText(&(*dst).Text, &buffers.reasoning, delta.Text)
 	}
 	if strings.TrimSpace(delta.Signature) != "" {
 		(*dst).Signature = strings.TrimSpace(delta.Signature)

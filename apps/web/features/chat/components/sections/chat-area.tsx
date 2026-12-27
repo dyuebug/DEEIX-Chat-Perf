@@ -19,7 +19,7 @@ import {
   ChatInlineAlertCard,
   ChatMessageBot,
 } from "@/features/chat/components/message/message-bot";
-import type { AssistantReaction, MessageCopyHandler } from "@/features/chat/components/message/message-meta";
+import { AssistantBusyContext, type AssistantReaction, type MessageCopyHandler } from "@/features/chat/components/message/message-meta";
 import { ChatMessageUser } from "@/features/chat/components/message/message-user";
 import type { SendShortcut } from "@/features/settings";
 import { ChatLabel } from "@/features/chat/components/sections/chat-label";
@@ -197,15 +197,17 @@ function formatScreenshotMessageTimestamp(
   return formatLabel("fullDateTime", values);
 }
 
-function ChatScreenshotMessageMeta({
+const ChatScreenshotMessageMeta = React.memo(function ChatScreenshotMessageMeta({
   align,
   modelName,
-  timestamp,
+  timestamp: value,
 }: {
   align: "start" | "end";
   modelName: string;
-  timestamp: string;
+  timestamp?: string;
 }) {
+  const timeT = useTranslations("common.time");
+  const timestamp = formatScreenshotMessageTimestamp(value, (key, values) => timeT(key, values));
   if (!modelName && !timestamp) {
     return null;
   }
@@ -230,7 +232,7 @@ function ChatScreenshotMessageMeta({
       ) : null}
     </div>
   );
-}
+});
 
 function ChatScreenshotBrandMark({ placement }: { placement: "top" | "bottom" }) {
   const branding = useBranding();
@@ -276,7 +278,6 @@ const ChatMessageRow = React.memo(function ChatMessageRow({
   item,
   uiBlockStateStore,
   uiBlockStateConversationID,
-  busy,
   readOnly,
   reaction,
   onRetryUserMessage,
@@ -310,14 +311,10 @@ const ChatMessageRow = React.memo(function ChatMessageRow({
   billingDisplayCurrency,
   billingDisplayUsdToCnyRate,
   contentWidthClassName,
-  screenshotMetaAlign,
-  screenshotMetaModelName,
-  screenshotMetaTimestamp,
 }: {
   item: ChatAreaMessage;
   uiBlockStateStore?: ChatUIBlockStateStore;
   uiBlockStateConversationID: string | null;
-  busy: boolean;
   readOnly: boolean;
   reaction: AssistantReaction;
   onRetryUserMessage: (message: ChatAreaMessage) => Promise<void> | void;
@@ -351,15 +348,12 @@ const ChatMessageRow = React.memo(function ChatMessageRow({
   billingDisplayCurrency: BillingDisplayCurrency;
   billingDisplayUsdToCnyRate: number | null;
   contentWidthClassName: string;
-  screenshotMetaAlign: "start" | "end";
-  screenshotMetaModelName: string;
-  screenshotMetaTimestamp: string;
 }) {
   const screenshotMeta = (
     <ChatScreenshotMessageMeta
-      align={screenshotMetaAlign}
-      modelName={screenshotMetaModelName}
-      timestamp={screenshotMetaTimestamp}
+      align={item.role === "user" ? "end" : "start"}
+      modelName={item.role === "assistant" ? item.platformModelName?.trim() || "" : ""}
+      timestamp={item.role === "assistant" ? item.updatedAt || item.createdAt : item.createdAt}
     />
   );
 
@@ -428,7 +422,6 @@ const ChatMessageRow = React.memo(function ChatMessageRow({
     return (
       <ChatMessageBot
         item={item}
-        busy={busy}
         reaction={reaction}
         onRetryAssistantMessage={onRetryAssistantMessage}
         onContinueAssistantMessage={onContinueAssistantMessage}
@@ -478,7 +471,9 @@ const ChatMessageRow = React.memo(function ChatMessageRow({
     </div>
   );
 }, (previous, next) => (
-  previous.busy === next.busy &&
+  previous.onContinueAssistantMessage === next.onContinueAssistantMessage &&
+  previous.onDeleteMessage === next.onDeleteMessage &&
+  previous.onForkMessage === next.onForkMessage &&
   previous.readOnly === next.readOnly &&
   previous.uiBlockStateStore === next.uiBlockStateStore &&
   previous.uiBlockStateConversationID === next.uiBlockStateConversationID &&
@@ -496,9 +491,6 @@ const ChatMessageRow = React.memo(function ChatMessageRow({
   previous.billingDisplayCurrency === next.billingDisplayCurrency &&
   previous.billingDisplayUsdToCnyRate === next.billingDisplayUsdToCnyRate &&
   previous.contentWidthClassName === next.contentWidthClassName &&
-  previous.screenshotMetaAlign === next.screenshotMetaAlign &&
-  previous.screenshotMetaModelName === next.screenshotMetaModelName &&
-  previous.screenshotMetaTimestamp === next.screenshotMetaTimestamp &&
   previous.modelOptions === next.modelOptions &&
   previous.selectedPlatformModelName === next.selectedPlatformModelName &&
   previous.onModelChange === next.onModelChange &&
@@ -510,6 +502,101 @@ const ChatMessageRow = React.memo(function ChatMessageRow({
   previous.onOpenUIBlock === next.onOpenUIBlock &&
   areChatAreaMessagesRenderEqual(previous.item, next.item)
 ));
+
+type ChatMessageListProps = Omit<React.ComponentProps<typeof ChatMessageRow>, "item" | "reaction"> & {
+  messages: ChatAreaMessage[];
+  getReaction: (item: ChatAreaMessage) => AssistantReaction;
+  selectionMode: boolean;
+  selectedIDs?: Set<string>;
+  onToggleSelection?: (publicID: string) => void;
+};
+
+const ChatMessageList = React.memo(function ChatMessageList({
+  messages, getReaction, selectionMode, selectedIDs, onToggleSelection, ...rowProps
+}: ChatMessageListProps) {
+  const tScreenshot = useTranslations("chat.screenshot");
+  return messages.map((item, index) => {
+    const previousItem = index > 0 ? messages[index - 1] : null;
+    const spacingClass =
+      !previousItem
+        ? ""
+        : previousItem.role === "assistant" && item.role === "user"
+          ? "mt-6 md:mt-12"
+          : "mt-4";
+    const publicID = item.publicID?.trim() ?? "";
+    const selectable = selectionMode && Boolean(publicID) && !item.isPending;
+    const isSelected = selectable && (selectedIDs?.has(publicID) ?? false);
+    const row = <ChatMessageRow {...rowProps} item={item} reaction={getReaction(item)} />;
+
+    const rowContent = selectable ? (
+      <div
+        data-screenshot-selectable="true"
+        className="chat-screenshot-selectable group relative cursor-pointer rounded-lg outline-none"
+        role="checkbox"
+        tabIndex={0}
+        aria-checked={isSelected}
+        aria-label={tScreenshot("selectMessage")}
+        onClick={() => onToggleSelection?.(publicID)}
+        onKeyDown={(event) => {
+          if (event.key !== " " && event.key !== "Enter") {
+            return;
+          }
+          event.preventDefault();
+          onToggleSelection?.(publicID);
+        }}
+      >
+        <div
+          className={cn(
+            "pointer-events-none absolute -inset-y-1 left-0 right-0 z-0 rounded-lg transition-colors group-focus-visible:ring-2 group-focus-visible:ring-ring/35",
+            isSelected ? "bg-muted/35" : "group-hover:bg-muted/20",
+          )}
+          data-screenshot-exclude="true"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute left-2 top-1.5 z-10 flex items-center"
+          data-screenshot-exclude="true"
+          aria-hidden="true"
+        >
+          <span
+            className={cn(
+              "pointer-events-none inline-flex size-4 items-center justify-center rounded-[5px] border border-border/70 bg-background/80 text-background transition-colors",
+              isSelected && "border-foreground bg-foreground",
+            )}
+          >
+            {isSelected ? <Check className="size-3" strokeWidth={2} /> : null}
+          </span>
+        </div>
+        <div className="chat-screenshot-selectable-content pointer-events-none relative z-[1] pl-8 pr-2" inert>
+          {row}
+        </div>
+      </div>
+    ) : (
+      row
+    );
+
+    const compactDivider = item.compactDone ? (
+      <CompactDivider summaryPreview={item.compactDone.summary_preview} />
+    ) : null;
+
+    return (
+      <MessageScrollerItem
+        key={item.key}
+        messageId={chatMessageScrollerID(item)}
+        className={spacingClass}
+        data-screenshot-message-row="true"
+        data-chat-message-id={chatMessageScrollerID(item)}
+        data-chat-message-role={item.role}
+        data-message-public-id={publicID || undefined}
+      >
+        <div>
+          {compactDivider}
+          {rowContent}
+        </div>
+      </MessageScrollerItem>
+    );
+  });
+});
 
 export function ChatArea({
   title,
@@ -578,6 +665,8 @@ export function ChatArea({
   const stableOnEditUserMessage = useStableEvent(onEditUserMessage);
   const stableOnForkMessage = useStableEvent(onForkMessage ?? ((): undefined => undefined));
   const stableOnDeleteMessage = useStableEvent(onDeleteMessage ?? ((): undefined => undefined));
+  const stableOnOpenCodeArtifact = useStableEvent(onOpenCodeArtifact ?? ((): undefined => undefined));
+  const stableOnOpenUIBlock = useStableEvent(onOpenUIBlock ?? ((): undefined => undefined));
   const stableOnModelChange = useStableEvent(onModelChange);
   const stableOnModelCatalogRefresh = useStableEvent(onModelCatalogRefresh ?? ((): undefined => undefined));
   const stableOnEditImageAttachment = useStableEvent((attachment: MessageAttachment, sourceModelName?: string) => {
@@ -593,7 +682,6 @@ export function ChatArea({
   const shareLabel = shareActive ? t("manageShare") : t("shareConversation");
   const shareExportLabel = t("labelMenu.shareAndExport");
   const tScreenshot = useTranslations("chat.screenshot");
-  const timeT = useTranslations("common.time");
   const selectableMessagePublicIDs = React.useMemo(
     () =>
       messages
@@ -700,135 +788,49 @@ export function ChatArea({
                 style={{ fontFamily: "var(--font-chat)", fontWeight: "var(--font-chat-weight)" }}
               >
                 <ChatScreenshotBrandMark placement="top" />
-                {messages.map((item, index) => {
-                  const previousItem = index > 0 ? messages[index - 1] : null;
-                  const spacingClass =
-                    !previousItem
-                      ? ""
-                      : previousItem.role === "assistant" && item.role === "user"
-                        ? "mt-6 md:mt-12"
-                        : "mt-4";
-                  const publicID = item.publicID?.trim() ?? "";
-                  const selectable = selectionMode && Boolean(publicID) && !item.isPending;
-                  const isSelected = selectable && (screenshot?.selectedIDs.has(publicID) ?? false);
-                  const screenshotTimestamp = formatScreenshotMessageTimestamp(
-                    item.role === "assistant" ? item.updatedAt || item.createdAt : item.createdAt,
-                    (key, values) => timeT(key, values),
-                  );
-
-                  const row = (
-                    <ChatMessageRow
-                      item={item}
-                      uiBlockStateStore={uiBlockState?.store}
-                      uiBlockStateConversationID={uiBlockState?.conversationPublicID ?? null}
-                      busy={busy}
-                      readOnly={messagesReadOnly}
-                      reaction={getReaction(item)}
-                      onRetryUserMessage={stableOnRetryUserMessage}
-                      onRetryAssistantMessage={stableOnRetryAssistantMessage}
-                      onContinueAssistantMessage={onContinueAssistantMessage ? stableOnContinueAssistantMessage : undefined}
-                      onEditAssistantMessage={stableOnEditAssistantMessage}
-                      onEditUserMessage={stableOnEditUserMessage}
-                      onForkMessage={onForkMessage ? stableOnForkMessage : undefined}
-                      onDeleteMessage={onDeleteMessage ? stableOnDeleteMessage : undefined}
-                      modelOptions={modelOptions}
-                      selectedPlatformModelName={selectedPlatformModelName}
-                      onModelChange={stableOnModelChange}
-                      onModelCatalogRefresh={onModelCatalogRefresh ? stableOnModelCatalogRefresh : undefined}
-                      attachmentContentLoader={attachmentContentLoader}
-                      onEditImageAttachment={editImageAttachmentHandler}
-                      onExtendVideoAttachment={extendVideoAttachmentHandler}
-                      onCycleMessageBranch={stableOnCycleMessageBranch}
-                      onReactAssistantMessage={stableOnReactAssistantMessage}
-                      onOpenCodeArtifact={onOpenCodeArtifact}
-                      onOpenUIBlock={onOpenUIBlock}
-                      markdownRender={markdownRender}
-                      autoExpandThinking={autoExpandThinking}
-                      autoExpandToolCalls={autoExpandToolCalls}
-                      allowFullToolResults={allowFullToolResults}
-                      showModelInfo={showModelInfo}
-                      showLatency={showLatency}
-                      showTokenUsage={showTokenUsage}
-                      showBillingCost={showBillingCost}
-                      showProcessTrace={showProcessTrace}
-                      sendShortcut={sendShortcut}
-                      billingDisplayCurrency={billingDisplayCurrency}
-                      billingDisplayUsdToCnyRate={billingDisplayUsdToCnyRate}
-                      contentWidthClassName={contentWidthClassName}
-                      screenshotMetaAlign={item.role === "user" ? "end" : "start"}
-                      screenshotMetaModelName={item.role === "assistant" ? item.platformModelName?.trim() || "" : ""}
-                      screenshotMetaTimestamp={screenshotTimestamp}
-                    />
-                  );
-
-                  const rowContent = selectable ? (
-                    <div
-                      data-screenshot-selectable="true"
-                      className="chat-screenshot-selectable group relative cursor-pointer rounded-lg outline-none"
-                      role="checkbox"
-                      tabIndex={0}
-                      aria-checked={isSelected}
-                      aria-label={tScreenshot("selectMessage")}
-                      onClick={() => screenshot?.onToggleSelection(publicID)}
-                      onKeyDown={(event) => {
-                        if (event.key !== " " && event.key !== "Enter") {
-                          return;
-                        }
-                        event.preventDefault();
-                        screenshot?.onToggleSelection(publicID);
-                      }}
-                    >
-                      <div
-                        className={cn(
-                          "pointer-events-none absolute -inset-y-1 left-0 right-0 z-0 rounded-lg transition-colors group-focus-visible:ring-2 group-focus-visible:ring-ring/35",
-                          isSelected ? "bg-muted/35" : "group-hover:bg-muted/20",
-                        )}
-                        data-screenshot-exclude="true"
-                        aria-hidden="true"
-                      />
-                      <div
-                        className="absolute left-2 top-1.5 z-10 flex items-center"
-                        data-screenshot-exclude="true"
-                        aria-hidden="true"
-                      >
-                        <span
-                          className={cn(
-                            "pointer-events-none inline-flex size-4 items-center justify-center rounded-[5px] border border-border/70 bg-background/80 text-background transition-colors",
-                            isSelected && "border-foreground bg-foreground",
-                          )}
-                        >
-                          {isSelected ? <Check className="size-3" strokeWidth={2} /> : null}
-                        </span>
-                      </div>
-                      <div className="chat-screenshot-selectable-content pointer-events-none relative z-[1] pl-8 pr-2" inert>
-                        {row}
-                      </div>
-                    </div>
-                  ) : (
-                    row
-                  );
-
-                  const compactDivider = item.compactDone ? (
-                    <CompactDivider summaryPreview={item.compactDone.summary_preview} />
-                  ) : null;
-
-                  return (
-                    <MessageScrollerItem
-                      key={item.key}
-                      messageId={chatMessageScrollerID(item)}
-                      className={spacingClass}
-                      data-screenshot-message-row="true"
-                      data-chat-message-id={chatMessageScrollerID(item)}
-                      data-chat-message-role={item.role}
-                      data-message-public-id={publicID || undefined}
-                    >
-                      <div>
-                        {compactDivider}
-                        {rowContent}
-                      </div>
-                    </MessageScrollerItem>
-                  );
-                })}
+                <AssistantBusyContext.Provider value={busy}>
+                  <ChatMessageList
+                    messages={messages}
+                    getReaction={getReaction}
+                    selectionMode={selectionMode}
+                    selectedIDs={selectionMode ? screenshot?.selectedIDs : undefined}
+                    onToggleSelection={selectionMode ? screenshot?.onToggleSelection : undefined}
+                    uiBlockStateStore={uiBlockState?.store}
+                    uiBlockStateConversationID={uiBlockState?.conversationPublicID ?? null}
+                    readOnly={messagesReadOnly}
+                    onRetryUserMessage={stableOnRetryUserMessage}
+                    onRetryAssistantMessage={stableOnRetryAssistantMessage}
+                    onContinueAssistantMessage={onContinueAssistantMessage ? stableOnContinueAssistantMessage : undefined}
+                    onEditAssistantMessage={stableOnEditAssistantMessage}
+                    onEditUserMessage={stableOnEditUserMessage}
+                    onForkMessage={onForkMessage ? stableOnForkMessage : undefined}
+                    onDeleteMessage={onDeleteMessage ? stableOnDeleteMessage : undefined}
+                    modelOptions={modelOptions}
+                    selectedPlatformModelName={selectedPlatformModelName}
+                    onModelChange={stableOnModelChange}
+                    onModelCatalogRefresh={onModelCatalogRefresh ? stableOnModelCatalogRefresh : undefined}
+                    attachmentContentLoader={attachmentContentLoader}
+                    onEditImageAttachment={editImageAttachmentHandler}
+                    onExtendVideoAttachment={extendVideoAttachmentHandler}
+                    onCycleMessageBranch={stableOnCycleMessageBranch}
+                    onReactAssistantMessage={stableOnReactAssistantMessage}
+                    onOpenCodeArtifact={onOpenCodeArtifact ? stableOnOpenCodeArtifact : undefined}
+                    onOpenUIBlock={onOpenUIBlock ? stableOnOpenUIBlock : undefined}
+                    markdownRender={markdownRender}
+                    autoExpandThinking={autoExpandThinking}
+                    autoExpandToolCalls={autoExpandToolCalls}
+                    allowFullToolResults={allowFullToolResults}
+                    showModelInfo={showModelInfo}
+                    showLatency={showLatency}
+                    showTokenUsage={showTokenUsage}
+                    showBillingCost={showBillingCost}
+                    showProcessTrace={showProcessTrace}
+                    sendShortcut={sendShortcut}
+                    billingDisplayCurrency={billingDisplayCurrency}
+                    billingDisplayUsdToCnyRate={billingDisplayUsdToCnyRate}
+                    contentWidthClassName={contentWidthClassName}
+                  />
+                </AssistantBusyContext.Provider>
                 <ChatScreenshotBrandMark placement="bottom" />
               </MessageScrollerContent>
             </MessageScrollerViewport>

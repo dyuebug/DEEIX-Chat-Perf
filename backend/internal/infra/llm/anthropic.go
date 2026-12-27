@@ -1156,6 +1156,7 @@ func consumeAnthropicStream(
 	onEvent func(portllm.GenerateStreamEvent) error,
 	classifier anthropicToolClassifier,
 ) error {
+	var buffers streamTextBuffers
 	// 使用 Anthropic 自身的 SSE dispatch，保持事件语义独立于 OpenAI-family 解析。
 	// Anthropic 专用事件处理函数。
 	// Anthropic 的事件名称在 JSON payload 中，独立扫描可以保留该协议的解析边界。
@@ -1172,7 +1173,7 @@ func consumeAnthropicStream(
 		if err := json.Unmarshal([]byte(ev.data), &parsed); err != nil {
 			return nil // 单个异常事件不应中断后续流式输出。
 		}
-		return applyAnthropicStreamEvent(parsed, ev.data, result, onEvent, classifier)
+		return buffers.applyAnthropicStreamEvent(parsed, ev.data, result, onEvent, classifier)
 	}
 
 	var (
@@ -1223,7 +1224,7 @@ func isAnthropicStreamDone(err error) bool {
 }
 
 // applyAnthropicStreamEvent 处理单个 Anthropic 流式事件 payload。
-func applyAnthropicStreamEvent(
+func (buffers *streamTextBuffers) applyAnthropicStreamEvent(
 	parsed map[string]any,
 	rawBody string,
 	result *portllm.GenerateOutput,
@@ -1320,7 +1321,7 @@ func applyAnthropicStreamEvent(
 			if text == "" {
 				return nil
 			}
-			result.Text += text
+			appendStreamText(&result.Text, &buffers.text, text)
 			if onEvent != nil {
 				return onEvent(portllm.GenerateStreamEvent{
 					Delta:      text,
@@ -1357,7 +1358,7 @@ func applyAnthropicStreamEvent(
 			if signature == "" {
 				return nil
 			}
-			mergeReasoningDeltaOutput(&result.Reasoning, &portllm.ReasoningDelta{
+			buffers.mergeReasoningDeltaOutput(&result.Reasoning, &portllm.ReasoningDelta{
 				EventType: "anthropic.content_block_delta",
 				ItemID:    fmt.Sprintf("%v", parsed["index"]),
 				Status:    deltaType,
@@ -1389,7 +1390,7 @@ func applyAnthropicStreamEvent(
 				Kind:      "content_text",
 				Text:      think,
 			}
-			mergeReasoningDeltaOutput(&result.Reasoning, reasoning)
+			buffers.mergeReasoningDeltaOutput(&result.Reasoning, reasoning)
 			if onEvent != nil {
 				return onEvent(portllm.GenerateStreamEvent{
 					Reasoning:  reasoning,

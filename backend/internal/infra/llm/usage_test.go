@@ -279,6 +279,7 @@ func TestParseAnthropicMessagesUsageFallsBackToLegacyCacheCreation(t *testing.T)
 }
 
 func TestApplyAnthropicStreamEventKeepsSplitRawUsage(t *testing.T) {
+	var buffers streamTextBuffers
 	result := &portllm.GenerateOutput{}
 	start := mustDecodeObject(t, `{
 		"type": "message_start",
@@ -290,7 +291,7 @@ func TestApplyAnthropicStreamEventKeepsSplitRawUsage(t *testing.T) {
 			}
 		}
 	}`)
-	if err := applyAnthropicStreamEvent(start, "", result, nil, anthropicToolClassifier{}); err != nil {
+	if err := buffers.applyAnthropicStreamEvent(start, "", result, nil, anthropicToolClassifier{}); err != nil {
 		t.Fatalf("apply message_start: %v", err)
 	}
 	delta := mustDecodeObject(t, `{
@@ -299,7 +300,7 @@ func TestApplyAnthropicStreamEventKeepsSplitRawUsage(t *testing.T) {
 			"output_tokens": 23
 		}
 	}`)
-	if err := applyAnthropicStreamEvent(delta, "", result, nil, anthropicToolClassifier{}); err != nil {
+	if err := buffers.applyAnthropicStreamEvent(delta, "", result, nil, anthropicToolClassifier{}); err != nil {
 		t.Fatalf("apply message_delta: %v", err)
 	}
 	if result.Usage.InputTokens != 101 || result.Usage.OutputTokens != 23 || result.Usage.CacheReadTokens != 17 {

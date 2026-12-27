@@ -131,11 +131,12 @@ func TestParseChatCompletionsOutputSeparatesReasoningContentParts(t *testing.T) 
 }
 
 func TestApplyChatStreamEventSeparatesReasoningContentParts(t *testing.T) {
+	var buffers streamTextBuffers
 	result := &portllm.GenerateOutput{}
 	var buffer string
 	var visible string
 	var reasoning string
-	err := applyChatStreamEvent(portllm.AdapterOpenAIChatCompletions, map[string]any{
+	err := buffers.applyChatStreamEvent(portllm.AdapterOpenAIChatCompletions, map[string]any{
 		"choices": []any{
 			map[string]any{
 				"delta": map[string]any{
@@ -658,6 +659,7 @@ func TestBuildRequestBodyRejectsInvalidProviderToolsOption(t *testing.T) {
 }
 
 func TestChatStreamToolCallArgumentsAreConcatenatedWithoutDefaultPrefix(t *testing.T) {
+	var buffers streamTextBuffers
 	result := &portllm.GenerateOutput{ToolCalls: make([]portllm.ToolCall, 0)}
 	chunks := []map[string]any{
 		{
@@ -702,7 +704,7 @@ func TestChatStreamToolCallArgumentsAreConcatenatedWithoutDefaultPrefix(t *testi
 	}
 
 	for _, chunk := range chunks {
-		if err := applyChatStreamEvent(portllm.AdapterOpenAIChatCompletions, chunk, result, nil, nil, false); err != nil {
+		if err := buffers.applyChatStreamEvent(portllm.AdapterOpenAIChatCompletions, chunk, result, nil, nil, false); err != nil {
 			t.Fatalf("apply stream event: %v", err)
 		}
 	}
@@ -715,6 +717,7 @@ func TestChatStreamToolCallArgumentsAreConcatenatedWithoutDefaultPrefix(t *testi
 }
 
 func TestChatStreamCustomToolCallInputIsConcatenated(t *testing.T) {
+	var buffers streamTextBuffers
 	result := &portllm.GenerateOutput{ToolCalls: make([]portllm.ToolCall, 0)}
 	chunks := []map[string]any{
 		{
@@ -759,7 +762,7 @@ func TestChatStreamCustomToolCallInputIsConcatenated(t *testing.T) {
 	}
 
 	for _, chunk := range chunks {
-		if err := applyChatStreamEvent(portllm.AdapterOpenAIChatCompletions, chunk, result, nil, nil, false); err != nil {
+		if err := buffers.applyChatStreamEvent(portllm.AdapterOpenAIChatCompletions, chunk, result, nil, nil, false); err != nil {
 			t.Fatalf("apply stream event: %v", err)
 		}
 	}

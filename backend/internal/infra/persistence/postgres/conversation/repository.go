@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -2361,26 +2362,25 @@ func (r *Repo) ListRecentMessages(ctx context.Context, conversationID uint, limi
 	if limit > maxMessageQueryLimit {
 		limit = maxMessageQueryLimit
 	}
-	var total int64
-	if err := r.db.WithContext(ctx).
-		Model(&models.Message{}).
-		Where("conversation_id = ?", conversationID).
-		Count(&total).Error; err != nil {
-		return nil, 0, dberror.Translate(err)
-	}
-	offset := int(total) - limit
-	if offset < 0 {
-		offset = 0
-	}
 	items := make([]models.Message, 0)
 	if err := r.db.WithContext(ctx).
 		Where("conversation_id = ?", conversationID).
-		Order("id ASC").
-		Offset(offset).
+		Order("id DESC").
 		Limit(limit).
 		Find(&items).Error; err != nil {
 		return nil, 0, dberror.Translate(err)
 	}
+	// 未满一页时已读到全部可见消息。满页保留精确计数，避免按总数跳过历史行。
+	total := int64(len(items))
+	if len(items) == limit {
+		if err := r.db.WithContext(ctx).
+			Model(&models.Message{}).
+			Where("conversation_id = ?", conversationID).
+			Count(&total).Error; err != nil {
+			return nil, 0, dberror.Translate(err)
+		}
+	}
+	slices.Reverse(items)
 	if err := r.hydrateMessageRefs(ctx, items); err != nil {
 		return nil, 0, err
 	}

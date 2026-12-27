@@ -439,20 +439,20 @@ export function useChatAttachments({
       return;
     }
 
-    let stream: MediaStream | null = null;
     try {
-      stream = await navigator.mediaDevices.getDisplayMedia({
+      const stream = await navigator.mediaDevices.getDisplayMedia({
         video: true,
         audio: false,
       });
-      const screenshot = await captureScreenshotFile(stream);
+      let screenshot: File;
+      try {
+        screenshot = await captureScreenshotFile(stream);
+      } finally {
+        for (const track of stream.getTracks()) track.stop();
+      }
       await onUploadFiles([screenshot]);
     } catch {
       toast.error(t("screenshotFailed"), { description: t("retry") });
-    } finally {
-      stream?.getTracks().forEach((track) => {
-        track.stop();
-      });
     }
   }, [onUploadFiles, t]);
 
