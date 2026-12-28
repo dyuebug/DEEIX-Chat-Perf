@@ -491,10 +491,14 @@ async function main() {
       css: files,
     });
     await open();
-    if (process.argv.includes("--outline")) {
+    const outlineAX = process.argv.includes("--outline-ax");
+    if (outlineAX || process.argv.includes("--outline") || process.argv.includes("--outline-stress")) {
       const rail = 'nav[data-slot="hover-card-trigger"]';
       const menu = '[data-slot="hover-card-content"][role="navigation"]';
-      for (const [n, code] of [[12, false], [300, false], [16, true]]) {
+      const stress = process.argv.includes("--outline-stress");
+      if (outlineAX) await session.send("Accessibility.enable");
+      const cases = outlineAX ? [[16, true]] : stress ? [[1000, false]] : [[12, false], [300, false], [16, true]];
+      for (const [n, code] of cases) {
         await page.evaluate(({ n, code }) => {
           const messages = make(30);
           const lines = Array.from({ length: 65 }, (_, j) =>
@@ -509,11 +513,55 @@ async function main() {
           { rail, n }, { timeout: 5000 },
         );
         await page.waitForTimeout(code ? 1200 : 400);
+        if (outlineAX) {
+          // 独立采集，避免辅助功能树快照干扰原帧时间测试。
+          const assert = require("node:assert/strict");
+          const copy = page.locator('[data-message-public-id="target"] .chat-message-meta button[aria-label="Copy"]');
+          await page.evaluate(() => {
+            navigator.clipboard.writeText = async text => { window.copiedText = text; };
+          });
+          let previous;
+          const snapshot = async op => {
+            const { nodes } = await session.send("Accessibility.getFullAXTree");
+            const visible = nodes.filter(node => !node.ignored);
+            const ids = new Set(visible.map(node => node.nodeId));
+            // 每段代码末行的行号和高亮文本都应保留，不能通过隐藏内容满足指标。
+            for (const name of ["65", "value64"]) {
+              const matches = visible.filter(node => node.role.value === "StaticText" && node.name?.value === name);
+              assert.equal(matches.length, n, op + " 缺少 " + name);
+            }
+            if (previous) {
+              const removed = [...previous].filter(id => !ids.has(id)).length;
+              const added = ids.size - previous.size + removed;
+              emit({ op, nodes: ids.size, removed, added });
+              // 允许目录、提示和图标更换，禁止随代码行数成批重建。
+              assert.ok(Math.max(removed, added) < 100, op + " 辅助功能节点批量变动");
+            }
+            previous = ids;
+          };
+          await snapshot("initial");
+          await copy.click();
+          await page.waitForFunction(() => window.copiedText === window.messages.at(-1).content, null, { timeout: 3000 });
+          await snapshot("copy");
+          await page.mouse.move(520, 400);
+          await page.waitForTimeout(4500);
+          await snapshot("settled");
+          await page.locator(rail + " button").nth(10).hover();
+          await page.locator(menu).waitFor({ timeout: 3000 });
+          await snapshot("open");
+          await page.locator(menu + " button").nth(10).click();
+          await page.mouse.move(520, 400);
+          await page.locator(menu).waitFor({ state: "detached", timeout: 3000 });
+          await snapshot("jump");
+          await page.mouse.move(0, 0);
+          await snapshot("leave");
+          return;
+        }
         const action = async (op, fn, settle) => {
           const before = await stats();
           await page.evaluate(() => {
             window.outlineSample = {
-              row: 0, normalize: 0, area: 0, maxGap: 0, gaps: 0, bodyWrites: 0,
+              row: 0, normalize: 0, area: 0, maxGap: 0, gaps: 0, bodyWrites: 0, enters: 0, scrolls: 0,
               nodes: document.getElementsByTagName("*").length,
             };
             window.bodyObserver = new MutationObserver(records => {
@@ -550,6 +598,9 @@ async function main() {
           emit({ op, n, code, ...s });
           if (s.row || s.normalize) throw Error("目录操作触发历史消息渲染");
           if (s.bodyWrites) throw Error("目录操作修改了 body 样式");
+          if (op.startsWith("edge") && (s.scrolls || s.enters !== (op.endsWith("Idle") ? 0 : 1))) {
+            throw Error("指针停在半露的标题时，目录自行滚动或切换了目标");
+          }
         };
         const buttons = page.locator(rail + " button");
         await action("open", async () => {
@@ -560,6 +611,56 @@ async function main() {
         await action("hover", async () => {
           for (let i = 2; i <= 11; i++) await buttons.nth(n-i).hover();
         }, 160);
+        const box = await page.locator(menu + " button").first().evaluate(button => {
+          const list = button.parentElement;
+          list.addEventListener("scroll", () => window.hit("scrolls"));
+          list.addEventListener("mouseover", e => { if (e.target.matches("button")) window.hit("enters"); });
+          const { x, y, height } = list.getBoundingClientRect();
+          return { x: x + 45, y, height };
+        });
+        const moveToTitle = offset => page.mouse.move(box.x, box.y + offset);
+        const checkPreview = async () => {
+          const ok = await page.evaluate(({ rail, menu }) => {
+            const marks = document.querySelectorAll(rail + " button[data-preview]");
+            const items = document.querySelectorAll(menu + " button[data-preview]");
+            return marks.length === 1 && items.length === 1 && items[0].matches(":hover") &&
+              marks[0].ariaLabel === items[0].ariaLabel &&
+              getComputedStyle(marks[0].firstElementChild).height === "4px";
+          }, { rail, menu });
+          if (!ok) throw Error("短线与悬停的标题没有同步");
+        };
+        await action("title", () => moveToTitle(104), 1300);
+        await checkPreview();
+        await action("titles", async () => {
+          for (let i = 0; i < 10; i++) await moveToTitle(i*30 + 14);
+        }, 250);
+        if (n >= 300) {
+          if (stress) await session.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+          for (const top of [true, false]) {
+            await page.mouse.move(box.x, box.y - 10);
+            await page.waitForTimeout(400);
+            await page.locator(menu + " button").first().evaluate((button, top) => {
+              const list = button.parentElement;
+              // 让边缘只露出半行，随后只移动一次指针，观察它停住后是否仍在滚动。
+              const item = list.children[list.childElementCount - 60];
+              const middle = item.getBoundingClientRect().top + item.offsetHeight / 2;
+              list.scrollTop += middle - list.getBoundingClientRect().top - (top ? 0 : list.clientHeight);
+            }, top);
+            await page.waitForTimeout(150);
+            await action(top ? "edgeTop" : "edgeBottom", () => moveToTitle(top ? 2 : box.height - 2), 1200);
+            await action(top ? "edgeTopIdle" : "edgeBottomIdle", async () => {}, 1000);
+            await checkPreview();
+          }
+          if (stress) await session.send("Emulation.setCPUThrottlingRate", { rate: 1 });
+          await moveToTitle(104);
+          const list = page.locator(menu + " button").first();
+          const scrollTop = await list.evaluate(button => button.parentElement.scrollTop);
+          await page.mouse.wheel(0, -120);
+          await page.waitForTimeout(400);
+          if (await list.evaluate(button => button.parentElement.scrollTop) >= scrollTop) {
+            throw Error("菜单滚轮被阻止");
+          }
+        }
         await action("jump", async () => {
           await page.locator(menu + " button").nth(n-10).click({timeout:3000, delay:80});
         }, 1600);
@@ -581,6 +682,7 @@ async function main() {
           await page.mouse.click(10, 10);
         }
         await page.locator(menu).waitFor({state:"detached",timeout:3000});
+        if (await page.locator(rail + " button[data-preview]").count()) throw Error("关闭时残留预览");
         await open();
       }
       return;

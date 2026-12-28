@@ -18,6 +18,11 @@ type ResponseOutlineHeading = {
   level: number;
 };
 
+type OutlinePreview = {
+  index: number;
+  source: "rail" | "menu" | "keyboard";
+};
+
 type OutlineNavigationTarget = {
   element: HTMLElement;
   settledScrollTop: number | null;
@@ -139,7 +144,7 @@ function ChatResponseOutlineRailComponent({
   const { visibleMessageIds } = useMessageScrollerVisibility();
   const [headings, setHeadings] = React.useState<ResponseOutlineHeading[]>([]);
   const [activeHeadingIndex, setActiveHeadingIndex] = React.useState(0);
-  const [hoveredHeadingIndex, setHoveredHeadingIndex] = React.useState<number | null>(null);
+  const previewRef = React.useRef<OutlinePreview | null>(null);
   const [outlineOpen, setOutlineOpen] = React.useState(false);
   const [railOverflowing, setRailOverflowing] = React.useState(false);
   const headingElementsRef = React.useRef<HTMLElement[]>([]);
@@ -158,6 +163,23 @@ function ChatResponseOutlineRailComponent({
   const menuItemRefs = React.useRef(new Map<number, HTMLButtonElement>());
   const visibleMessageIDsRef = React.useRef(visibleMessageIds);
 
+  // 悬停只更新前后两个标题及对应短线，不让整份目录重新渲染。
+  const setPreview = React.useCallback((next: OutlinePreview | null) => {
+    const previous = previewRef.current;
+    previewRef.current = next;
+    if (previous?.index === next?.index) {
+      return;
+    }
+    for (const items of [railItemRefs.current, menuItemRefs.current]) {
+      if (previous) {
+        items.get(previous.index)?.removeAttribute("data-preview");
+      }
+      if (next) {
+        items.get(next.index)?.setAttribute("data-preview", "");
+      }
+    }
+  }, []);
+
   const clearNavigationTarget = React.useCallback(() => {
     navigationTargetRef.current = null;
     if (navigationSettleTimerRef.current !== null) {
@@ -172,13 +194,13 @@ function ChatResponseOutlineRailComponent({
     outlineRefreshRequestedRef.current = true;
     headingElementsRef.current = [];
     setOutlineOpen(false);
-    setHoveredHeadingIndex(null);
+    setPreview(null);
     if (headingSignatureRef.current) {
       headingSignatureRef.current = "";
       setHeadings([]);
     }
     setActiveHeadingIndex(0);
-  }, [clearNavigationTarget]);
+  }, [clearNavigationTarget, setPreview]);
 
   const updateActiveHeading = React.useCallback((guideY: number) => {
     const elements = headingElementsRef.current;
@@ -272,11 +294,11 @@ function ChatResponseOutlineRailComponent({
     headingElementsRef.current = visibleElements;
     if (headingSignatureRef.current !== nextSignature) {
       headingSignatureRef.current = nextSignature;
-      setHoveredHeadingIndex(null);
+      setPreview(null);
       setHeadings(visibleHeadings);
     }
     updateActiveHeading(guideY);
-  }, [boundaryRef, clearOutline, disabled, updateActiveHeading]);
+  }, [boundaryRef, clearOutline, disabled, setPreview, updateActiveHeading]);
 
   const scheduleOutlineScan = React.useCallback(() => {
     if (scanFrameRef.current !== null) {
@@ -492,19 +514,38 @@ function ChatResponseOutlineRailComponent({
     scheduleImmediateOutlineRefresh,
   ]);
 
+  const syncPreviewPosition = React.useCallback(() => {
+    const preview = previewRef.current;
+    const index = preview?.index ?? activeHeadingIndex;
+    const rail = railViewportRef.current;
+    const menu = menuViewportRef.current;
+    const railItem = railItemRefs.current.get(index);
+    const menuItem = menuItemRefs.current.get(index);
+    // 不移动指针下方的列表，否则边缘半露的下一项会重复触发 mouseenter。
+    if (preview?.source !== "rail" && rail && railItem) {
+      keepItemVisible(rail, railItem);
+    }
+    if (preview?.source !== "menu" && menu && menuItem) {
+      keepItemVisible(menu, menuItem);
+    }
+  }, [activeHeadingIndex]);
+
+  const previewHeading = (index: number, source: OutlinePreview["source"]) => {
+    const previous = previewRef.current;
+    if (source !== "keyboard" && previous?.source !== source) {
+      // 从另一侧移入时，停止尚未结束的自动跟随。
+      const viewport = source === "menu" ? menuViewportRef.current : railViewportRef.current;
+      if (viewport) {
+        viewport.scrollTo({ top: viewport.scrollTop, behavior: "instant" });
+      }
+    }
+    setPreview({ index, source });
+    syncPreviewPosition();
+  };
+
   React.useLayoutEffect(() => {
-    const railViewport = railViewportRef.current;
-    const menuViewport = menuViewportRef.current;
-    const targetIndex = hoveredHeadingIndex ?? activeHeadingIndex;
-    const railItem = railItemRefs.current.get(targetIndex);
-    const menuItem = menuItemRefs.current.get(targetIndex);
-    if (railViewport && railItem) {
-      keepItemVisible(railViewport, railItem);
-    }
-    if (menuViewport && menuItem) {
-      keepItemVisible(menuViewport, menuItem);
-    }
-  }, [activeHeadingIndex, headings.length, hoveredHeadingIndex, outlineOpen]);
+    syncPreviewPosition();
+  }, [headings, outlineOpen, syncPreviewPosition]);
 
   React.useLayoutEffect(() => {
     const railViewport = railViewportRef.current;
@@ -578,7 +619,7 @@ function ChatResponseOutlineRailComponent({
       onOpenChange={(open) => {
         setOutlineOpen(open);
         if (!open) {
-          setHoveredHeadingIndex(null);
+          setPreview(null);
         }
       }}
     >
@@ -598,7 +639,6 @@ function ChatResponseOutlineRailComponent({
           >
             {headings.map((item, index) => {
               const active = index === activeHeadingIndex;
-              const hovered = index === hoveredHeadingIndex;
               const depth = Math.min(2, Math.max(0, item.level - minimumLevel));
               return (
                 <button
@@ -606,23 +646,28 @@ function ChatResponseOutlineRailComponent({
                   ref={(node) => {
                     if (node) {
                       railItemRefs.current.set(index, node);
+                      node.toggleAttribute("data-preview", previewRef.current?.index === index);
                       return;
                     }
                     railItemRefs.current.delete(index);
                   }}
                   type="button"
-                  className="flex h-2 w-6 items-center justify-end rounded-sm focus-visible:outline-none"
+                  className="group/heading flex h-2 w-6 items-center justify-end rounded-sm focus-visible:outline-none"
                   aria-current={active ? "location" : undefined}
                   aria-label={t("jumpToResponseSection", { title: item.label })}
-                  onMouseEnter={() => setHoveredHeadingIndex(index)}
-                  onFocus={() => setHoveredHeadingIndex(index)}
+                  onMouseEnter={() => previewHeading(index, "rail")}
+                  onFocus={(event) => {
+                    if (event.currentTarget.matches(":focus-visible")) {
+                      previewHeading(index, "keyboard");
+                    }
+                  }}
                   onClick={() => scrollToHeading(index)}
                 >
                   <span
                     className={cn(
                       "h-0.5 rounded-full bg-current opacity-35 transition-[color,height,opacity,width] duration-150 ease-out motion-reduce:transition-none",
-                      hovered && "h-1",
-                      hovered && !active && "text-foreground/55 opacity-100",
+                      "group-data-[preview]/heading:h-1",
+                      !active && "group-data-[preview]/heading:text-foreground/55 group-data-[preview]/heading:opacity-100",
                       active && "text-foreground opacity-100",
                     )}
                     style={{ width: depth === 0 ? "1rem" : depth === 1 ? "0.75rem" : "0.5rem" }}
@@ -657,7 +702,8 @@ function ChatResponseOutlineRailComponent({
           className="scroll-fade-y scroll-fade-8 flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           onMouseLeave={(event) => {
             if (!event.currentTarget.contains(document.activeElement)) {
-              setHoveredHeadingIndex(null);
+              setPreview(null);
+              syncPreviewPosition();
             }
           }}
           onBlur={(event) => {
@@ -666,13 +712,13 @@ function ChatResponseOutlineRailComponent({
               !(nextFocusedElement instanceof Node) ||
               !event.currentTarget.contains(nextFocusedElement)
             ) {
-              setHoveredHeadingIndex(null);
+              setPreview(null);
+              syncPreviewPosition();
             }
           }}
         >
           {headings.map((item, index) => {
             const active = index === activeHeadingIndex;
-            const hovered = index === hoveredHeadingIndex;
             const depth = Math.min(2, Math.max(0, item.level - minimumLevel));
             return (
               <button
@@ -680,6 +726,7 @@ function ChatResponseOutlineRailComponent({
                 ref={(node) => {
                   if (node) {
                     menuItemRefs.current.set(index, node);
+                    node.toggleAttribute("data-preview", previewRef.current?.index === index);
                     return;
                   }
                   menuItemRefs.current.delete(index);
@@ -687,14 +734,18 @@ function ChatResponseOutlineRailComponent({
                 type="button"
                 className={cn(
                   "block w-full shrink-0 truncate rounded-md py-1 pr-2 text-left text-xs leading-5 text-muted-foreground transition-colors duration-150 hover:bg-foreground/[0.04] hover:text-foreground focus-visible:bg-foreground/[0.04] focus-visible:text-foreground focus-visible:outline-none",
-                  hovered && !active && "bg-foreground/[0.04] text-foreground",
+                  !active && "data-[preview]:bg-foreground/[0.04] data-[preview]:text-foreground",
                   active && "bg-foreground/[0.05] font-medium text-foreground",
                 )}
                 style={{ paddingInlineStart: `${8 + depth * 12}px` }}
                 aria-current={active ? "location" : undefined}
                 aria-label={t("jumpToResponseSection", { title: item.label })}
-                onMouseEnter={() => setHoveredHeadingIndex(index)}
-                onFocus={() => setHoveredHeadingIndex(index)}
+                onMouseEnter={() => previewHeading(index, "menu")}
+                onFocus={(event) => {
+                  if (event.currentTarget.matches(":focus-visible")) {
+                    previewHeading(index, "keyboard");
+                  }
+                }}
                 onPointerDown={(event) => {
                   if (event.button !== 0) {
                     return;
